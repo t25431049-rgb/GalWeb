@@ -4,6 +4,12 @@
 
 这是独立试验项目，与其他同名或名称相近的项目无关联，也不代表任何原引擎的官方网站或官方产品。原创核心及随附示例采用 [GPL-3.0-only](LICENSE)，请同时阅读 [来源与许可](NOTICE.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
+## Windows 图形版下载
+
+**[GalWeb Desktop 0.2.0 Alpha（Windows x64，33.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.2.0-alpha/GalWeb-Desktop-0.2.0-alpha-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha) · [桌面版文档与构建](desktop/README.md)
+
+解压完整 ZIP 后双击 `GalWeb.exe`。可视化选择项目目录、检查、转换与打开浏览器，无需另装 Node.js。适用于 Windows 10/11 x64、.NET Framework 4.8，程序未签名。当前桌面 Alpha 复用下文的有限明文 Ren’Py/KAG 转换核心；开发版兼容性记录并非该公开包的已支持游戏列表。
+
 ## 快速开始
 
 使用 Node.js 24.24.0。没有外部依赖，不需要安装 npm 包、Python、服务器或原版引擎。在本目录打开终端，执行下列命令。
