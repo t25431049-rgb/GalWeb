@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".gitattributes", ".gitignore", ".node-version", "package.json", "package-lock.json",
+    "README.md", "NOTICE.md", "THIRD_PARTY_NOTICES.md", "REUSE.toml",
+    "demo/renpy/**", "demo/kag/**"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 GalWeb Source Alpha contributors"
+SPDX-License-Identifier = "GPL-3.0-only"

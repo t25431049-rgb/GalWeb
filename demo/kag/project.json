@@ -1,0 +1,7 @@
+{
+  "id": "beacon-lab",
+  "revision": 1,
+  "title": "ɽ������յ��",
+  "scripts": ["scenario/first.ks", "scenario/relay.ks"],
+  "images": []
+}

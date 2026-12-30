@@ -1,0 +1,7 @@
+{
+  "id": "paper-boat",
+  "revision": 1,
+  "title": "ֽ���Ļ���",
+  "scripts": ["start.rpy", "harbor.rpy"],
+  "images": []
+}
