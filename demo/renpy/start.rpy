@@ -1,4 +1,4 @@
-define voice = Character("������")
+define voice = Character("守桥人")
 init -2:
     $ low_water = True
 init 1:
@@ -9,11 +9,11 @@ init 1:
 default folded = False
 
 label start:
-    "ҹ�����Ư��һ��ֻ���ʴ��ľ���ֽ��"
-    voice "���Ǳ���һյ�ơ���������ͻ�ȥ��"
+    "夜里，河面漂来一张只有邮戳的旧信纸。"
+    voice "桥那边有一盏灯。你想把信送回去吗？"
     menu:
-        "�۳�ֽ����˳ˮ��ȥ":
+        "折成纸船，顺水送去":
             $ folded = True
             jump bank
-        "����ֽ�պã�����ʯ��":
+        "把信纸收好，走上石桥":
             jump bridge

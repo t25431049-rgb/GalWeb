@@ -82,7 +82,7 @@ try{
  }}
  mount(data,makeSession)
  for(const i of [0,0,1,0,1,0])ids.get('controls').children[i].click()
- assert.equal(ids.get('line').textContent,'���½���')
+ assert.equal(ids.get('line').textContent,'故事结束')
  ids.get('controls').children[0].click()
  assert.equal(ids.get('line').textContent,makeSession(story).current.text)
 }finally{
@@ -121,10 +121,10 @@ assert.equal(checkRoutes(kag).routes,2)
 assert.deepEqual(command(['check',demo,'--routes']).checked,checkRoutes(story))
 const loop=compile(source('label start:\n    menu:\n        "East":\n            return\n        "West":\n            jump spin\nlabel spin:\n    jump spin'))
 const missing=compileKag(new Map([['first.ks','*start\n[link target=*ok]A[endlink]\n[link target=*bad]B[endlink]\n[s]\n*ok\n[s]\n*bad\n@if exp="f.missing"\n[s]\n@endif\n[s]']]))
-for(const [data,pattern] of [[loop,/ѡ������ 2 .*����/],[missing,/ѡ������ 2 .*δ��ֵ/]]){
+for(const [data,pattern] of [[loop,/选项序列 2 .*步数/],[missing,/选项序列 2 .*未赋值/]]){
   assert.equal(makeSession(data).current.kind,'choice')
   assert.throws(()=>checkRoutes(data),pattern)
 }
 const cycle=compile(source('label start:\n    menu:\n        "Go":\n            jump start\n        "Leave":\n            return'))
-assert.throws(()=>checkRoutes(cycle),/64 ��/)
+assert.throws(()=>checkRoutes(cycle),/64 层/)
 console.log('PASS bounded route checks, invalid alternate routes and depth stop')

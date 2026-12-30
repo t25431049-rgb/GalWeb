@@ -18,14 +18,14 @@ export function render(story){
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GalWeb �� �����Ķ�</title><style>${css}</style></head>
-<body><main><header><h1 id="title"></h1><small>GalWeb �� Source Alpha</small></header>
+<title>GalWeb · 离线阅读</title><style>${css}</style></head>
+<body><main><header><h1 id="title"></h1><small>GalWeb · Source Alpha</small></header>
 <article><img id="art" alt="" hidden><section>
 <div aria-live="polite"><div id="speaker"></div><p id="line"></p></div><div id="controls"></div>
 </section></article>
-<footer><button type="button" id="save">��������</button><label>�������<input id="load" type="file" accept=".json,application/json"></label><small id="note" role="status"></small></footer>
-<details><summary>GalWeb ������ �� GPL-3.0-only �� �޵���</summary>
-<p>? 2026 GalWeb Source Alpha contributors. ���������� GNU GPL �� 3 ����Ȩ�����������޸ĺ��ٷַ����ⲿ����ľ籾��ͼƬ��������ԭ�����ɡ�</p>
+<footer><button type="button" id="save">导出进度</button><label>导入进度<input id="load" type="file" accept=".json,application/json"></label><small id="note" role="status"></small></footer>
+<details><summary>GalWeb 播放器 · GPL-3.0-only · 无担保</summary>
+<p>© 2026 GalWeb Source Alpha contributors. 本播放器按 GNU GPL 第 3 版授权，可依条款修改和再分发。外部导入的剧本和图片各自适用原有许可。</p>
 <pre>${license}</pre></details>
 </main><script type="application/json" id="story">${data}</script><script>${code}</script></body></html>`
 }

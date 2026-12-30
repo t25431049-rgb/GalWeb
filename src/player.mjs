@@ -9,49 +9,49 @@ export function makeSession(story,save){
   const inputs=[]
   let current=null,background=null,remaining=200000
   function enter(ops){
-    if(!Array.isArray(ops))throw Error('ȱ�پ籾�ڵ�')
+    if(!Array.isArray(ops))throw Error('缺少剧本节点')
     frames.push({ops,i:0})
   }
   function read(){
     while(frames.length){
-      if(--remaining<0)throw Error('ִ�г�����������')
+      if(--remaining<0)throw Error('执行超过步数上限')
       const f=frames.at(-1)
       if(f.i>=f.ops.length){frames.pop();continue}
       const op=f.ops[f.i++]
       switch(op.kind){
         case 'go':frames.length=0;enter(story.labels[op.label]);break
         case 'call':
-          if(calls.length>=64)throw Error(op.at+' �� ����ջ����')
+          if(calls.length>=64)throw Error(op.at+' · 调用栈已满')
           calls.push(frames.splice(0));enter(story.labels[op.label]);break
         case 'back':
-          if(!calls.length)throw Error(op.at+' �� return ȱ�ٶ�Ӧ�� call')
+          if(!calls.length)throw Error(op.at+' · return 缺少对应的 call')
           frames.length=0;frames.push(...calls.pop());break
         case 'test':
-          if(!vars.has(op.key))throw Error(op.at+' �� ��������δ��ֵ')
+          if(!vars.has(op.key))throw Error(op.at+' · 条件变量未赋值')
           enter(vars.get(op.key)===op.expect?op.yes:op.no);break
         case 'set':vars.set(op.key,op.value);break
         case 'scene':background=op.path;break
         case 'choice':case 'say':case 'end':current=op;return
-        default:throw Error('δ֪����')
+        default:throw Error('未知操作')
       }
     }
-    throw Error('ȱ�ٽ�������')
+    throw Error('缺少结束动作')
   }
   function advance(n=null){
-    if(inputs.length>=50000)throw Error('��¼��������')
+    if(inputs.length>=50000)throw Error('记录超过上限')
     if(current.kind==='choice'){
-      if(!Number.isInteger(n)||n<0||n>=current.options.length)throw Error('��Чѡ��')
+      if(!Number.isInteger(n)||n<0||n>=current.options.length)throw Error('无效选项')
       enter(current.options[n].body)
-    }else if(current.kind!=='say'||n!==null)throw Error('���������ƽ�')
+    }else if(current.kind!=='say'||n!==null)throw Error('不能这样推进')
     inputs.push(n);read()
   }
   enter(story.labels[story.entry]);read()
   if(save!==undefined){
     if(!save||save.engine!==story.engine||save.id!==story.id||save.revision!==story.revision||
       save.format!==1||!Array.isArray(save.inputs)||save.inputs.length>50000)
-      throw Error('��������Ŀ��汾����')
+      throw Error('进度与项目或版本不符')
     for(const n of save.inputs)advance(n)
-    if(save.at!==current.at)throw Error('����λ������Ŀ����')
+    if(save.at!==current.at)throw Error('进度位置与项目不符')
   }
   return {advance,get current(){return current},get background(){return background},
     save:()=>({format:1,engine:story.engine,id:story.id,revision:story.revision,inputs:inputs.slice(),at:current.at})}
@@ -79,13 +79,13 @@ export function mount(story,makeSession){
     }else{art.hidden=true;art.removeAttribute('src')}
     if(op.kind==='say'){
       line.textContent=op.text
-      button('����',()=>{session.advance();draw()})
+      button('继续',()=>{session.advance();draw()})
     }else if(op.kind==='choice'){
-      line.textContent='��ѡ��'
+      line.textContent='请选择'
       op.options.forEach((o,i)=>button(o.title,()=>{session.advance(i);draw()}))
     }else{
-      line.textContent=story.engine==='kag'?'�ѵ��籾ֹͣ��':'���½���'
-      button('���¿�ʼ',()=>{session=makeSession(story);draw()})
+      line.textContent=story.engine==='kag'?'已到剧本停止点':'故事结束'
+      button('重新开始',()=>{session=makeSession(story);draw()})
     }
   }
   byId('save').onclick=()=>guard(()=>{
@@ -99,7 +99,7 @@ export function mount(story,makeSession){
     load.value=''
     if(!f)return
     try{
-      if(f.size>300000)throw Error('�浵����')
+      if(f.size>300000)throw Error('存档过大')
       const next=makeSession(story,JSON.parse(await f.text()))
       session=next;draw()
     }catch(e){note.textContent=e.message}
