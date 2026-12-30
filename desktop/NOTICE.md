@@ -1,0 +1,9 @@
+# GalWeb Desktop Alpha
+
+Copyright (C) 2026 GalWeb contributors
+
+本桌面界面、转换桥接、测试、图标与构建脚本采用 GNU GPL 第 3 版（仅此版本，GPL-3.0-only），不提供担保。许可全文见 [LICENSE](LICENSE)。图标由构建脚本绘制。桌面应用与其他同名或名称相似的项目无关联。
+
+核心目录完整取自 [GalWeb 342e224](https://github.com/t25431049-rgb/GalWeb/tree/342e224f48596622a38c6dec5ed22d6e7ad707fe)。核心的版权、原创示例及许可见 [core/NOTICE.md](core/NOTICE.md)。未包含第三方游戏、私有适配器或用户记录。生成 HTML 含 GPL 播放器。转载前应核对播放器条款和自有素材的授权。
+
+便携包包含本程序的完整对应源码及构建脚本，见 GalWeb.cs、GalWeb.manifest、worker.mjs、core 和 build.ps1。修改版再分发应保留相应许可、版权声明和对应源码。独立的 Node.js 运行时及包含组件见 [第三方说明](THIRD_PARTY_NOTICES.md)。

@@ -1,0 +1,7 @@
+{
+  "id": "paper-boat",
+  "revision": 1,
+  "title": "纸船的回信",
+  "scripts": ["start.rpy", "harbor.rpy"],
+  "images": []
+}

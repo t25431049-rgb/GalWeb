@@ -1,0 +1,7 @@
+{
+  "id": "beacon-lab",
+  "revision": 1,
+  "title": "山顶的两盏灯",
+  "scripts": ["scenario/first.ks", "scenario/relay.ks"],
+  "images": []
+}

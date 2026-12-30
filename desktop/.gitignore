@@ -1,0 +1,7 @@
+dist-*/
+/runtime/
+/GalWeb.exe
+/SHA256SUMS.txt
+*.zip
+*.html
+*-save.json

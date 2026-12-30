@@ -1,0 +1,103 @@
+# GalWeb · Source Alpha
+
+本地明文剧本转换器。它将受限的 Ren’Py 或 KAG 文本编译为统一剧情数据，再生成一份可离线打开的 HTML。两个入口共用播放器、选择、条件、位置记录和进度导入导出。
+
+这是独立试验项目，与其他同名或名称相近的项目无关联，也不代表任何原引擎的官方网站或官方产品。原创核心及随附示例采用 [GPL-3.0-only](LICENSE)，请同时阅读 [来源与许可](NOTICE.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## 快速开始
+
+使用 Node.js 24.24.0。没有外部依赖，不需要安装 npm 包、Python、服务器或原版引擎。在本目录打开终端，执行下列命令。
+
+```sh
+node --version
+node test/smoke.mjs
+node galweb.mjs check demo/renpy
+node galweb.mjs check demo/kag
+node galweb.mjs build demo/renpy Renpy.html
+node galweb.mjs build demo/kag Kag.html
+```
+
+在浏览器中分别打开 Renpy.html 和 Kag.html，点击「继续」并选择路线。两个示例都是本项目自行编写的虚构短篇。用「导出进度」下载 JSON，再通过「导入进度」重新打开。读取时先重放选择与推进记录，检查项目标识、引擎、版本和源位置。验证失败保留当前会话。进度不能在两个项目或引擎之间混用。生成文件若已存在，构建会拒绝覆盖，改用新的文件名即可。
+
+## 本地项目
+
+将以上命令中的 demo/renpy 或 demo/kag 替换成自有项目目录。默认检查不会遍历选择。build 将解析后的文字和使用的静态图片嵌入新网页。请只处理有权使用的项目，生成物不应包含无权分发的内容。
+
+### 路线检查的范围
+
+基本命令 `check` 检查引擎识别、支持的语法、静态跳转目标和初始可见状态。后续选项若引用未赋值变量或陷入循环，基本检查仍可能成功。`build` 只应用基本检查。
+
+用 `node galweb.mjs check demo/renpy --routes` 或 `node galweb.mjs check demo/kag --routes` 从入口逐一重放受支持的选择序列。结果包含完成的序列数、不同结束位置数和累计推进次数。错误信息给出从 1 开始的选项序号。最多 256 条序列、每条 64 层菜单、累计 250000 次推进，播放器本身的步数限制仍生效。发现错误或超过上限时命令以非零状态退出。检查只覆盖当前转换出的逻辑与初始值，不能验证原作功能、画面或全部结局。
+
+
+不提供 project.json 时，目录内须有唯一的标准单文件入口。支持 script.rpy、game/script.rpy、first.ks、scenario/first.ks 或 data/scenario/first.ks。此模式只读该文件，项目标识随文本改变。多个模块或图片需要明确的项目清单。
+
+参照 [Ren’Py 配置](demo/renpy/project.json) 和 [KAG 配置](demo/kag/project.json)。转换器依据列出的扩展名选用适配器，不接受两种语言混合。
+
+| 配置 | 要求 |
+| --- | --- |
+| id | 小写字母开头，2 至 48 个小写字母、数字、短横线或下划线。各项目请使用不同标识 |
+| revision | 正整数。修改剧本或选项顺序时递增 |
+| title | 1 至 100 字的显示标题 |
+| scripts | 1 至 32 个同一引擎的 UTF-8 明文文件 |
+| images | 可选的本地 PNG 路径，最多 128 个，仅嵌入引用项 |
+
+路径相对项目目录，使用 / 分隔。文件名以英文、数字、下划线或短横线开头，可包含点和空格。不接受父目录、符号链接、重定向、绝对路径和大小写重名。读取总预算 16 MiB，单个剧本至多 2 MiB，单幅 PNG 至多 4 MiB 且像素面积不超过 16,777,216。仅检查 PNG 文件头和尺寸，像素交给浏览器解码。
+
+## 支持范围
+
+**Ren’Py。** 以 label start 开始。使用四个空格缩进和双引号对白。支持 Character 静态名称、布尔 default、有限 init、if / else、menu、jump 和 return。所有路线需要显式转移或结束。init python 仅识别布尔赋值及有限逻辑条件，不执行 Python。persistent 不连接原作进度。清单可列出 images/sky.png，在源里声明 image sky blue = "images/sky.png"，通过 scene sky blue 显示。部分 with 修饰仅做语法识别。
+
+**KAG。** 以 first.ks 文件开头作为入口。标签用 *name。普通文本每行显示一页，允许行尾等待标记。指令单独占一行，使用 @ 或方括号。支持以 s 收束的连续 link / endlink、jump、同目录 call 与 return、if / else / endif。eval 仅接受 f.name=true 或 f.name=false 形式的常量写入。条件只读已赋值的 f.name 或其逻辑非。image 只接受前页 base 层及清单里的 PNG 路径。没有选项的独立 s 只表示停止点，不能凭此认定游戏结局。具体见 [入口](demo/kag/scenario/first.ks) 和 [子剧情](demo/kag/scenario/relay.ks)。
+
+未实现原引擎的任意脚本、插件、封包、编译脚本、动态图层、音频、视频及专用界面。未知控制语句中止转换。请勿用作不可信目录的隔离工具。
+
+## 游戏兼容性测试记录（开发版）
+
+截至 2026-12-30，GalWeb 开发版已有 **20 个不同游戏或体验版**的浏览器或独立运行器实测记录（11 个正式游戏原始入口、2 个辅助入口、1 个事件片段、1 个独立体验版、5 个 AliceSoft 归档样本）。其中 5 款有代表性长路线记录。下表是开发进度，不是当前公开 Source Alpha 的游戏支持承诺：本仓库当前仅提供上文所述的 Ren’Py/KAG 明文核心与原创演示；一些测试依赖尚未纳入公开版的专用适配器或独立运行器。未保留真实游戏的原文、画面、音乐、存档或文件于本仓库。
+
+| 游戏 | 引擎 | 实测结果 | 已知限制 |
+| --- | --- | --- | --- |
+| Lust Theory S1 | Ren’Py | 原始开场；一条主线到片尾并回房间，632 次选择、途中 6 处存读档 | 后段演出简化，非全分支 |
+| Lust Theory S3E4 | Ren’Py | 原始开场；城镇任务第 4 阶段，125 次选择、8 处存读档 | 未到结局，部分交互未接入 |
+| Moniker Smith's Bloodlines | Ren’Py | 原始开场；跨卷到片尾及路线菜单，读档继续 | 缺图、部分标签缺失，非全分支 |
+| 欲望学院 | Ren’Py / RPC2 | 原始开场；两路文字序章、输入、存读档 | 自由探索与交互教程未接入 |
+| Once in a Lifetime (1.0.0) | Ren’Py | 原始开场；5 条输入路线到源脚本 return | 静音，演出简化，非全结局 |
+| Desert Stalker | Ren’Py | 原始开场；第 14 天，162 次选择、8 次读档 | 后续事件未验证，未到结局 |
+| 妹调（meitiaojiao） | NScripter | 原始标题、新游戏；228 条普通路径重放并到回标题位置 | 图片与部分演出缺失 |
+| 妹调 FD（sistersexfd） | NScripter | 原始标题；22 条首轮路径与 88 组接续重放到回标题位置 | 附加内容及部分画面未验证 |
+| HENPRI | Artemis / PFS | 原始新游戏，简体中文文字版；跨剧本及关闭重开读档 | 仅基础可读包；无原版界面、音频及演出 |
+| LAMUNATION! -international- | KiriKiri Z / KAG | 原始新游戏；四语言菜单、首章续读及关闭重开读档 | 仅文字，路线选择及完整演出未接入 |
+| 魔導巧殻 | AGE / OpenMaidEngine | 原始标题、剧情、部署、技能、教学战胜利、战后剧情及关闭重开读档 | 已核对 4.43B；Windows .NET 10 本机桥接浏览器，非纯 Web，经营与完整战役未验证 |
+| BALDR SKY Dive 1+2 | NeXAS | 两个版本的辅助剧情入口、选择；Steam 版实测存读档 | 非原始开场验证，状态及战斗结果须手动选择 |
+| Parfait Remake | NeXAS | 辅助标题、两选、存读档及转换图终点 | 仅文字；非原版结局 |
+| BALDR SKY DiveX | NeXAS | 局部事件文字片段、浏览器存读档 | 未接入原始标题、战斗及音视频 |
+| NUKITASHI 2（体验版） | Artemis / PFS | 独立体验版标题、新游戏、语言及首章续读、关闭重开读档 | 仅体验版文字；正式版未接入 |
+| Rance 4.1 | AliceSoft System 3 | WebAssembly 原始标题、176 个不同分页、手动存读档 | 未验证完整菜单、战斗及结局 |
+| Rance 4.2 | AliceSoft System 3 | WebAssembly 原始标题、多轮菜单、676 次翻页 | 刷新保留已读记录；手动存读及结局未验证 |
+| Rance 01 | AliceSoft System 4 | 原始标题菜单及连续画面变化 | 未验证完整剧情及手动存读档 |
+| Rance 02 | AliceSoft System 4 | 原始标题；26 次操作，观察到后续纹理与交互菜单 | 影片留空，手动存读及结局未验证 |
+| Rance 09 | AliceSoft System 4 | 原始标题；推进、手动保存和读取后继续操作 | 未验证重启后读档、完整战斗及结局 |
+
+另外，Rance 08 已载入并显示标题，但后续输入未稳定推进；Rance 5D 的运行检查遇到未知指令，均未列入上方 20 项。表中路径重放次数不等于不同结局数量。后续随各引擎适配与实机初测更新。
+
+## 测试
+
+离线 smoke 使用两个合成项目，检查 Ren’Py 三条选择路径、KAG 两条路径、调用期间存读、返回目标、跨引擎存档拒绝、危险语法拒绝、页面内容安全策略与输出保护。该脚本不访问网络，不启动浏览器。可在浏览器另行检查生成文件、各选择和进度操作。
+
+## 离线复现
+
+源码固定使用 Node.js 24.24.0。按快速开始逐条运行即可。另可使用配套的 npm 11.6.2。以下命令均在单独的干净源码副本中执行。无需安装任何依赖。
+
+```sh
+npm ci --offline --ignore-scripts --no-audit --no-fund
+npm ls --all --offline
+npm test
+npm run check
+npm run build
+node --input-type=module -e "import{readFileSync}from'node:fs';import{createHash}from'node:crypto';for(const f of ['Renpy.html','Kag.html'])console.log(f,createHash('sha256').update(readFileSync(f)).digest('hex'))"
+```
+
+在第二份相同的干净副本中重复相同步骤，两个同名页面的 SHA-256 应逐一相同。构建不会嵌入当前时间或工作目录。测试或重新生成前，请确认输出文件名未被占用。
+
+浏览器抽查可在离线环境完成。打开两个生成文件，分别从开头推进至选项。为第一份示例导出进度后换路线，再导回检查菜单。第二份在调用的子剧情中导出，重新打开后导入，推进应返回主剧情。把第一份的进度导入第二份，应提示不匹配并保留当前会话。播放器底部可以展开许可正文。
