@@ -13,7 +13,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("GalWeb")]
 [assembly: AssemblyProduct("GalWeb Desktop Alpha")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 GalWeb contributors")]
 
 sealed class GalWeb : Form {
@@ -24,6 +24,8 @@ sealed class GalWeb : Form {
     TextBox input,output;
     Label status,summary,notice,engine,metrics,details;
     CheckBox routes;
+    ComboBox result;
+    bool launchRequested;
     Button make,play,show,check;
     ProgressBar bar;
     string exported,stamp;
@@ -57,7 +59,7 @@ sealed class GalWeb : Form {
         field.TextChanged+=(o,e)=>{
             if(busy||status==null)return;
             if(field!=output||stamp==null){ResetState();return;}
-            exported=null;
+            exported=null;ClearEvidence();
             status.Text="检查通过";summary.Text="已更新输出目录，生成时会再次核对项目内容。";notice.Text="已有网页将保留。";
             Enable();
         };
@@ -75,6 +77,10 @@ sealed class GalWeb : Form {
         }
     }
     void Demo(string engineName){input.Text=Path.Combine(app,"core","demo",engineName);input.SelectionStart=input.TextLength;input.ScrollToCaret();Run(false);}
+    void ClearEvidence(){
+        launchRequested=false;
+        if(result!=null){result.SelectedIndex=0;result.Enabled=false;}
+    }
     void Enable(){
         foreach(var c in mutable)c.Enabled=!busy;
         check.Enabled=!busy&&input.Text.Trim().Length>0;
@@ -83,10 +89,11 @@ sealed class GalWeb : Form {
         make.ForeColor=make.Enabled?Color.White:Muted;
         play.Enabled=show.Enabled=!busy&&exported!=null;
         bar.Visible=busy;
+        if(result!=null)result.Enabled=!busy&&exported!=null&&launchRequested;
     }
     void ResetState(){
         if(status==null)return;
-        stamp=null;exported=null;
+        stamp=null;exported=null;ClearEvidence();
         status.Text="等待检查";status.ForeColor=Muted;
         summary.Text="选择项目或把文件夹拖入窗口。首次使用可以直接试用右侧示例。";
         notice.Text="检查通过后即可生成单文件 HTML。";
@@ -98,6 +105,10 @@ sealed class GalWeb : Form {
             if(!File.Exists(exported))throw new IOException();
             var target=dir?Path.GetDirectoryName(exported):exported;
             Process.Start(new ProcessStartInfo{FileName=target,UseShellExecute=true,Verb="open"});
+            if(!dir){
+                launchRequested=true;Enable();
+                notice.Text="已请求默认浏览器打开。请试玩后在下方手动记录实际进度。";
+            }
         }catch{notice.Text="请检查文件是否仍在输出目录，并设置默认浏览器。";}
     }
     GalWeb(){
@@ -110,7 +121,7 @@ sealed class GalWeb : Form {
         var head=Box(this,0,0,938,78,Ink);
         Txt(head,"GalWeb",23,9,164,57,30,Color.White,true);
         Txt(head,"本地剧本转换器",193,18,222,42,18,C("D1E2EA"));
-        Txt(head,"RC1    /    0.3",710,21,207,38,14,C("99E4CB"),true);
+        Txt(head,"Preview   /   0.3.1",710,21,207,38,14,C("99E4CB"),true);
         var left=Box(this,22,98,580,474,Color.White);
         var right=Box(this,620,98,296,474,Color.White);
         Txt(left,"01   选择项目",24,14,300,34,19,Ink,true);
@@ -125,9 +136,10 @@ sealed class GalWeb : Form {
         var card=Box(left,24,261,532,134,C("F1F6F7"));
         status=Txt(card,"",14,7,198,28,16,Teal,true);status.Name="state";
         engine=Txt(card,"",217,7,302,28,15,Ink,true);
-        engine.TextAlign=ContentAlignment.MiddleRight;
+        engine.Name="family";engine.TextAlign=ContentAlignment.MiddleRight;
         summary=Txt(card,"",14,35,504,49,14,Ink);summary.Name="description";
         notice=Txt(card,"",14,84,504,39,13,Muted);
+        notice.Name="tip";
         bar=Place(card,new ProgressBar{Style=ProgressBarStyle.Marquee,MarqueeAnimationSpeed=28},0,128,532,6);
         make=Btn(left,"build","生成网页",24,412,179,42,Teal,Color.White,()=>Run(true));
         show=Btn(left,"reveal","打开目录",215,412,140,42,Paper,Ink,()=>Launch(true));
@@ -144,9 +156,14 @@ sealed class GalWeb : Form {
         Box(right,20,380,256,1,Paper);
         metrics=Txt(right,"",20,390,256,31,14,Ink,true);
         details=Txt(right,"",20,420,256,37,13,Muted);
-        Txt(this,"仅在本机处理   /   不覆盖已有网页   /   进度通过浏览器导入和导出",24,577,720,37,13,Muted);
+        Txt(this,"本次试玩（手动记录）",24,577,166,37,14,Ink,true);
+        result=Place(this,new ComboBox{Name="playback",AccessibleName="本次试玩（手动记录）",
+            DropDownStyle=ComboBoxStyle.DropDownList,Font=Face(14,false)},196,584,216,32);
+        result.Items.AddRange(new object[]{"未验证","仅打开原始标题","原入口已进入正文","辅助入口","启动失败"});
+        result.SelectedIndex=0;
+        Txt(this,"仅当前生成结果有效，不自动判定或上传。",425,577,350,37,13,Muted);
         Btn(this,"help","使用说明",792,578,124,34,Paper,Teal,()=>MessageBox.Show(
-          "选择包含 script.rpy 或 first.ks 的项目目录。也支持 game/script.rpy、scenario/first.ks 和 data/scenario/first.ks。没有入口时请核对目录或试用内置示例。多个入口请改选目录或用 project.json 明确指定。也可选择仅含一个 data.xp3 或 scenario.xp3 的项目目录。\\n\\n选择示例会自动检查。手动粘贴路径后点击检查项目。路线检查超过上限时可以关闭额外检查，单独验证初始状态。\\n\\n生成网页后点击在浏览器中打开。请保留导出的 JSON 进度文件。\\n\\n限有权使用的本地项目。请阅读随包 README.md 和 LICENSE。".Replace("\\n","\n"),"GalWeb  使用说明"));
+          "选择包含 script.rpy 或 first.ks 的项目目录。也支持 game/script.rpy、scenario/first.ks 和 data/scenario/first.ks。没有入口时请核对目录或试用内置示例。多个入口请改选目录或用 project.json 明确指定。也可选择仅含一个 data.xp3 或 scenario.xp3 的项目目录。\\n\\n选择示例会自动检查。手动粘贴路径后点击检查项目。路线检查超过上限时可以关闭额外检查，单独验证初始状态。\\n\\n生成网页后点击在浏览器中打开。请保留导出的 JSON 进度文件。\\n\\n检查项目可识别部分不支持的目录标记，不会执行其程序。请求打开网页后可手动记录试玩进度，重新检查或更换路径会清空。\\n\\n限有权使用的本地项目。请阅读随包 README.md 和 LICENSE。".Replace("\\n","\n"),"GalWeb  使用说明"));
         AllowDrop=true;
         DragEnter+=(o,e)=>{if(!busy&&e.Data.GetDataPresent(DataFormats.FileDrop))e.Effect=DragDropEffects.Copy;};
         DragDrop+=(o,e)=>{if(busy)return;var files=e.Data.GetData(DataFormats.FileDrop) as string[];
@@ -183,7 +200,7 @@ sealed class GalWeb : Form {
     async void Run(bool build){
         if(busy)return;
         var request=new JavaScriptSerializer().Serialize(new {op=build?"build":"check",root=input.Text.Trim().Trim('"'),@out=output.Text.Trim().Trim('"'),routes=routes.Checked,stamp=stamp});
-        busy=true;exported=null;stamp=null;
+        busy=true;ClearEvidence();exported=null;stamp=null;
         status.Text=build?"正在生成…":"正在检查…";status.ForeColor=Teal;
         summary.Text=build?"重新核对来源，生成独立 HTML。":"读取入口，检查语法和跳转目标。";
         metrics.Text=details.Text=notice.Text=engine.Text="";
@@ -193,6 +210,14 @@ sealed class GalWeb : Form {
             if(!(bool)info["ok"]){
                 status.Text="操作未完成";status.ForeColor=C("AC3417");
                 summary.Text=Convert.ToString(info["message"]);
+                var finding=info.ContainsKey("finding")?info["finding"] as Dictionary<string,object>:null;
+                if(finding!=null){
+                    status.Text=Convert.ToString(finding["state"]);
+                    engine.Text=Convert.ToString(finding["engine"]);
+                    notice.Text=Convert.ToString(finding["tip"]);
+                    details.Text="未生成网页，未启动项目中的程序。";
+                    return;
+                }
                 notice.Text="请核对入口文件、目录与语法。问题解决后可重新检查。";
                 return;
             }
