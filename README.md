@@ -1,4 +1,4 @@
-# GalWeb · Source Alpha
+# GalWeb · Desktop Preview
 
 **将 Galgame 的引擎运行能力带给浏览器。**
 
@@ -8,21 +8,27 @@ GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。�
 
 **English:** GalWeb brings game-specific runtime compatibility to the browser, not just game detection. It aims to reuse engine adapters and Web runtimes to let users play supported, lawfully acquired visual novels across platforms.
 
-目前公开核心仍提供受限的 Ren’Py 与 KAG 明文转换和离线 HTML 播放，另有独立的统一运行中心源码开发预览。各引擎支持程度、实测条件和公开版本范围均以本文兼容性记录及对应发布说明为准。
+**GalWeb 是独立应用，不是浏览器插件，不需要安装浏览器扩展。** 当前 Windows 图形版既支持有限脚本转换与离线网页，也提供统一浏览器运行中心，连接用户依法自备的指定版本运行器。各引擎的公开支持范围与本机开发测试记录须分开理解。
 
 这是独立试验项目，与其他同名或名称相近的项目无关联，也不代表任何原引擎的官方网站或官方产品。原创核心及随附示例采用 [GPL-3.0-only](LICENSE)，请同时阅读 [来源与许可](NOTICE.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ## Windows 图形版下载
 
-**[GalWeb Desktop 0.3.2 Preview（Windows x64，34.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.2-preview/GalWeb-Desktop-0.3.2-preview-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [桌面版文档与构建](desktop/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview) · [旧版 0.3.0 RC1](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1) · [旧版 0.2.0 Alpha](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha)
+**[GalWeb Desktop 0.3.3 Preview（Windows x64，约 35.5 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.3-preview/GalWeb-Desktop-0.3.3-preview-win-x64.zip)** · [发布说明、对应源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.3-preview) · [桌面版文档和构建](desktop/README.md) · [浏览器运行中心](desktop/center/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.2 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview) · [旧版 0.3.0 RC1](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1)
 
-解压完整 ZIP 后双击 `GalWeb.exe`。适用于 Windows 10/11 x64、.NET Framework 4.8，随附 Node.js 24.24.0，程序未签名。0.3.2 Preview 保留有限明文 Ren’Py/KAG 及未保护标准单包 XP3/KAG 转换和启动诊断；新增独立离线网页、本机 Node 逻辑处理与浏览器显示、自备可信 GW1 运行器三种模式。GW1 需要适配接口及手动配对，并非任意 EXE 启动或安全沙箱。对同一受支持导入项目，可通过手动导出和导入 JSON 跨模式恢复进度；请在刷新、关闭或切换模式前导出，不是自动存档、跨设备同步或原商业存档互通。两套原创 Ren’Py/KAG 示例通过独立 GUI 与 Chrome 检查，包括分支、KAG 子剧本恢复、错误配对、断开与退出释放服务。默认系统浏览器实际出窗、SmartScreen 和长会话性能未重新验证。本版本未新增已验证商业游戏入口；开发版矩阵不代表公开包支持承诺，未随包分发商业资源、用户存档、未发布的其他实验运行器。
+解压完整 ZIP，双击 `GalWeb.exe`。需要 Windows 10/11 x64、.NET Framework 4.8 和现代浏览器，随包提供固定 Node.js 24.24.0。无需浏览器扩展、全局 Node 或管理员权限。程序未签名。
+
+- **内置可用**：受限明文 Ren’Py/KAG、标准未保护单索引纯脚本 XP3 转换、独立 HTML、本机运行和可信 GW1 配对；手动 JSON 导出/导入进度。不是原商业游戏存档的替代品。
+- **统一运行中心**：按照固定版本和内容清单接入用户自备 Ren’Py Web 8.5.3、ONScripterYuri 0.7.7beta、Kirikiroid2 Web + KAG3 for Z。外部引擎不随包提供，须依法自行取得并通过校验；仅接受文档所列输入子集。运行中心的标准纯脚本 XP3 新增有限续索引和共享段支持，未知语法、保护标志和校验失败依旧拒绝。
+- **其他入口**：授权明文交接、两份原创 RPG Maker MV/MZ 有限事件示例；Unity 仅作已有 Web 导出静态诊断，不运行原 Unity 游戏。不是完整 RPG Maker 或 Unity 引擎。
+
+验证范围：同一 Windows x64 机器、桌面 Chrome 和原创示例。公开包经过干净解压、源码和许可核对、主窗口检查/生成以及浏览器分支和进度恢复测试；另独立验证了原生运行中心窗口、中心服务、缺组件提示及原创 RPG 示例。第三方运行器联测使用已核对自备组件及原创项目。未验证所有系统配置、默认系统浏览器实际弹窗、SmartScreen、真实文件链接的全部负例、移动平台或完整商业游戏。详见 [桌面版说明](desktop/README.md)；发布 ZIP 为对应源码及 Windows 二进制便携包，不等同 GitHub 自动生成的仓库源码归档。
 
 ## 引擎模块开发预览（15.65，仅源码）
 
 [统一运行中心 15.65 源码与使用说明](runtime-preview/15.65/README.md) · [许可与外部组件说明](runtime-preview/15.65/NOTICE.md) · [源码 SHA-256 清单](runtime-preview/15.65/SHA256SUMS.txt)
 
-本开发快照独立于上面的 0.3.2 Windows 可下载版本。新增统一模块界面：KiriKiri/KAG3、Ren’Py、ONScripterYuri 的有限 Web 运行路径，QLIE/AGES 合法明文交接及封包诊断，RPG Maker MV/MZ 的受限原创事件，以及 Unity Web 导出静态诊断。外部运行器需要用户自行依法取得指定版本并配置；本快照不提供完整运行时、商业游戏或新的 Windows 安装包，也不增加已验证的商业原始入口数量。验证范围见源码说明，不能据此认定全部商业游戏可运行。
+本快照是 0.3.3 运行中心的较早开发源版本，与最终下载包的范围不同。新增统一模块界面：KiriKiri/KAG3、Ren’Py、ONScripterYuri 的有限 Web 运行路径，QLIE/AGES 合法明文交接及封包诊断，RPG Maker MV/MZ 的受限原创事件，以及 Unity Web 导出静态诊断。外部运行器需要用户自行依法取得指定版本并配置；本快照不提供完整运行时、商业游戏或新的 Windows 安装包，也不增加已验证的商业原始入口数量。验证范围见源码说明，不能据此认定全部商业游戏可运行。
 
 ## 浏览器运行基础技术预览（15.69，仅部分源码）
 
@@ -80,7 +86,7 @@ node galweb.mjs build demo/kag Kag.html
 
 ## 游戏兼容性测试记录（开发版）
 
-截至 2026-12-31，GalWeb 开发版已有 **28 个游戏或体验版记录**的浏览器或独立运行器实测（17 个正式游戏原始入口、5 个辅助入口、1 个独立体验版、5 个 AliceSoft 归档样本）；35 个视觉小说标题组的兼容性矩阵中，17 个有原始入口记录、5 个有辅助入口记录、13 个仍待适配。辅助入口仅限章节或事件，不等同于正式新游戏入口。其中 5 款有代表性长路线记录。原始入口通过并不代表核心玩法或完整游戏已适配。下表是开发进度，不是当前公开版的游戏支持承诺：本仓库提供上文所述的 Ren’Py/KAG 明文核心、桌面 Preview 延续的受限未保护单包 XP3/KAG 适配器及原创演示；一些测试依赖尚未纳入公开版的专用适配器或独立运行器。未保留真实游戏的原文、画面、音乐、存档或文件于本仓库。
+截至 2026-12-31，GalWeb 开发版已有 **28 个游戏或体验版记录**的浏览器或独立运行器实测（17 个正式游戏原始入口、5 个辅助入口、1 个独立体验版、5 个 AliceSoft 归档样本）；35 个视觉小说标题组的兼容性矩阵中，17 个有原始入口记录、5 个有辅助入口记录、13 个仍待适配。辅助入口仅限章节或事件，不等同于正式新游戏入口。其中 5 款有代表性长路线记录。原始入口通过并不代表核心玩法或完整游戏已适配。下表是开发进度，不是当前公开版的游戏支持承诺：本仓库提供上文所述的 Ren’Py/KAG 明文核心、桌面 Preview 的受限未保护 XP3/KAG 适配器、统一运行中心、外部运行器接口及原创演示；一些测试依赖尚未纳入公开版的专用适配器或独立运行器。未保留真实游戏的原文、画面、音乐、存档或文件于本仓库。
 
 | 游戏 | 引擎 | 实测结果 | 已知限制 |
 | --- | --- | --- | --- |

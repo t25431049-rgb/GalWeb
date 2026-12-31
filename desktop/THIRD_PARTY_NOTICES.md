@@ -6,3 +6,6 @@ XP3 容器结构根据 [KiriKiri Z 标准格式读入端](https://github.com/krk
 - Node.js 本身为 MIT 授权，其他组件各依其原有条款。便携包保留[该版本完整许可和通知](https://github.com/nodejs/node/blob/v24.24.0/LICENSE)，见 runtime/NODE-LICENSE.txt。该文件 SHA-256 为 0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b。[上游源代码](https://nodejs.org/dist/v24.24.0/node-v24.24.0.tar.xz) SHA-256 为 8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd。
 - 源码包没有 runtime 目录。构建时下载上述两个文件或由构建者提供。未使用 npm 包、第三方控件或外部图标。
 - Windows、.NET Framework 4.8、编译器、PowerShell、系统字体和浏览器由用户的系统提供，不随包附带。core 目录的 [第三方说明](core/THIRD_PARTY_NOTICES.md) 只针对独立脚本转换核心。
+
+
+运行中心附带原创代码和受信版本清单。Web 运行器、SDK、游戏素材和字体均不在发行包中，须单独遵守其许可。详见 [外部组件来源](center/web/THIRD_PARTY_NOTICES.md) 和 [运行中心声明](center/NOTICE.md)。

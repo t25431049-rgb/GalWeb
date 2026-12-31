@@ -12,12 +12,12 @@ using System.Windows.Forms;
 using System.Reflection;
 
 [assembly: AssemblyTitle("GalWeb")]
-[assembly: AssemblyProduct("GalWeb Desktop Alpha")]
-[assembly: AssemblyVersion("0.3.2.0")]
+[assembly: AssemblyProduct("GalWeb Desktop Preview")]
+[assembly: AssemblyVersion("0.3.3.0")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 GalWeb contributors")]
 
-sealed class GalWeb : Form {
-    const string Home="GalWeb   /   Desktop Alpha";
+sealed partial class GalWeb : Form {
+    const string Home="GalWeb   /   Desktop Preview";
     readonly string app=AppDomain.CurrentDomain.BaseDirectory;
     static Color C(string hex){return ColorTranslator.FromHtml("#"+hex);}
     static readonly Color Ink=C("192B3E"),Muted=C("53647A"),Teal=C("006956"),Paper=C("EFF4F6"),Light=C("E3F4EF"),Blue=C("DEE9F0");
@@ -201,8 +201,9 @@ sealed class GalWeb : Form {
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         var head=Box(this,0,0,938,78,Ink);
         Txt(head,"GalWeb",23,9,164,57,30,Color.White,true);
-        Txt(head,"本地剧本转换器",193,18,222,42,18,C("D1E2EA"));
-        Txt(head,"Preview   /   0.3.2",710,21,207,38,14,C("99E4CB"),true);
+        Txt(head,"本地转换与运行",193,18,222,42,18,C("D1E2EA"));
+        Btn(head,"centerButton","浏览器运行中心",478,17,198,44,C("99E4CB"),Ink,Center);
+        Txt(head,"Preview   /   0.3.3",710,21,207,38,14,C("99E4CB"),true);
         var left=Box(this,22,98,580,474,Color.White);
         var right=Box(this,620,98,296,474,Color.White);
         Txt(left,"01   选择项目",24,14,300,34,19,Ink,true);
@@ -224,7 +225,7 @@ sealed class GalWeb : Form {
         mutable.Add(pairing);
         pairing.TextChanged+=(o,e)=>{if(!busy&&Paired)SwitchMode();};
         mode.SelectedIndexChanged+=(o,e)=>SwitchMode();
-        FormClosed+=(o,e)=>Disconnect();
+        FormClosed+=(o,e)=>{CloseCenter();Disconnect();};
         var card=Box(left,24,261,532,134,C("F1F6F7"));
         status=Txt(card,"",14,7,198,28,16,Teal,true);status.Name="state";
         engine=Txt(card,"",217,7,302,28,15,Ink,true);
@@ -340,6 +341,13 @@ sealed class GalWeb : Form {
     [STAThread]static void Main(){
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new GalWeb());
+        var runtime=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"runtime","node.exe");
+        try{
+            using(var handle=File.Open(runtime,FileMode.Open,FileAccess.Read,FileShare.Read))
+            using(var hasher=System.Security.Cryptography.SHA256.Create()){
+                if(BitConverter.ToString(hasher.ComputeHash(handle)).Replace("-","")!="48D1892809AC34D21AED7B21B3FBF6D6A4273B34A6637215E02F2D8FCEFCB38E")throw new InvalidDataException();
+                Application.Run(new GalWeb());
+            }
+        }catch(Exception){MessageBox.Show("桌面程序未能正常运行，请核对便携包完整性和 runtime 中的 Node.js 版本。","GalWeb");}
     }
 }

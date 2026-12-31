@@ -1,6 +1,20 @@
-# GalWeb Desktop 0.3.2 Preview
+# GalWeb Desktop 0.3.3 Preview
 
-基于 v0.3.1-preview。独立网页仍为默认模式。通过项目检查后，第 02 栏可选择随包本机逻辑或显式配对自备 GW1 运行器，再用浏览器显示。参阅[配对、停止与进度说明](RUNNERS.md)。新增模式沿用同一导入范围，不代表更多商业游戏已经兼容。
+GalWeb 是 Windows x64 独立应用。解压完整便携包后双击 **GalWeb.exe**，用浏览器玩受支持的本地项目。无需浏览器扩展、全局 Node.js 或管理员权限。使用 Windows 10/11、.NET Framework 4.8 和现代浏览器。程序未签名，尚未验证移动平台。
+
+## 选择运行路径
+
+| 入口 | 能力和使用条件 |
+| --- | --- |
+| 主窗口 → 检查项目 → 生成网页 | 受限明文 KAG、Ren’Py 和单索引纯脚本 XP3。输出独立 HTML，在网页导入导出 JSON 进度。可先点主窗口的原创示例。 |
+| 主窗口 → 本机服务或 GW1 | 使用内置逻辑或手动配对受信运行器，浏览器显示并接收输入。详见[配对说明](RUNNERS.md)。 |
+| 右上角 → 浏览器运行中心 | 选择自备组件目录，点击打开运行中心。选择对应引擎与合法项目，再点击打开运行页。支持核验指定版本的 Ren’Py Web、ONScripterYuri 和 Kirikiroid2 Web 加 KAG3。仅接收各自支持的子集。此入口的纯脚本 XP3 还支持单个空续索引头。 |
+| 运行中心 → 明文交接或 RPG 事件 | 只支持授权转换后的明文交接和两份受限原创 RPG 事件。无需额外引擎。 |
+| 运行中心 → Unity | 只检查已有 Web 导出布局，不执行导出文件。 |
+
+详见[组件版本、路径和限制](center/README.md)。第三方游戏运行器由用户自备。未包含商业作品、翻译、游戏音画、私有开发运行层或应用商店客户端。仅导入有权使用的可信项目，不运行游戏目录里的 EXE。请在切换前先保存并关闭游戏页，再停止服务。仅在本机使用，不分享含令牌的地址。
+
+## 主窗口的明文和离线模式
 
 ## 启动诊断
 
@@ -29,13 +43,13 @@
 
 在解压目录中用 PowerShell 运行 `./runtime/node.exe fixture.mjs xp3-example` 生成独立原创测试包，选择 xp3-example 文件夹检查两条选择路线。运行 `./runtime/node.exe xp3-test.mjs` 进行正反控。适配器仅在内存中读取受限脚本，不提取媒体、执行插件、解密或忽略校验失败。未适配补丁、嵌入 EXE、TJS、资源替换及复杂 UI。该能力仅对测试例做过验证，不代表商业游戏支持。
 
-Windows x64 的本地明文剧本转换工具。解压完整 ZIP 后双击 **GalWeb.exe**。保留同目录的 runtime、core 和 worker.mjs。使用 Windows 10 或 11、.NET Framework 4.8 和现代浏览器。无需另装 Node.js、npm、Python 或管理员权限。可执行文件未签名。
+Windows x64 的本地明文剧本转换工具。解压完整 ZIP 后双击 **GalWeb.exe**。保留同目录的 runtime、center、core 和其他文件。使用 Windows 10 或 11、.NET Framework 4.8 和现代浏览器。无需另装 Node.js、npm、Python 或管理员权限。可执行文件未签名。
 
 1. 点击「纸船的回信」或「山顶的两盏灯」试用。自己的项目可拖入窗口、浏览选择，或粘贴目录后点「检查项目」。
 2. 选择项目目录以外的输出文件夹。默认放在文档目录的 GalWeb 文件夹。检查通过后点击「生成网页」，每次写一个新文件。
 3. 点击「在浏览器中打开」，用「继续」和选项推进。点击「导出进度」保存 JSON。下次打开同一网页，通过「导入进度」恢复。
 
-## 兼容范围
+## 独立网页兼容范围
 
 | 输入 | 条件 |
 | --- | --- |
@@ -56,7 +70,7 @@ Windows x64 的本地明文剧本转换工具。解压完整 ZIP 后双击 **Gal
 ./build.ps1 -NodePath './runtime/node.exe' -LicensePath './runtime/NODE-LICENSE.txt'
 ```
 
-使用系统 .NET Framework C# 编译器。构建时按 core-pinned.txt 校验 24 个核心文件（与上版一致）。若修改核心，请一并审查和更新清单。ZIP 中 SHA256SUMS.txt 列出除清单自身外的全部文件。不同构建时间、编译器标记和压缩元数据可能导致文件哈希变化。
+使用系统 .NET Framework C# 编译器。构建时按 core-pinned.txt 校验 24 个核心文件，核心说明已移除开发版测试记录。另按 center-pinned.txt 校验 67 个运行中心文件。若修改核心，请一并审查和更新清单。ZIP 中 SHA256SUMS.txt 列出除清单自身外的全部文件。不同构建时间、编译器标记和压缩元数据可能导致文件哈希变化。
 
 本项目采用 [GPL-3.0-only](LICENSE)，参阅 [来源声明](NOTICE.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。不附带商业游戏资料。
 
@@ -65,3 +79,5 @@ Windows x64 的本地明文剧本转换工具。解压完整 ZIP 后双击 **Gal
 - **没有入口**。请选包含 script.rpy 或 first.ks 的目录，也可选包含 game/script.rpy、scenario/first.ks 或 data/scenario/first.ks 的项目根。根目录与 game 子目录里的 .rpyc 和 .rpa 只按文件名提示，不反序列化、不执行。可试用右侧内置示例。压缩项目仅支持上文所列单一标准 XP3。
 - **多个入口**。请选更具体的目录，或在项目根用 project.json 的 scripts 列出实际参与的同类明文剧本。例如 `{"id":"my-story","revision":1,"title":"Story","scripts":["script.rpy"]}`。清单不会自动采用未列出的第二份剧本。
 - **校验失败或受保护**。请选择有权使用且可直接读取的正确版本。当前候选不提供修复、解密或绕过校验的功能。
+
+当前验证限 Windows x64 与桌面 Chrome。应用给浏览器提供按引擎划分的运行能力，运行器清单与限制见 [运行中心说明](center/README.md)。无需安装浏览器扩展。未验证 Android 或 iOS。

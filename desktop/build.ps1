@@ -30,7 +30,16 @@ foreach($r in (Get-Content -LiteralPath (Join-Path $src 'core-pinned.txt'))){
     New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force|Out-Null
     Copy-Item -LiteralPath $item -Destination $target
 }
-foreach($name in @('adapters.mjs','diagnosis.mjs','diagnosis-test.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','directory.mjs','runner.mjs','room.html','room.js','runner-test.mjs','RUNNERS.md','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
+foreach($r in (Get-Content -LiteralPath (Join-Path $src 'center-pinned.txt'))){
+    if($r -notmatch '^(center/[a-zA-Z0-9_./-]+) ([A-F0-9]{64})$' -or $r.Contains('..')){throw 'Invalid center manifest'}
+    $rel=$Matches[1];$hash=$Matches[2]
+    $item=Join-Path $src $rel
+    if((Get-FileHash -LiteralPath $item).Hash -ne $hash){throw "Center drift: $rel"}
+    $target=Join-Path $bin $rel
+    New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force|Out-Null
+    Copy-Item -LiteralPath $item -Destination $target
+}
+foreach($name in @('Center.cs','center-pinned.txt','adapters.mjs','diagnosis.mjs','diagnosis-test.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','directory.mjs','runner.mjs','room.html','room.js','runner-test.mjs','RUNNERS.md','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
 }
 # Original vector mark, rendered by the framework. Store it as ICO with a PNG image.
@@ -55,7 +64,7 @@ $previousOptions=$env:NODE_OPTIONS
 $previousPath=$env:NODE_PATH
 Push-Location $bin
 try{
-    & $compiler /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /utf8output /win32manifest:GalWeb.manifest "/win32icon:$ico" /out:GalWeb.exe /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll GalWeb.cs
+    & $compiler /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /utf8output /win32manifest:GalWeb.manifest "/win32icon:$ico" /out:GalWeb.exe /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll GalWeb.cs Center.cs
     if($LASTEXITCODE -ne 0){throw 'C# compile failed'}
     $env:NODE_OPTIONS=$null
     $env:NODE_PATH=$null
@@ -67,6 +76,13 @@ try{
     if($LASTEXITCODE -ne 0){throw 'Diagnosis tests failed'}
     & $node --no-addons runner-test.mjs
     if($LASTEXITCODE -ne 0){throw 'Runner tests failed'}
+    Push-Location (Join-Path $bin 'center')
+    try {
+        foreach($t in @('test.mjs','arc/test-delta.mjs','unity/test-unity.mjs','test-linked.mjs')){
+            & $node --no-addons $t
+            if($LASTEXITCODE -ne 0){throw "Engine center test failed: $t"}
+        }
+    } finally {Pop-Location}
     & $node --no-addons desktop-test.mjs
     if($LASTEXITCODE -ne 0){throw 'Desktop tests failed'}
 }finally{
@@ -78,7 +94,7 @@ $files=Get-ChildItem -LiteralPath $bin -Force -Recurse -File|Sort-Object FullNam
 $lines=foreach($file in $files){(Get-FileHash -LiteralPath $file.FullName).Hash+'  '+$file.FullName.Substring($bin.Length+1).Replace('\','/')}
 [IO.File]::WriteAllLines((Join-Path $bin 'SHA256SUMS.txt'),[string[]]$lines,[Text.Encoding]::ASCII)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip=Join-Path $dist 'GalWeb-Desktop-0.3.2-preview-win-x64.zip'
+$zip=Join-Path $dist 'GalWeb-Desktop-0.3.3-preview-win-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($bin,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 Write-Output $zip
 Write-Output (Get-FileHash -LiteralPath $zip).Hash

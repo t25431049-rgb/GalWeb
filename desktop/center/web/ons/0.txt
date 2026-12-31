@@ -1,0 +1,57 @@
+;mode640
+*define
+caption "Night Signal  /  GalWeb"
+savenumber 1
+selectcolor #c2ecfa,#ffc854
+game
+*start
+saveoff
+setwindow 45,290,23,5,21,21,3,8,0,1,1,#505869,19,263,620,458
+bg "night.bmp",1
+savefileexist %5,1
+if %5=1 goto *resume
+select "NIGHT SIGNAL  /  New game",*go,"About the signal",*about
+*resume
+select "NIGHT SIGNAL  /  New game",*go,"Load  log 01",*load,"About the signal",*about
+*load
+loadgame 1
+goto *start
+*about
+`Two lamps guide the last boat.\
+goto *start
+*go
+mov %1,0
+bg "harbor.bmp",1
+`Fog on the water. Which light should I send?\
+select "Amber pulse",*amber,"Blue  pulse",*blue
+*amber
+mov %1,3
+bg "amber.bmp",1
+`The east window fills with gold.\
+goto *log
+*blue
+mov %1,7
+bg "blue.bmp",1
+`Blue light travels over the west pier.\
+*log
+select "Save  log 01",*record,"Watch the horizon",*finish
+*record
+saveon
+savegame 1
+saveoff
+bg "saved.bmp",1
+`Log 01 written. Watch for the reply.\
+*finish
+if %1=3 goto *east
+if %1=7 goto *west
+bg #cc0033,1
+`No signal was sent.\
+goto *start
+*east
+bg "east.bmp",1
+`The eastern buoy flashes three times.\
+goto *start
+*west
+bg "west.bmp",1
+`Seven lights answer from the west pier.\
+goto *start
