@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Copyright (C) 2026 GalWeb contributors · SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GalWeb · 本机运行</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10202b;color:#eff9ff;font:17px/1.7 system-ui,sans-serif}main{width:min(92%,780px);margin:8vh auto}header,footer,#controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:1.55rem;margin:0}article{border:1px solid #547889;border-radius:18px;background:#19313f;overflow:hidden;margin:25px auto}section{padding:clamp(20px,5vw,40px)}#speaker,small{color:#a3ecda}#line{font-size:1.25rem;min-height:5rem;white-space:pre-wrap;overflow-wrap:anywhere}button,label{display:inline-block;font:inherit;background:#20485b;color:inherit;border:1px solid #719da9;padding:8px 20px;cursor:pointer;border-radius:12px}button:hover,label:hover,button:focus-visible,label:focus-within{outline:2px solid white}#controls button{color:#123133;background:#a3ecda;font-weight:650}img{display:block;max-height:45vh;width:100%;object-fit:contain}img[hidden]{display:none}input{position:absolute;opacity:0;width:1px}#note{color:#c0d7e0;font-size:.9rem}
+</style>
+<main><header><h1 id="title">GalWeb</h1><small>本机运行器 · 请保留桌面窗口</small></header>
+<article><img hidden id="art" alt=""><section><b id="speaker"></b><p id="line"></p><div id="controls"></div></section></article>
+<footer><button disabled id="save">导出进度</button><label>导入进度<input type="file" id="load" accept=".json"></label></footer>
+<p id="note" role="status">正在读取当前状态…</p></main><script src="/room.js"></script></html>
