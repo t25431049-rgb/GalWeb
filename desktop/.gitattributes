@@ -1,4 +1,6 @@
 * text=auto eol=lf
 core/** -text
+vendor/** -text
+center/** -text
 *.exe binary
 *.zip binary

@@ -42,6 +42,16 @@ foreach($r in (Get-Content -LiteralPath (Join-Path $src 'center-pinned.txt'))){
 foreach($name in @('Center.cs','center-pinned.txt','adapters.mjs','diagnosis.mjs','diagnosis-test.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','directory.mjs','runner.mjs','room.html','room.js','runner-test.mjs','RUNNERS.md','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
 }
+foreach($name in @('Steam.cs','steam.mjs','depot.mjs','steam-test.mjs')){
+    Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
+}
+New-Item -ItemType Directory -Path (Join-Path $bin 'vendor') | Out-Null
+foreach($name in @('vdf.ts','LICENSE')){
+    $file=Join-Path $src ('vendor/'+$name)
+    $expected=if($name -eq 'vdf.ts'){'1B4C9F6106E5E93576D57F732C4B6751F837EF488F2E466D8150651295271A87'}else{'9221C2F936159B8446D329249FB4C0F25BE510F447383A0F13336AC7985668A3'}
+    if((Get-FileHash -LiteralPath $file).Hash -ne $expected){throw "Unexpected Steam parser component: $name"}
+    Copy-Item -LiteralPath $file -Destination (Join-Path $bin 'vendor')
+}
 # Original vector mark, rendered by the framework. Store it as ICO with a PNG image.
 Add-Type -AssemblyName System.Drawing
 $ico=Join-Path $dist 'brand.ico'
@@ -64,7 +74,7 @@ $previousOptions=$env:NODE_OPTIONS
 $previousPath=$env:NODE_PATH
 Push-Location $bin
 try{
-    & $compiler /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /utf8output /win32manifest:GalWeb.manifest "/win32icon:$ico" /out:GalWeb.exe /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll GalWeb.cs Center.cs
+    & $compiler /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /utf8output /win32manifest:GalWeb.manifest "/win32icon:$ico" /out:GalWeb.exe /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll GalWeb.cs Center.cs Steam.cs
     if($LASTEXITCODE -ne 0){throw 'C# compile failed'}
     $env:NODE_OPTIONS=$null
     $env:NODE_PATH=$null
@@ -85,6 +95,8 @@ try{
     } finally {Pop-Location}
     & $node --no-addons desktop-test.mjs
     if($LASTEXITCODE -ne 0){throw 'Desktop tests failed'}
+    & $node --no-addons steam-test.mjs
+    if($LASTEXITCODE -ne 0){throw 'Steam tests failed'}
 }finally{
     $env:NODE_OPTIONS=$previousOptions
     $env:NODE_PATH=$previousPath
@@ -94,7 +106,7 @@ $files=Get-ChildItem -LiteralPath $bin -Force -Recurse -File|Sort-Object FullNam
 $lines=foreach($file in $files){(Get-FileHash -LiteralPath $file.FullName).Hash+'  '+$file.FullName.Substring($bin.Length+1).Replace('\','/')}
 [IO.File]::WriteAllLines((Join-Path $bin 'SHA256SUMS.txt'),[string[]]$lines,[Text.Encoding]::ASCII)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip=Join-Path $dist 'GalWeb-Desktop-0.3.3-preview-win-x64.zip'
+$zip=Join-Path $dist 'GalWeb-Desktop-0.3.4-preview-win-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($bin,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 Write-Output $zip
 Write-Output (Get-FileHash -LiteralPath $zip).Hash

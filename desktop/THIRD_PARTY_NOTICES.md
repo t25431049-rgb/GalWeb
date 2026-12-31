@@ -1,5 +1,8 @@
 # 第三方组件
 
+- Steam 清单解析使用 Hubert Walczak 和 [steam-game-path](https://github.com/osztenkurden/steam-game-path/tree/a77da51b5870bafda993d5dc26324b0e816cdc1e) 贡献者的 [tsc/vdf.ts](https://github.com/osztenkurden/steam-game-path/blob/a77da51b5870bafda993d5dc26324b0e816cdc1e/tsc/vdf.ts)。[原始源码](vendor/vdf.ts)与 [MPL-2.0 全文](vendor/LICENSE) 同包提供，保留原许可，未修改。没有运行 npm 安装或构建脚本。
+- `depot.mjs` 根据 [SteamKit2 的文件格式说明和实现](https://github.com/SteamRE/SteamKit/blob/master/SteamKit2/SteamKit2/Types/DepotManifest.cs) 及 [公开的内容清单结构](https://github.com/SteamDatabase/Protobufs/blob/master/steam/content_manifest.proto) 独立编写，仅限本机元数据比较。没有包含 Steam 客户端、Steamworks SDK 或 SteamKit 二进制。GalWeb 独立开发，未经 Valve 背书。
+
 XP3 容器结构根据 [KiriKiri Z 标准格式读入端](https://github.com/krkrz/krkrz/blob/master/base/XP3Archive.cpp) 和自制数据进行核对。js 实现及测试为本项目原创，使用 Node 内置 zlib，未分发原引擎代码、游戏数据或外部解包工具。
 
 - runtime/node.exe 是官方 [Node.js v24.24.0，Windows x64](https://nodejs.org/dist/v24.24.0/win-x64/node.exe)。构建时对照[官方 SHA-256](https://nodejs.org/dist/v24.24.0/SHASUMS256.txt) 校验。摘要为 48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e。仅作为独立进程执行本包中的 JavaScript 模块。

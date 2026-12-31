@@ -13,11 +13,11 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("GalWeb")]
 [assembly: AssemblyProduct("GalWeb Desktop Preview")]
-[assembly: AssemblyVersion("0.3.3.0")]
+[assembly: AssemblyVersion("0.3.4.0")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 GalWeb contributors")]
 
 sealed partial class GalWeb : Form {
-    const string Home="GalWeb   /   Desktop Preview";
+    const string Home="GalWeb   /   Desktop 0.3.4 Preview";
     readonly string app=AppDomain.CurrentDomain.BaseDirectory;
     static Color C(string hex){return ColorTranslator.FromHtml("#"+hex);}
     static readonly Color Ink=C("192B3E"),Muted=C("53647A"),Teal=C("006956"),Paper=C("EFF4F6"),Light=C("E3F4EF"),Blue=C("DEE9F0");
@@ -58,7 +58,7 @@ sealed partial class GalWeb : Form {
     async void StartRoom(){
         if(busy||!Local||stamp==null)return;
         var json=new JavaScriptSerializer();
-        var request=json.Serialize(new {root=input.Text.Trim().Trim('"'),stamp=stamp,code=Paired?pairing.Text.Trim():""});
+        var request=json.Serialize(new {root=input.Text.Trim().Trim('"'),stamp=stamp,steam=steamLink,code=Paired?pairing.Text.Trim():""});
         busy=true;Disconnect();ClearEvidence();Enable();
         status.Text="正在核对…";status.ForeColor=Teal;
         summary.Text="核对项目和运行器的状态、读档能力。";notice.Text="";
@@ -128,6 +128,7 @@ sealed partial class GalWeb : Form {
         var field=Place(inner,new TextBox{Name=id,AccessibleName=label,BorderStyle=BorderStyle.None,Font=Face(14,false),
           ForeColor=Ink,BackColor=inner.BackColor,MaxLength=240},10,8,416,23);
         field.TextChanged+=(o,e)=>{
+            if(field==input)steamLink=null;
             if(busy||status==null)return;
             if(field!=output||stamp==null){ResetState();return;}
             exported=null;ClearEvidence();
@@ -203,7 +204,7 @@ sealed partial class GalWeb : Form {
         Txt(head,"GalWeb",23,9,164,57,30,Color.White,true);
         Txt(head,"本地转换与运行",193,18,222,42,18,C("D1E2EA"));
         Btn(head,"centerButton","浏览器运行中心",478,17,198,44,C("99E4CB"),Ink,Center);
-        Txt(head,"Preview   /   0.3.3",710,21,207,38,14,C("99E4CB"),true);
+        Btn(head,"steamButton","Steam 本机库",701,17,197,44,Light,Teal,Steam);
         var left=Box(this,22,98,580,474,Color.White);
         var right=Box(this,620,98,296,474,Color.White);
         Txt(left,"01   选择项目",24,14,300,34,19,Ink,true);
@@ -278,8 +279,8 @@ sealed partial class GalWeb : Form {
             if(Environment.GetEnvironmentVariable(key)!=null)psi.EnvironmentVariables[key]=Environment.GetEnvironmentVariable(key);
         return psi;
     }
-    Dictionary<string,object> Worker(string request){
-        using(var p=Process.Start(Node("worker.mjs"))){
+    Dictionary<string,object> Worker(string request,string script="worker.mjs"){
+        using(var p=Process.Start(Node(script))){
             var stdout=p.StandardOutput.ReadToEndAsync();var stderr=p.StandardError.ReadToEndAsync();
             try{
                 var b=Encoding.UTF8.GetBytes(request);
@@ -295,7 +296,7 @@ sealed partial class GalWeb : Form {
     }
     async void Run(bool build){
         if(busy)return;
-        var request=new JavaScriptSerializer().Serialize(new {op=build?"build":"check",root=input.Text.Trim().Trim('"'),@out=output.Text.Trim().Trim('"'),routes=routes.Checked,stamp=stamp});
+        var request=new JavaScriptSerializer().Serialize(new {op=build?"build":"check",root=input.Text.Trim().Trim('"'),steam=steamLink,@out=output.Text.Trim().Trim('"'),routes=routes.Checked,stamp=stamp});
         Disconnect();busy=true;ClearEvidence();exported=null;stamp=null;
         status.Text=build?"正在生成…":"正在检查…";status.ForeColor=Teal;
         summary.Text=build?"重新核对来源，生成独立 HTML。":"读取入口，检查语法和跳转目标。";

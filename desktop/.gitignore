@@ -4,4 +4,6 @@ dist-*/
 /SHA256SUMS.txt
 *.zip
 *.html
+!room.html
+!center/**/*.html
 *-save.json

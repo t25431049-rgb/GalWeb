@@ -4,6 +4,7 @@ import {createHash, createHmac, randomBytes, timingSafeEqual} from 'node:crypto'
 import {createServer,request} from 'node:http'
 import {readFileSync,realpathSync} from 'node:fs'
 import {resolve} from 'node:path'
+import {checkSteam,saveScope} from './steam.mjs'
 import {createInterface} from 'node:readline'
 import {importFolder} from './adapters.mjs'
 import {makeSession} from './core/src/player.mjs'
@@ -94,8 +95,9 @@ function pair(code){
   r.on('error',fail);r.on('close',()=>clearTimeout(t));r.end(body)
  })
 }
-export async function bridge(p,code=''){
+export async function bridge(p,code='',steam=null){
  const {story,hash}=p,call=code?pair(code):async data=>handle(p,data)
+ const saved=saveScope(story,hash,steam)
  const info=await call({op:'probe'})
  if(info?.version!==1||!Array.isArray(info.capabilities)||!['state','replay'].every(c=>info.capabilities.includes(c)))bad('运行器缺少 v1 状态或读档能力。')
  if(info.hash!==hash||info.engine!==story.engine)bad('运行器与所选项目或版本不匹配。请重新配对。')
@@ -106,7 +108,7 @@ export async function bridge(p,code=''){
     ![v.text,v.speaker,v.at].every(t=>typeof t==='string')||(v.background!==null&&(!Object.hasOwn(story.media,v.background)||typeof v.background!=='string')))bad('运行器返回格式不符。')
   const art=v.background===null?null:story.media[v.background]
   return {kind:v.kind,title:story.title,text:v.text,speaker:v.speaker,options:v.options,art,
-   save:{format:1,id:story.id,revision:story.revision,engine:story.engine,at:v.at,inputs}}
+   save:{format:1,id:saved.id,revision:story.revision,engine:story.engine,at:v.at,inputs}}
  }
  await view([])
  const token=hex()
@@ -118,7 +120,7 @@ export async function bridge(p,code=''){
   if(req.method!=='POST'||req.url!=='/state'||req.headers.origin!==origin||!equal(req.headers['x-session'],token))return reply(403)
   const data=JSON.parse(await read(req,max))
   const loaded=Object.hasOwn(data,'load')
-  if(loaded)makeSession(story,data.load)
+  if(loaded)makeSession(saved,data.load)
   const v=await view(loaded?data.load.inputs:data.inputs)
   if(loaded&&v.save.at!==data.load.at)return reply(409)
   reply(200,JSON.stringify(v))
@@ -132,10 +134,11 @@ if(import.meta.main){
   input.on('close',()=>{ended=true;active?.stop()})
   input.once('line',async line=>{
    try{
-    const {root,stamp:checked,code}=JSON.parse(line)
+    const {root,stamp:checked,code,steam}=JSON.parse(line)
+    checkSteam(steam,root)
     const p=project(root)
     if(p.hash!==checked)bad('项目内容已变更，请重新检查。')
-    active=await bridge(p,code)
+    active=await bridge(p,code,steam)
     if(ended)return active.stop()
     console.log(JSON.stringify({ok:true,port:active.port,token:active.token}))
    }catch(e){console.log(JSON.stringify({ok:false,message:e.message}));input.close();process.stdin.pause()}

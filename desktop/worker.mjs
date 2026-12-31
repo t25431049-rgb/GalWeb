@@ -8,10 +8,12 @@ import {importFolder} from './adapters.mjs'
 import {checkRoutes} from './core/galweb.mjs'
 import {render} from './core/src/page.mjs'
 import {directory,fail} from './directory.mjs'
+import {checkSteam,saveScope} from './steam.mjs'
 let selected
 function execute(args){
  const {op,root,out,routes,stamp}=args
  if(!['check','build'].includes(op))fail('操作无效。')
+ checkSteam(args.steam,root)
  const base=realpathSync(directory(root))
  selected=base
  const {story,adapter,format}=importFolder(base)
@@ -24,7 +26,8 @@ function execute(args){
   const dir=directory(out,true)
   const diff=relative(base,dir)
   if(!diff||(!isAbsolute(diff)&&diff!=='..'&&!diff.startsWith('..'+sep)))fail('请选择项目目录之外的输出文件夹。')
-  const page=render(story)
+  checkSteam(args.steam,root)
+  const page=render(saveScope(story,digest,args.steam))
   mkdirSync(dir,{recursive:true})
   const target=join(realpathSync(directory(dir)),'GalWeb-'+story.id.slice(0,18)+'-'+randomUUID().slice(0,8)+'.html')
   const fd=openSync(target,'wx')

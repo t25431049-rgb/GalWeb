@@ -2,7 +2,7 @@
 
 **将 Galgame 的引擎运行能力带给浏览器。**
 
-GalWeb 的目标是构建一个跨引擎、跨平台的 Galgame 兼容层：让用户将自己合法拥有且受支持的游戏交给 GalWeb，由适配器读取剧本与资源、执行剧情、处理交互和存档，并在浏览器中运行。浏览器只提供 WebAssembly、WebGPU 等通用计算和渲染能力，并不会原生理解 Galgame 的引擎、脚本或封包；**为浏览器提供这些游戏特定的运行能力，正是 GalWeb 的核心价值。**
+GalWeb 的目标是构建一个跨引擎、跨平台的 Galgame 兼容层，重点支持用户自己合法拥有的 Steam 游戏库：让用户将自己合法拥有且受支持的游戏交给 GalWeb，由适配器读取剧本与资源、执行剧情、处理交互和存档，并在浏览器中运行。浏览器只提供 WebAssembly、WebGPU 等通用计算和渲染能力，并不会原生理解 Galgame 的引擎、脚本或封包；**为浏览器提供这些游戏特定的运行能力，正是 GalWeb 的核心价值。**
 
 GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。它采用受限脚本转换与真实开源运行器移植等互补路径。例如开发版 15.68 已通过 CrySirror QLIE WebAssembly 解释器，让两款真实游戏在 Chrome 中自原标题进入正文并在重启浏览器后读档。该模块尚未纳入公开 Windows 下载包。跨 Android、iOS/iPadOS、macOS 的统一运行核心是后续目标，尚未经过移动端实机验证。
 
@@ -14,21 +14,23 @@ GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。�
 
 ## Windows 图形版下载
 
-**[GalWeb Desktop 0.3.3 Preview（Windows x64，约 35.5 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.3-preview/GalWeb-Desktop-0.3.3-preview-win-x64.zip)** · [发布说明、对应源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.3-preview) · [桌面版文档和构建](desktop/README.md) · [浏览器运行中心](desktop/center/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.2 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview) · [旧版 0.3.0 RC1](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1)
+**[GalWeb Desktop 0.3.4 Preview（Windows x64，约 36.6 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.4-preview/GalWeb-Desktop-0.3.4-preview-win-x64.zip)** · [发布说明、对应源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.4-preview) · [桌面版文档和构建](desktop/README.md) · [浏览器运行中心](desktop/center/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.3 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.3-preview) · [旧版 0.3.2 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview)
 
-解压完整 ZIP，双击 `GalWeb.exe`。需要 Windows 10/11 x64、.NET Framework 4.8 和现代浏览器，随包提供固定 Node.js 24.24.0。无需浏览器扩展、全局 Node 或管理员权限。程序未签名。
+解压完整 ZIP，双击 `GalWeb.exe`。需要 Windows 10/11 x64、.NET Framework 4.8 和现代浏览器，随包提供固定 Node.js 24.24.0。无需浏览器扩展、全局 Node 或管理员权限。程序未签名。首次使用可直接打开主窗口的两份原创示例，无需额外下载引擎。
 
-- **内置可用**：受限明文 Ren’Py/KAG、标准未保护单索引纯脚本 XP3 转换、独立 HTML、本机运行和可信 GW1 配对；手动 JSON 导出/导入进度。不是原商业游戏存档的替代品。
-- **统一运行中心**：按照固定版本和内容清单接入用户自备 Ren’Py Web 8.5.3、ONScripterYuri 0.7.7beta、Kirikiroid2 Web + KAG3 for Z。外部引擎不随包提供，须依法自行取得并通过校验；仅接受文档所列输入子集。运行中心的标准纯脚本 XP3 新增有限续索引和共享段支持，未知语法、保护标志和校验失败依旧拒绝。
+- **Steam 本机库（0.3.4 新增）**：选择 Steam 客户端目录，粘贴官方游戏商店链接或输入 App ID，定位所选已安装游戏及构建号，再通过主窗口检查和转换受支持的项目。只读本机安装记录，可选的文件大小对照不是完整性、正版授权或签名验证。不会登录 Steam、启动游戏、修改安装或自动下载内容。Steam 导入不是所有游戏都可以转换的保证。
+- **独立进度**：从 Steam 入口导入后，基于 App ID、构建号和转换内容摘要隔离进度；检查、导出、启动本机服务时复核所选安装信息。请手动导出并保管 JSON。不同构建、内容或项目的保存不保证互通，不读取原版或 Steam 云存档。运行中心各引擎的浏览器存档规则独立；移动安装目录或复制便携包并不会自动备份浏览器配置中的存档或释放其缓存。
+- **内置可用**：受限明文 Ren’Py/KAG、标准未保护单索引纯脚本 XP3 转换、独立 HTML、本机运行和可信 GW1 配对。
+- **统一运行中心**：按照固定版本和内容清单接入用户自备 Ren’Py Web 8.5.3、ONScripterYuri 0.7.7beta、Kirikiroid2 Web + KAG3 for Z。外部引擎不随包提供，须依法自行取得并通过校验；仅接受文档所列输入子集。运行中心的标准纯脚本 XP3 支持有限续索引和共享段，未知语法、保护标志和校验失败依旧拒绝。
 - **其他入口**：授权明文交接、两份原创 RPG Maker MV/MZ 有限事件示例；Unity 仅作已有 Web 导出静态诊断，不运行原 Unity 游戏。不是完整 RPG Maker 或 Unity 引擎。
 
-验证范围：同一 Windows x64 机器、桌面 Chrome 和原创示例。公开包经过干净解压、源码和许可核对、主窗口检查/生成以及浏览器分支和进度恢复测试；另独立验证了原生运行中心窗口、中心服务、缺组件提示及原创 RPG 示例。第三方运行器联测使用已核对自备组件及原创项目。未验证所有系统配置、默认系统浏览器实际弹窗、SmartScreen、真实文件链接的全部负例、移动平台或完整商业游戏。详见 [桌面版说明](desktop/README.md)；发布 ZIP 为对应源码及 Windows 二进制便携包，不等同 GitHub 自动生成的仓库源码归档。
+验证范围：同一 Windows x64 机器、桌面 Chrome 和原创示例。独立从干净解压的 Windows 桌面界面验证了模拟 Steam 记录、合法商店 URL/App ID、生成原创项目网页、真实浏览器分支与关闭重开手动进度恢复，以及不同 App ID、构建号、内容的进度拒绝；保留旧版功能与明确适配范围。未验证其他机器、默认系统浏览器实际弹窗、SmartScreen、真实文件链接的全部负例、移动平台或完整商业游戏。详细见 [桌面版说明](desktop/README.md)；发布 ZIP 为对应源码及 Windows 二进制便携包，不等同 GitHub 自动生成的仓库源码归档。外部组件须按各自许可取得。
 
 ## 引擎模块开发预览（15.65，仅源码）
 
 [统一运行中心 15.65 源码与使用说明](runtime-preview/15.65/README.md) · [许可与外部组件说明](runtime-preview/15.65/NOTICE.md) · [源码 SHA-256 清单](runtime-preview/15.65/SHA256SUMS.txt)
 
-本快照是 0.3.3 运行中心的较早开发源版本，与最终下载包的范围不同。新增统一模块界面：KiriKiri/KAG3、Ren’Py、ONScripterYuri 的有限 Web 运行路径，QLIE/AGES 合法明文交接及封包诊断，RPG Maker MV/MZ 的受限原创事件，以及 Unity Web 导出静态诊断。外部运行器需要用户自行依法取得指定版本并配置；本快照不提供完整运行时、商业游戏或新的 Windows 安装包，也不增加已验证的商业原始入口数量。验证范围见源码说明，不能据此认定全部商业游戏可运行。
+本快照是运行中心的较早开发源版本，与最终下载包的范围不同。新增统一模块界面：KiriKiri/KAG3、Ren’Py、ONScripterYuri 的有限 Web 运行路径，QLIE/AGES 合法明文交接及封包诊断，RPG Maker MV/MZ 的受限原创事件，以及 Unity Web 导出静态诊断。外部运行器需要用户自行依法取得指定版本并配置；本快照不提供完整运行时、商业游戏或新的 Windows 安装包，也不增加已验证的商业原始入口数量。验证范围见源码说明，不能据此认定全部商业游戏可运行。
 
 ## 浏览器运行基础技术预览（15.69，仅部分源码）
 

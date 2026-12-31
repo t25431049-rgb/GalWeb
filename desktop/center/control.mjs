@@ -54,7 +54,7 @@ const server=createServer(async(req,res)=>{
  if(closing||req.headers.host!==origin.slice(7)||!req.url.startsWith(base)||req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&req.headers.origin!==origin)return send(403,{})
  const r=req.url.slice(base.length)
  if(req.method==='GET'&&r==='panel'){res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'});res.end(page);return}
- if(req.method==='GET'&&r==='status')return send(200,{api:1,version:'0.3.3-preview',catalog,busy,active:!!active,current})
+ if(req.method==='GET'&&r==='status')return send(200,{api:1,version:'0.3.4-preview',catalog,busy,active:!!active,current})
  if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-galweb']!=='1'||req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)return send(403,{})
  if(busy)return send(409,{error:'正在检查，请等待当前操作完成。'})
  busy=true
