@@ -7,7 +7,7 @@ import {openSync,closeSync,fstatSync,readSync,lstatSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {compileKag} from './core/src/kag.mjs'
 import {makeSession} from './core/src/player.mjs'
-function guard(v,msg){if(!v)throw Error('XP3 · '+msg)}
+function guard(v,msg,diagnostic){if(!v)throw Object.assign(Error('XP3 · '+msg),{diagnostic})}
 const u16=new TextDecoder('utf-16le',{fatal:true})
 const u8=new TextDecoder('utf-8',{fatal:true})
 const MB=1024*1024
@@ -60,7 +60,7 @@ function directory(read,len){
   }
   const h=fields.get('info'),parts=fields.get('segm'),sum=fields.get('adlr')
   guard(h?.length>=24&&sum?.length===4&&parts?.length&&parts.length%28===0,'缺失文件属性或校验码')
-  guard(h.readUInt32LE(0)===0,'受保护或未知属性，停止读取')
+  guard(h.readUInt32LE(0)===0,'受保护或未知属性，停止读取','blocked-flags')
   const actual=integer(h,4),packed=integer(h,12),chars=h.readUInt16LE(20)
   guard(chars<=180&&22+chars*2===h.length,'名称长度不符')
   const key=u16.decode(h.subarray(22)).replaceAll('\\','/').normalize('NFC')
@@ -101,7 +101,7 @@ export function loadXp3(path){
   const list=directory(read,stat.size),source=new Map(),hash=createHash('sha256').update('kag-xp3/1\n')
   for(const {key,spans,checksum} of list){
    const bytes=Buffer.concat(spans.map(p=>data(read(p.start,p.encoded),p.bytes,p.method)))
-   guard(adler32(bytes)===checksum,'脚本校验失败')
+   guard(adler32(bytes)===checksum,'脚本校验失败','checksum')
    let text
    try{text=(bytes[0]===255&&bytes[1]===254?u16:u8).decode(bytes)}catch{throw Error('XP3 · 脚本必须为 UTF-8 或带 BOM 的 UTF-16LE')}
    guard(!text.includes('\0'),'非明文脚本')
