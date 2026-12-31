@@ -6,9 +6,9 @@
 
 ## Windows 图形版下载
 
-**[GalWeb Desktop 0.2.0 Alpha（Windows x64，33.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.2.0-alpha/GalWeb-Desktop-0.2.0-alpha-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha) · [桌面版文档与构建](desktop/README.md)
+**[GalWeb Desktop 0.3.0 RC1（Windows x64，33.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.0-rc1/GalWeb-Desktop-0.3.0-rc1-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1) · [桌面版文档与构建](desktop/README.md) · [旧版 0.2.0 Alpha](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha)
 
-解压完整 ZIP 后双击 `GalWeb.exe`。可视化选择项目目录、检查、转换与打开浏览器，无需另装 Node.js。适用于 Windows 10/11 x64、.NET Framework 4.8，程序未签名。当前桌面 Alpha 复用下文的有限明文 Ren’Py/KAG 转换核心；开发版兼容性记录并非该公开包的已支持游戏列表。
+解压完整 ZIP 后双击 `GalWeb.exe`。可视化选择项目目录、检查、转换与打开浏览器，无需另装 Node.js。适用于 Windows 10/11 x64、.NET Framework 4.8，程序未签名。当前桌面 RC1 支持下文的有限明文 Ren’Py/KAG，并新增受限、未保护的标准单包 XP3/KAG 明文脚本入口及明确错误诊断；仅通过原创样例验证，尚不代表商业 XP3 游戏普遍兼容。开发版兼容性记录并非该公开包的已支持游戏列表；本机窗口协同模式不随本包公开。
 
 ## 快速开始
 
