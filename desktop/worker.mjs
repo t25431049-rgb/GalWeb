@@ -3,9 +3,11 @@
 import {readFileSync,realpathSync,lstatSync,mkdirSync,writeFileSync,closeSync,openSync,unlinkSync} from 'node:fs'
 import {relative,resolve,join,isAbsolute,parse,sep} from 'node:path'
 import {randomUUID,createHash} from 'node:crypto'
+import {diagnosis} from './diagnosis.mjs'
 import {importFolder} from './adapters.mjs'
 import {checkRoutes} from './core/galweb.mjs'
 import {render} from './core/src/page.mjs'
+let selected
 function fail(s){throw Error(s)}
 function directory(name,create=false){
  if(typeof name!=='string'||!/^[a-z]:[\\/]/i.test(name)||name.length>208||/[\0-\x1f"<>|*?:]/.test(name.slice(2)))fail('请选择本地盘符下的目录，路径不超过 208 个字符。')
@@ -25,13 +27,14 @@ function execute(args){
  const {op,root,out,routes,stamp}=args
  if(!['check','build'].includes(op))fail('操作无效。')
  const base=realpathSync(directory(root))
+ selected=base
  const {story,adapter,format}=importFolder(base)
  const digest=createHash('sha256').update(JSON.stringify(story)).digest('hex')
- const info={ok:true,title:story.title,stamp:digest,...story.stats}
+ const info={ok:true,playback:'unverified',title:story.title,stamp:digest,...story.stats}
  info.engine=format;info.adapter=adapter
  if(routes===true)info.check=checkRoutes(story)
  if(op==='build'){
-  if(digest!==stamp)fail('项目内容已变更，请重新检查再生成。')
+  if(digest!==stamp)throw Object.assign(Error('项目内容已变更，请重新检查再生成。'),{diagnostic:'changed'})
   const dir=directory(out,true)
   const diff=relative(base,dir)
   if(!diff||(!isAbsolute(diff)&&diff!=='..'&&!diff.startsWith('..'+sep)))fail('请选择项目目录之外的输出文件夹。')
@@ -50,6 +53,7 @@ try{
 }catch(error){
  const why=({EACCES:'没有文件权限，请选择可读写的本地目录。',EPERM:'没有访问权限。',ENOENT:'清单指定的文件不存在。',ENOSPC:'磁盘空间不足。',EEXIST:'输出已存在，未覆盖。',ENAMETOOLONG:'路径太长，请缩短路径。'})[error.code]
  const msg=why||(error instanceof SyntaxError?'项目清单 JSON 无效，请检查格式。':String(error.message).slice(0,320))
- process.stdout.write(JSON.stringify({ok:false,message:msg}))
+ const finding=diagnosis(selected,error)
+ process.stdout.write(JSON.stringify({ok:false,message:finding?.message??msg,finding}))
  process.exitCode=1
 }
