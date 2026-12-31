@@ -1,0 +1,90 @@
+[
+  {
+    "key": "kag",
+    "label": "KiriKiri / KAG3",
+    "level": "runtime",
+    "version": "Kirikiroid2 Web · KAG3 for Z",
+    "info": "第三方 WebAssembly 运行时。限定 first.ks 静态文字、链接、跳转与书签。仅接收独立明文目录或校验通过的纯 KS 标准封包。",
+    "save": "浏览器本地书签，按完整运行时与剧本摘要隔离",
+    "actions": {
+      "project": "选择 KS 文件夹",
+      "xp3": "选择 XP3",
+      "demo": "试用明文项目",
+      "demoXP": "试用 XP3"
+    }
+  },
+  {
+    "key": "ren",
+    "label": "Ren’Py",
+    "level": "runtime",
+    "version": "8.5.3 SDK + Web",
+    "info": "官方 Web 引擎执行受限明文项目转换出的控制流，由 GalWeb 显示文本与选项。不运行用户的 Python、插件或二进制剧本。",
+    "save": "独立进度与配对接口，不导入原机档",
+    "actions": {
+      "project": "选择明文项目",
+      "demo": "试用测风站"
+    }
+  },
+  {
+    "key": "ons",
+    "label": "ONScripterYuri",
+    "level": "runtime",
+    "version": "Web 0.7.7beta",
+    "info": "由 ONScripterYuri Web 绘制画面并处理输入。仅支持通过校验的明文 0.txt 和允许的资源集。",
+    "save": "引擎内存档菜单，按项目隔离，关闭前等待同步",
+    "actions": {
+      "project": "选择 ONS 项目",
+      "demo": "试用夜航信号"
+    }
+  },
+  {
+    "key": "archive",
+    "label": "QLIE / AGES 7",
+    "level": "limited",
+    "version": "ArchiveIntake rev3",
+    "info": "封包只检查标记，不解包。要启动请提供有权使用、已转换的明文与 intake.json。严格核对来源声明、文件、交接与路线。临时目录会存放明文副本。",
+    "save": "仅明文投影进度，不能还原原生引擎状态",
+    "actions": {
+      "marker": "检查 PACK 或 ICI",
+      "manifest": "选择交接清单",
+      "demoQ": "试用 KAG 交接",
+      "demoA": "试用 Ren’Py 交接",
+      "demoP": "PACK 拒绝示例",
+      "demoI": "ICI 拒绝示例"
+    }
+  },
+  {
+    "key": "rpg",
+    "label": "RPG Maker MV / MZ",
+    "level": "limited",
+    "version": "GalWebLab 1.0.0 · 事件模块 0.02",
+    "info": "只接受按摘要登记的原创事件集。支持选择、装备、变量与等待。拒绝插件代码、任意脚本与媒体。没有实现地图或战斗。",
+    "save": "事件重放 JSON，校验版本与状态",
+    "actions": {
+      "event": "选择已登记 JSON",
+      "demoMV": "试用 MV 工坊",
+      "demoMZ": "试用 MZ 工坊"
+    }
+  },
+  {
+    "key": "unity",
+    "label": "Unity Web",
+    "level": "static",
+    "version": "静态检查 v2",
+    "info": "仅检查已有合法 Web 导出目录。不会加载网页、运行脚本或启动 Unity 服务。通过结构检查后仍需人工复核。",
+    "save": "无运行能力",
+    "actions": {
+      "project": "检查 Web 导出目录",
+      "demo": "试用静态检查"
+    }
+  },
+  {
+    "key": "other",
+    "label": "其他受限输入",
+    "level": "blocked",
+    "version": "未接纳",
+    "info": "受保护、校验失败、版本不符、缺少授权入口或用户暂停的项目保持关闭。请核对本机清单。",
+    "save": "不读取原存档",
+    "actions": {}
+  }
+]
