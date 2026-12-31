@@ -1,6 +1,14 @@
 # GalWeb · Source Alpha
 
-本地明文剧本转换器。它将受限的 Ren’Py 或 KAG 文本编译为统一剧情数据，再生成一份可离线打开的 HTML。两个入口共用播放器、选择、条件、位置记录和进度导入导出。
+**将 Galgame 的引擎运行能力带给浏览器。**
+
+GalWeb 的目标是构建一个跨引擎、跨平台的 Galgame 兼容层：让用户将自己合法拥有且受支持的游戏交给 GalWeb，由适配器读取剧本与资源、执行剧情、处理交互和存档，并在浏览器中运行。浏览器只提供 WebAssembly、WebGPU 等通用计算和渲染能力，并不会原生理解 Galgame 的引擎、脚本或封包；**为浏览器提供这些游戏特定的运行能力，正是 GalWeb 的核心价值。**
+
+GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。它采用受限脚本转换与真实开源运行器移植等互补路径。例如开发版 15.68 已通过 CrySirror QLIE WebAssembly 解释器，让两款真实游戏在 Chrome 中自原标题进入正文并在重启浏览器后读档。该模块尚未纳入公开 Windows 下载包。跨 Android、iOS/iPadOS、macOS 的统一运行核心是后续目标，尚未经过移动端实机验证。
+
+**English:** GalWeb brings game-specific runtime compatibility to the browser, not just game detection. It aims to reuse engine adapters and Web runtimes to let users play supported, lawfully acquired visual novels across platforms.
+
+目前公开核心仍提供受限的 Ren’Py 与 KAG 明文转换和离线 HTML 播放，另有独立的统一运行中心源码开发预览。各引擎支持程度、实测条件和公开版本范围均以本文兼容性记录及对应发布说明为准。
 
 这是独立试验项目，与其他同名或名称相近的项目无关联，也不代表任何原引擎的官方网站或官方产品。原创核心及随附示例采用 [GPL-3.0-only](LICENSE)，请同时阅读 [来源与许可](NOTICE.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
