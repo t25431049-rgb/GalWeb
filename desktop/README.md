@@ -1,6 +1,6 @@
-# GalWeb Desktop 0.3.1 Preview
+# GalWeb Desktop 0.3.2 Preview
 
-离线候选，基于 v0.3.0-rc1。新增桌面检查提示和本次试玩记录，不扩大原版游戏的运行范围。
+基于 v0.3.1-preview。独立网页仍为默认模式。通过项目检查后，第 02 栏可选择随包本机逻辑或显式配对自备 GW1 运行器，再用浏览器显示。参阅[配对、停止与进度说明](RUNNERS.md)。新增模式沿用同一导入范围，不代表更多商业游戏已经兼容。
 
 ## 启动诊断
 
@@ -56,7 +56,7 @@ Windows x64 的本地明文剧本转换工具。解压完整 ZIP 后双击 **Gal
 ./build.ps1 -NodePath './runtime/node.exe' -LicensePath './runtime/NODE-LICENSE.txt'
 ```
 
-使用系统 .NET Framework C# 编译器。构建时按 core-pinned.txt 校验 24 个核心文件（含本次修改）。若修改核心，请一并审查和更新清单。ZIP 中 SHA256SUMS.txt 列出除清单自身外的全部文件。不同构建时间、编译器标记和压缩元数据可能导致文件哈希变化。
+使用系统 .NET Framework C# 编译器。构建时按 core-pinned.txt 校验 24 个核心文件（与上版一致）。若修改核心，请一并审查和更新清单。ZIP 中 SHA256SUMS.txt 列出除清单自身外的全部文件。不同构建时间、编译器标记和压缩元数据可能导致文件哈希变化。
 
 本项目采用 [GPL-3.0-only](LICENSE)，参阅 [来源声明](NOTICE.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。不附带商业游戏资料。
 
