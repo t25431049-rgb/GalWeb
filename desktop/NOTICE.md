@@ -1,5 +1,7 @@
 # GalWeb Desktop Alpha
 
+0.3.1 Preview 以 v0.3.0-rc1 源码包为基础。修改桌面界面、版本信息、构建脚本、错误分类及说明。新增 diagnosis.mjs 和 diagnosis-test.mjs，由 GalWeb 贡献者编写并沿用 GPL-3.0-only。core 文件和第三方依赖不变。
+
 Copyright (C) 2026 GalWeb contributors
 
 本桌面界面、静态适配器登记、XP3 读入器与生成样例、转换桥接、测试、图标与构建脚本采用 GNU GPL 第 3 版（仅此版本，GPL-3.0-only），不提供担保。许可全文见 [LICENSE](LICENSE)。图标由构建脚本绘制。桌面应用与其他同名或名称相似的项目无关联。
