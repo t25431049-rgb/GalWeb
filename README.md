@@ -6,9 +6,9 @@
 
 ## Windows 图形版下载
 
-**[GalWeb Desktop 0.3.1 Preview（Windows x64，34.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.1-preview/GalWeb-Desktop-0.3.1-preview-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview) · [桌面版文档与构建](desktop/README.md) · [旧版 0.3.0 RC1](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1) · [旧版 0.2.0 Alpha](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha)
+**[GalWeb Desktop 0.3.2 Preview（Windows x64，34.7 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.2-preview/GalWeb-Desktop-0.3.2-preview-win-x64.zip)** · [发布说明、源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [桌面版文档与构建](desktop/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview) · [旧版 0.3.0 RC1](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.0-rc1) · [旧版 0.2.0 Alpha](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.2.0-alpha)
 
-解压完整 ZIP 后双击 `GalWeb.exe`。可视化选择项目目录、检查、转换与打开浏览器，无需另装 Node.js。适用于 Windows 10/11 x64、.NET Framework 4.8，程序未签名。当前桌面 0.3.1 Preview 保留 RC1 的有限明文 Ren’Py/KAG 与未保护标准单包 XP3/KAG 明文脚本入口，新增目录启动诊断、保护与校验错误分类，并区分网页生成、打开请求和手动试玩状态。独立合成样例通过；默认浏览器按钮确认发出打开请求，未确认隔离环境的默认 Edge 最终显示，必要时可手动打开生成 HTML。未新增经过验证的商业游戏原始正文入口，仍不代表商业 XP3 游戏普遍兼容。开发版兼容性记录并非该公开包的已支持游戏列表；本机窗口协同模式不随本包公开。
+解压完整 ZIP 后双击 `GalWeb.exe`。适用于 Windows 10/11 x64、.NET Framework 4.8，随附 Node.js 24.24.0，程序未签名。0.3.2 Preview 保留有限明文 Ren’Py/KAG 及未保护标准单包 XP3/KAG 转换和启动诊断；新增独立离线网页、本机 Node 逻辑处理与浏览器显示、自备可信 GW1 运行器三种模式。GW1 需要适配接口及手动配对，并非任意 EXE 启动或安全沙箱。对同一受支持导入项目，可通过手动导出和导入 JSON 跨模式恢复进度；请在刷新、关闭或切换模式前导出，不是自动存档、跨设备同步或原商业存档互通。两套原创 Ren’Py/KAG 示例通过独立 GUI 与 Chrome 检查，包括分支、KAG 子剧本恢复、错误配对、断开与退出释放服务。默认系统浏览器实际出窗、SmartScreen 和长会话性能未重新验证。本版本未新增已验证商业游戏入口；开发版矩阵不代表公开包支持承诺，未随包分发商业资源、用户存档、未发布的其他实验运行器。
 
 ## 快速开始
 
