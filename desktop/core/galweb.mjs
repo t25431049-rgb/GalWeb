@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 GalWeb Source Alpha contributors
 // SPDX-License-Identifier: GPL-3.0-only
 // See LICENSE for terms. This program comes without warranty.
-import {readFileSync,realpathSync,writeFileSync,lstatSync} from 'node:fs'
+import {readdirSync,readFileSync,realpathSync,writeFileSync,lstatSync} from 'node:fs'
 import {resolve,join,relative,isAbsolute} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
@@ -52,7 +52,12 @@ export function loadProject(root){
   }
   const configured=present('project.json')
   const candidates=configured?[]:['script.rpy','game/script.rpy','first.ks','scenario/first.ks','data/scenario/first.ks'].filter(present)
-  if(!configured&&candidates.length!==1)fail('自动识别需要一个唯一标准入口。多文件项目请使用 project.json')
+  if(!configured&&!candidates.length){
+    const dirs=present('game')&&lstatSync(join(base,'game')).isDirectory()?[base,join(base,'game')]:[base]
+    const compiled=dirs.some(dir=>readdirSync(dir,{withFileTypes:true}).some(e=>e.isFile()&&/\.rp(?:yc|a)$/i.test(e.name)))
+    fail((compiled?'检测到 .rpyc 或 .rpa，未找到明文入口。':'未找到明文入口。')+'当前明文模式支持 script.rpy 或 first.ks。请核对目录，或试用内置示例。')
+  }
+  if(!configured&&candidates.length>1)fail('检测到多个入口。请改选只含一个入口的目录，或用 project.json 的 scripts 明确指定剧本。')
   const config=configured?JSON.parse(decode(local('project.json',65536))):{id:'wg-auto',revision:1,title:'GalWeb',scripts:candidates}
   if(!config||typeof config!=='object'||Array.isArray(config))fail('需要项目配置')
   const {id,revision,title,scripts,images=[]}=config

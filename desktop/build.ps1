@@ -30,7 +30,7 @@ foreach($r in (Get-Content -LiteralPath (Join-Path $src 'core-pinned.txt'))){
     New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force|Out-Null
     Copy-Item -LiteralPath $item -Destination $target
 }
-foreach($name in @('worker.mjs','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
+foreach($name in @('adapters.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
 }
 # Original vector mark, rendered by the framework. Store it as ICO with a PNG image.
@@ -61,6 +61,8 @@ try{
     $env:NODE_PATH=$null
     & $node --no-addons core/test/smoke.mjs
     if($LASTEXITCODE -ne 0){throw 'Core tests failed'}
+    & $node --no-addons xp3-test.mjs
+    if($LASTEXITCODE -ne 0){throw 'XP3 tests failed'}
     & $node --no-addons desktop-test.mjs
     if($LASTEXITCODE -ne 0){throw 'Desktop tests failed'}
 }finally{
@@ -72,7 +74,7 @@ $files=Get-ChildItem -LiteralPath $bin -Force -Recurse -File|Sort-Object FullNam
 $lines=foreach($file in $files){(Get-FileHash -LiteralPath $file.FullName).Hash+'  '+$file.FullName.Substring($bin.Length+1).Replace('\','/')}
 [IO.File]::WriteAllLines((Join-Path $bin 'SHA256SUMS.txt'),[string[]]$lines,[Text.Encoding]::ASCII)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip=Join-Path $dist 'GalWeb-Desktop-0.2.0-alpha-win-x64.zip'
+$zip=Join-Path $dist 'GalWeb-Desktop-0.3.0-rc1-win-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($bin,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 Write-Output $zip
 Write-Output (Get-FileHash -LiteralPath $zip).Hash

@@ -31,7 +31,20 @@ try{
   run({...task,stamp:'old'},false)
  }
  const root=join(temp,'invalid')
- mkdirSync(root);run({op:'check',root},false)
+ mkdirSync(root)
+ const check={op:'check',root,routes:true}
+ const missing=run(check,false).message
+ assert.match(missing,/未找到明文入口.*内置示例/)
+ assert.doesNotMatch(missing,/多个入口/)
+ mkdirSync(join(root,'game'))
+ writeFileSync(join(root,'game','script.rpyc'),Buffer.from([0,255,2]))
+ assert.match(run(check,false).message,/rpyc.*未找到明文入口/)
+ writeFileSync(join(root,'script.rpy'),'label start:\n    "OK"\n    return\n')
+ writeFileSync(join(root,'first.ks'),'text\n[s]\n')
+ assert.match(run(check,false).message,/多个入口.*project\.json/)
+ writeFileSync(join(root,'project.json'),JSON.stringify({id:'gal-pick',title:'Pick',revision:1,scripts:['script.rpy']}))
+ assert.equal(run(check).adapter,'manifest@1')
+ console.log('Empty, compiled-only, competing entries and explicit selection passed.')
  writeFileSync(join(root,'script.rpy'),'label start:\n    $ import os\n    return\n')
  run({op:'check',root},false)
  console.log('Worker check, routes, export, stale check, no overwrite and rejection passed.')

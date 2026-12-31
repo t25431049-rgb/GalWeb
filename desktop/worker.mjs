@@ -3,7 +3,8 @@
 import {readFileSync,realpathSync,lstatSync,mkdirSync,writeFileSync,closeSync,openSync,unlinkSync} from 'node:fs'
 import {relative,resolve,join,isAbsolute,parse,sep} from 'node:path'
 import {randomUUID,createHash} from 'node:crypto'
-import {loadProject,checkRoutes} from './core/galweb.mjs'
+import {importFolder} from './adapters.mjs'
+import {checkRoutes} from './core/galweb.mjs'
 import {render} from './core/src/page.mjs'
 function fail(s){throw Error(s)}
 function directory(name,create=false){
@@ -24,10 +25,10 @@ function execute(args){
  const {op,root,out,routes,stamp}=args
  if(!['check','build'].includes(op))fail('操作无效。')
  const base=realpathSync(directory(root))
- const story=loadProject(base)
+ const {story,adapter,format}=importFolder(base)
  const digest=createHash('sha256').update(JSON.stringify(story)).digest('hex')
  const info={ok:true,title:story.title,stamp:digest,...story.stats}
- info.engine=story.engine==='renpy'?'Ren’Py':'KAG'
+ info.engine=format;info.adapter=adapter
  if(routes===true)info.check=checkRoutes(story)
  if(op==='build'){
   if(digest!==stamp)fail('项目内容已变更，请重新检查再生成。')

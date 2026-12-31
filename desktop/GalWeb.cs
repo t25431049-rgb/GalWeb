@@ -13,7 +13,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("GalWeb")]
 [assembly: AssemblyProduct("GalWeb Desktop Alpha")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 GalWeb contributors")]
 
 sealed class GalWeb : Form {
@@ -110,7 +110,7 @@ sealed class GalWeb : Form {
         var head=Box(this,0,0,938,78,Ink);
         Txt(head,"GalWeb",23,9,164,57,30,Color.White,true);
         Txt(head,"本地剧本转换器",193,18,222,42,18,C("D1E2EA"));
-        Txt(head,"DESKTOP  ALPHA    /    0.2",710,21,207,38,14,C("99E4CB"),true);
+        Txt(head,"RC1    /    0.3",710,21,207,38,14,C("99E4CB"),true);
         var left=Box(this,22,98,580,474,Color.White);
         var right=Box(this,620,98,296,474,Color.White);
         Txt(left,"01   选择项目",24,14,300,34,19,Ink,true);
@@ -138,15 +138,15 @@ sealed class GalWeb : Form {
         Txt(right,"支持范围",20,159,220,28,16,Ink,true);
         Txt(right,"Ren’Py     script.rpy",20,195,254,22,14,Teal,true);
         Txt(right,"明文对白、条件、菜单与跳转",20,218,258,23,13,Muted);
-        Txt(right,"KAG        first.ks",20,248,254,22,14,Teal,true);
+        Txt(right,"KAG     first.ks 或标准 XP3",20,248,254,22,14,Teal,true);
         Txt(right,"明文标签、分支、调用与返回",20,271,258,23,13,Muted);
-        Txt(right,"多文件项目需 project.json 清单。仅支持部分语法和静态 PNG。未接入封包、插件、音频或视频。",20,301,256,66,13,Muted);
+        Txt(right,"单包仅支持无保护、无补丁、带校验的 KAG 明文。无插件或影音。清单项目可引用静态 PNG。",20,301,256,66,13,Muted);
         Box(right,20,380,256,1,Paper);
         metrics=Txt(right,"",20,390,256,31,14,Ink,true);
         details=Txt(right,"",20,420,256,37,13,Muted);
         Txt(this,"仅在本机处理   /   不覆盖已有网页   /   进度通过浏览器导入和导出",24,577,720,37,13,Muted);
         Btn(this,"help","使用说明",792,578,124,34,Paper,Teal,()=>MessageBox.Show(
-          "选择包含 script.rpy 或 first.ks 的项目目录。也支持 game/script.rpy、scenario/first.ks 和 data/scenario/first.ks。多文件项目请参考示例清单。\\n\\n选择示例会自动检查。手动粘贴路径后点击检查项目。路线检查超过上限时可以关闭额外检查，单独验证初始状态。\\n\\n生成网页后点击在浏览器中打开。请保留导出的 JSON 进度文件。\\n\\n限有权使用的本地项目。请阅读随包 README.md 和 LICENSE。".Replace("\\n","\n"),"GalWeb  使用说明"));
+          "选择包含 script.rpy 或 first.ks 的项目目录。也支持 game/script.rpy、scenario/first.ks 和 data/scenario/first.ks。没有入口时请核对目录或试用内置示例。多个入口请改选目录或用 project.json 明确指定。也可选择仅含一个 data.xp3 或 scenario.xp3 的项目目录。\\n\\n选择示例会自动检查。手动粘贴路径后点击检查项目。路线检查超过上限时可以关闭额外检查，单独验证初始状态。\\n\\n生成网页后点击在浏览器中打开。请保留导出的 JSON 进度文件。\\n\\n限有权使用的本地项目。请阅读随包 README.md 和 LICENSE。".Replace("\\n","\n"),"GalWeb  使用说明"));
         AllowDrop=true;
         DragEnter+=(o,e)=>{if(!busy&&e.Data.GetDataPresent(DataFormats.FileDrop))e.Effect=DragDropEffects.Copy;};
         DragDrop+=(o,e)=>{if(busy)return;var files=e.Data.GetData(DataFormats.FileDrop) as string[];
