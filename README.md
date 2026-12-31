@@ -24,6 +24,12 @@ GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。�
 
 本开发快照独立于上面的 0.3.2 Windows 可下载版本。新增统一模块界面：KiriKiri/KAG3、Ren’Py、ONScripterYuri 的有限 Web 运行路径，QLIE/AGES 合法明文交接及封包诊断，RPG Maker MV/MZ 的受限原创事件，以及 Unity Web 导出静态诊断。外部运行器需要用户自行依法取得指定版本并配置；本快照不提供完整运行时、商业游戏或新的 Windows 安装包，也不增加已验证的商业原始入口数量。验证范围见源码说明，不能据此认定全部商业游戏可运行。
 
+## 浏览器运行基础技术预览（15.69，仅部分源码）
+
+[源码与原创运行示例](runtime-preview/15.69-foundation/README.md) · [固定上游与构建说明](runtime-preview/15.69-foundation/BUILD.md) · [许可证说明](runtime-preview/15.69-foundation/NOTICE.md) · [SHA-256 清单](runtime-preview/15.69-foundation/SHA256SUMS.txt)
+
+公开可复用的文件内容与运行版本身份、浏览器独立存档、同项目并发锁、固定静态资源等运行基础，以及部分 CrySirror 上游改动和构建配方。原创 Two signals 示例可实际选择、存读档和重新打开页面恢复，已在 Windows Chrome 验证。此源码预览不包含完整商业 QLIE 封包访问适配器、WASM 二进制、私有游戏数据或安装包，不能直接运行下文的两款商业 QLIE 游戏；完整 Rust/WASM 干净重建也尚未认证。它与当前 Windows 下载版和下文的本机开发测试记录是不同的交付范围。
+
 ## 快速开始
 
 使用 Node.js 24.24.0。没有外部依赖，不需要安装 npm 包、Python、服务器或原版引擎。在本目录打开终端，执行下列命令。

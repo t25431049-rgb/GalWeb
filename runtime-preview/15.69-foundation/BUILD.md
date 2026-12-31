@@ -1,0 +1,11 @@
+# Source build prerequisites and two variants
+
+Only a partial source candidate. Neither recipe is claimed clean-built or a commercial-game launch recipe.
+
+- Official CrySirror commit and tar SHA in UPSTREAM.json; obtain independently. Apply engine-base.patch to clean matching upstream tree. Optional variant-main.patch applies exactly four additional source differences after base.
+- Rust and Cargo 1.101.0; wasm32-unknown-unknown std target; wasm-bindgen CLI 0.2.129. Prior development used Windows GNU toolchain. Install manually in an isolated developer environment; no download is done by this source preview.
+- Independently obtain the exact four dependency tar archives in DEPENDENCIES.json, named oxideav-h264.tgz, oxideav-h265.tgz, oxideav-av1.tgz, h263-rs.tgz (SHA checked). Extract verified official sources under a sibling directory named qlie-deps, using their original internal layouts. In particular h263-rs/h263/Cargo.toml is the selected subcrate. Keep checkout and dependency files controlled by the developer. The preflight checks archive SHA plus manifest presence but does not independently reconstruct or verify the entire extracted source tree.
+- In a user-supplied clean environment: use Build-Web.ps1 -Checkout <absolute checkout path> -Output <new absolute path> -DependencyArchives <local archive folder> -Variant more. Or apply the main variant patch and use -Variant main; separate output/target directory.
+- Both recipes set release debug=0, opt-level=1, codegen-units=32, LTO=false, incremental=0, offline=true; build jobs=7. Command: cargo rustc --locked --release --target wasm32-unknown-unknown -p crysirror-web --lib -- -Clink-arg=-zstack-size=33554432. Bindings: wasm-bindgen <output wasm> --target web --out-dir <fresh output directory> --no-typescript --remove-name-section. A complete clean rebuild may need independently supplied registry dependencies and a matching linker/toolchain configuration. Do not remove --locked merely to get a build.
+- No clean build or dry-run with all user dependencies was performed for this public subset. Patches were reconstructed from exact audited upstream inputs and applied to the selected paths; all normalized targets verified. No Rust engine or commercial game runtime was executed in the public fixture test.
+

@@ -1,0 +1,271 @@
+{
+  "upstream": "https://github.com/xmoezzz/CrySirror",
+  "revision": "1f339733bad0c329972fe48f61e6f0ff9c73ca8c",
+  "sourceTarSha256": "200c69ea6fb64b2e24994de818744d652987a044bc24ccebcd52dc1c6cd82b22",
+  "records": [
+    {
+      "path": "Cargo.lock",
+      "upstreamSha256": "91d056125a130f17bc2de154c1f0e5ae31ae5ecb9311531308d8a651d77dd2e3",
+      "privateLfSha256": "045b1062dadf9096c040b7a548ba574e86108883e786a62d4090ab5068082083",
+      "publicLfSha256": "045b1062dadf9096c040b7a548ba574e86108883e786a62d4090ab5068082083",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "Cargo.toml",
+      "upstreamSha256": "95004e79e85405bc6aa975c06f9edc884300b60086157a66722ace747cde89b0",
+      "privateLfSha256": "c18b662e72fa58d6fdaa06c26f6852d346297f956c45f9e369857d01ef644c99",
+      "publicLfSha256": "c18b662e72fa58d6fdaa06c26f6852d346297f956c45f9e369857d01ef644c99",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/Cargo.toml",
+      "upstreamSha256": "5dcde7e57db1b5cfa2471735ed3e87dac6f99dae1c83c3f080d896126c501709",
+      "privateLfSha256": "506f543a506238bcbe15a365e8045353d71bd3d16570879ebf2da3507744e142",
+      "publicLfSha256": "506f543a506238bcbe15a365e8045353d71bd3d16570879ebf2da3507744e142",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/capture.rs",
+      "upstreamSha256": "45dbc83d4059d854dda216e435f10bf00ce6cd25775c963f6ac9a205c40bbeef",
+      "privateLfSha256": "e0de07700159acc6fcd301e962ff30e8604949d06d3f7a6eddbb6ace834a277a",
+      "publicLfSha256": "e0de07700159acc6fcd301e962ff30e8604949d06d3f7a6eddbb6ace834a277a",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/objects.rs",
+      "upstreamSha256": "59d992a298f17ac2a5eb56d1de87325b76ad2ba2774672cd875496a61a200bec",
+      "privateLfSha256": "a4cc17728e00f64b784626495d6ee7c5357ef88c0cb95dcbee7d9a37d756c128",
+      "publicLfSha256": "a4cc17728e00f64b784626495d6ee7c5357ef88c0cb95dcbee7d9a37d756c128",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/save_metadata.rs",
+      "upstreamSha256": "b14a5641db7f0f69337bdcba9fa83b66929300b90fceafcf6a3baa9e8ebea604",
+      "privateLfSha256": "d695ab3942f569e875c40283415954270e19a8a018f943513ed563e272cbb5fa",
+      "publicLfSha256": "d695ab3942f569e875c40283415954270e19a8a018f943513ed563e272cbb5fa",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/save_state.rs",
+      "upstreamSha256": "7b4e2021cdee4bf2c86803649a01c2a1543868bde25de42afa5dc69e8da3bc7f",
+      "privateLfSha256": "8aa7fb011532d0cead9a90b9fe2ff0d9e73fc66a2494402b452e0792f03074f5",
+      "publicLfSha256": "8aa7fb011532d0cead9a90b9fe2ff0d9e73fc66a2494402b452e0792f03074f5",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/system_data.rs",
+      "upstreamSha256": "c49816d157673a21eb8c16ac8414eb3973b09895e08723c59dc7ecf887c63e10",
+      "privateLfSha256": "67442b9b8c9d8c12086eee433eceba3b94211f430fcc93bb207dd074f124bde2",
+      "publicLfSha256": "67442b9b8c9d8c12086eee433eceba3b94211f430fcc93bb207dd074f124bde2",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/theora_native.rs",
+      "upstreamSha256": "dc48f9a3f7af34052f96c88c4a0532d66461f2d0c03bdec0742bb866e26affe8",
+      "privateLfSha256": "bd1d1b8d58c63f63cec1675fae320460fdd0f70bf3ad89626a1a8024f5f12a1a",
+      "publicLfSha256": "bd1d1b8d58c63f63cec1675fae320460fdd0f70bf3ad89626a1a8024f5f12a1a",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-runtime/src/media.rs",
+      "upstreamSha256": "f42d24feffc89cb811f9f1dd88a106ad1a1704e2a261fe4dfd7e5661d2f69feb",
+      "privateLfSha256": "7122175b7532714707492ecc7a38f96231267f34aae27d4974080a90ab363fe3",
+      "publicLfSha256": "7122175b7532714707492ecc7a38f96231267f34aae27d4974080a90ab363fe3",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-runtime/src/runtime.rs",
+      "upstreamSha256": "1ec7832f6c02ac85f8eeb9e101f1f5ea1fc2b775c5d32a92b3150eed4184f10f",
+      "privateLfSha256": "65a0b41992c4a4442beb5f7c71b99d9b56dcc3551827fb768cdf949a8bd4b29f",
+      "publicLfSha256": "65a0b41992c4a4442beb5f7c71b99d9b56dcc3551827fb768cdf949a8bd4b29f",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-scene/src/layer.rs",
+      "upstreamSha256": "a8a6ecc02babb2d5b69f95455896526070e82196db3dbeb179eb9bb3415d2058",
+      "privateLfSha256": "5d4dd4ff47102da614a9c4e97f5bc740a9f4571badd6c987cd57f322b2ed9351",
+      "publicLfSha256": "5d4dd4ff47102da614a9c4e97f5bc740a9f4571badd6c987cd57f322b2ed9351",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-scene/src/layer/snapshot_opacity.rs",
+      "upstreamSha256": "9ef98cae69ed4aba380a4b83e962dde929d6672e46b6f45a2c7575031c7fb814",
+      "privateLfSha256": "a5d73363bb4138181f3253d79d301bd5352310e1ea55dd93ec5e0f1498f8d6f3",
+      "publicLfSha256": "a5d73363bb4138181f3253d79d301bd5352310e1ea55dd93ec5e0f1498f8d6f3",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-video/Cargo.toml",
+      "upstreamSha256": "6758678e7e369015606b5364de0edc771188ea00358386f16c7dc077838446f4",
+      "privateLfSha256": "7640608558f507c42acae9e5cde156b553d35144c5b505faec3baede77b56461",
+      "publicLfSha256": "3e0eb132b5607a51323e6709c11a9361d1d745bcf9fc9842e0a09720cd9b49bf",
+      "inPatch": true,
+      "note": "public dependency paths: sibling qlie-deps; exact source commits in dependency manifest"
+    },
+    {
+      "path": "crates/crysirror-video/src/theora.rs",
+      "upstreamSha256": "e5f5092c1507b4bd7a81a0cc28d77606fb4c0c9705b47a52e49847097dd4a869",
+      "privateLfSha256": "1c02ea506b105317cf709d453c93e3e01be1189e5b6c523aef4a34f40efd0c9a",
+      "publicLfSha256": "1c02ea506b105317cf709d453c93e3e01be1189e5b6c523aef4a34f40efd0c9a",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-web/Cargo.toml",
+      "upstreamSha256": "39bfbad9176d2bb344eae629b435cff6d619b436703928b945c6057af305d641",
+      "privateLfSha256": "00fb1328f0b12daa14a10e493cf39de102a8583a20c0a655c0f055a8ad81b69c",
+      "publicLfSha256": "00fb1328f0b12daa14a10e493cf39de102a8583a20c0a655c0f055a8ad81b69c",
+      "inPatch": true,
+      "note": "dependency graph preserved; public Rust browser gate forbids QLIE startup"
+    },
+    {
+      "path": "crates/crysirror-web/src/browser.rs",
+      "upstreamSha256": "380dcff20af15facde48f4b60bb3bb0776840fe116630515214c969055189cfd",
+      "privateLfSha256": "06703b99fc6723e5c41be3c196e654012776e8ec2ea630488ea1b85b48877527",
+      "publicLfSha256": "f2fc1e618489f0d31f98c378327b33ec1667064abd0963e3c2fbd24723380a16",
+      "inPatch": true,
+      "note": "public-only host gate: excludes stock archive resolver/QLIE native startup; retains renderer callback"
+    },
+    {
+      "path": "crates/crysirror-web/src/lib.rs",
+      "upstreamSha256": "0ba70126db6135f4753358861b2b8ae2804a4c50da66b08ddcfd5bd769de8d75",
+      "privateLfSha256": "9112ce454542a996bdab8d290366faadd9ab1bc3463146ffa3ccd19da2ea7ea2",
+      "publicLfSha256": "0ba70126db6135f4753358861b2b8ae2804a4c50da66b08ddcfd5bd769de8d75",
+      "inPatch": false,
+      "note": "omitted private local_pack module registration; unchanged from upstream"
+    },
+    {
+      "path": "crates/crysirror-web/src/storage.rs",
+      "upstreamSha256": "b45c09a8c8db68e3d100cc8139456260f5f2c6259fef48c18f6112b46bf9f6b3",
+      "privateLfSha256": "f5866d517394f9d72817cb71fdb18f345a65fa81dcb8f7c54cfe3f7ee292d801",
+      "publicLfSha256": "f5866d517394f9d72817cb71fdb18f345a65fa81dcb8f7c54cfe3f7ee292d801",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-web/web/main.js",
+      "upstreamSha256": "3e47b69c338246c863500139d811f90d2a465e0bee80312536387e3560653822",
+      "privateLfSha256": "e3acb44d5c18a006146874983cfd7b422783abf97728feede050fb834e456b38",
+      "publicLfSha256": "e3acb44d5c18a006146874983cfd7b422783abf97728feede050fb834e456b38",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-web/web/worker.js",
+      "upstreamSha256": "b636f7c9b4ba15b8c7e43f90be2243c517a83837b9f916c9b90ba1cc3ed1d1c4",
+      "privateLfSha256": "ba42859a5660d1f57e2917da6a73c716abc955501b5947e865f76af2fe7e7864",
+      "publicLfSha256": "ba42859a5660d1f57e2917da6a73c716abc955501b5947e865f76af2fe7e7864",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-wgpu/src/composite.rs",
+      "upstreamSha256": "06ffb2edae710d64a6468a2c6c644de784cab5c0b1239fcf5973a3d0e3abb0e6",
+      "privateLfSha256": "524fa98fa5b12f2fb2dc3d67a7711fa8d0a6e6bcfaccbcc44de35315d76a2f6e",
+      "publicLfSha256": "524fa98fa5b12f2fb2dc3d67a7711fa8d0a6e6bcfaccbcc44de35315d76a2f6e",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-wgpu/src/lib.rs",
+      "upstreamSha256": "66825b4b1df5158fbd30693b1dc628f95b7ac067085c63e856de7b9277afe9c7",
+      "privateLfSha256": "bcea465a49f6967029c67e55c8ec341bf6922e0a99e4d7db766254d5d7735ab4",
+      "publicLfSha256": "bcea465a49f6967029c67e55c8ec341bf6922e0a99e4d7db766254d5d7735ab4",
+      "inPatch": true,
+      "note": "private compatibility delta; LF normalized"
+    },
+    {
+      "path": "crates/crysirror-web/web/broker.mjs",
+      "upstreamSha256": null,
+      "privateLfSha256": "6f6e4c1cf79161c6d63c1806f81d63596d65cc059e928cdeca0f1dead40a10d5",
+      "publicLfSha256": "4912061eae367f96e56cc6db20080acc1646b05e409defe62152285b157fcf03",
+      "inPatch": true,
+      "note": "GalWeb GPL-3.0-only standalone storage/admission support (closed allowlist); EOF LF normalized for unified patch"
+    },
+    {
+      "path": "crates/crysirror-web/web/qlie-admit.mjs",
+      "upstreamSha256": null,
+      "privateLfSha256": "8917dd2bd663abbe338f97f39ce8ec85d9140fd439e97e2b3f5a4a20a97de142",
+      "publicLfSha256": "c2e971baedac23e07f0e9d585cf265945f6e8c95af08e17d43b7e57553b98a79",
+      "inPatch": true,
+      "note": "GalWeb GPL-3.0-only standalone storage/admission support (closed allowlist); EOF LF normalized for unified patch"
+    },
+    {
+      "path": "crates/crysirror-web/web/qlie-storage.mjs",
+      "upstreamSha256": null,
+      "privateLfSha256": "62e4a092f0b63c415c0161845e5715aa665658b71454aca8b369f5b1f0e6bd56",
+      "publicLfSha256": "b3f26b303a1e4168b295bb1e805cf99e4e79fa449387117fd1eeae793efeb91c",
+      "inPatch": true,
+      "note": "GalWeb GPL-3.0-only standalone storage/admission support (closed allowlist); EOF LF normalized for unified patch"
+    },
+    {
+      "path": "crates/crysirror-web/web/qlie-worker.mjs",
+      "upstreamSha256": null,
+      "privateLfSha256": "2b28b79aac618c1c23781d7ceeacef6248a6115a513f2f26a7c29b0092b7633c",
+      "publicLfSha256": "595a317b1a40bf33fd1070ec334143679677048dc3472ecac36901e009a3c422",
+      "inPatch": true,
+      "note": "GalWeb GPL-3.0-only standalone storage/admission support (closed allowlist); EOF LF normalized for unified patch"
+    },
+    {
+      "path": "crates/crysirror-web/web/writer.mjs",
+      "upstreamSha256": null,
+      "privateLfSha256": "120605583e9f5004e5e42e62ead6f913a32b62d805a1fdfabe234963a837a25f",
+      "publicLfSha256": "781c7a9f177b0b3d330415bc3570eb4ba70d29110409ee5d86247d2ae3656b06",
+      "inPatch": true,
+      "note": "GalWeb GPL-3.0-only standalone storage/admission support (closed allowlist); EOF LF normalized for unified patch"
+    }
+  ],
+  "mainVariant": [
+    {
+      "path": "crates/crysirror-qlie/src/adapter/capture.rs",
+      "baseLfSha256": "e0de07700159acc6fcd301e962ff30e8604949d06d3f7a6eddbb6ace834a277a",
+      "mainLfSha256": "45dbc83d4059d854dda216e435f10bf00ce6cd25775c963f6ac9a205c40bbeef",
+      "privateOriginalByteSha256": "45dbc83d4059d854dda216e435f10bf00ce6cd25775c963f6ac9a205c40bbeef"
+    },
+    {
+      "path": "crates/crysirror-qlie/src/adapter/objects.rs",
+      "baseLfSha256": "a4cc17728e00f64b784626495d6ee7c5357ef88c0cb95dcbee7d9a37d756c128",
+      "mainLfSha256": "bca0114ed7e33e6f5c31de6da58919b4e2f1bd0546e11e908181c00032bab622",
+      "privateOriginalByteSha256": "93f707faba1eb92e9180e3b10240006a3cfc8dff131637a9cd6c889c75a473a6"
+    },
+    {
+      "path": "crates/crysirror-scene/src/layer.rs",
+      "baseLfSha256": "5d4dd4ff47102da614a9c4e97f5bc740a9f4571badd6c987cd57f322b2ed9351",
+      "mainLfSha256": "a8a6ecc02babb2d5b69f95455896526070e82196db3dbeb179eb9bb3415d2058",
+      "privateOriginalByteSha256": "a8a6ecc02babb2d5b69f95455896526070e82196db3dbeb179eb9bb3415d2058"
+    },
+    {
+      "path": "crates/crysirror-scene/src/layer/snapshot_opacity.rs",
+      "baseLfSha256": "a5d73363bb4138181f3253d79d301bd5352310e1ea55dd93ec5e0f1498f8d6f3",
+      "mainLfSha256": "9ef98cae69ed4aba380a4b83e962dde929d6672e46b6f45a2c7575031c7fb814",
+      "privateOriginalByteSha256": "9ef98cae69ed4aba380a4b83e962dde929d6672e46b6f45a2c7575031c7fb814"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "crates/crysirror-web/src/local_pack.rs",
+      "reason": "private stock archive resolver wiring with selected companion/parameter access; excluded for unverified protected archive boundary"
+    },
+    {
+      "path": "crates/crysirror-web/src/lib.rs",
+      "reason": "unchanged; private local_pack module registration omitted"
+    },
+    {
+      "path": "site/worker.js (private version)",
+      "reason": "raw archive slice bridge omitted, replaced with authored inert fixture worker"
+    }
+  ]
+}

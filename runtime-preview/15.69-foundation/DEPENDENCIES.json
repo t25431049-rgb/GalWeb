@@ -1,0 +1,30 @@
+[
+  {
+    "repo": "https://github.com/OxideAV/oxideav-h264",
+    "commit": "f8404d8edfa5a4f4dff500704458da52695c24aa",
+    "archiveSha256": "bda383611673537bb626e2d02ec60d670ed859362b9d2868e1298a31d6f25ffc",
+    "localPath": "qlie-deps/oxideav-h264",
+    "included": false
+  },
+  {
+    "repo": "https://github.com/OxideAV/oxideav-h265",
+    "commit": "276406e4288e5333c6d6d184f2a6d36e72010ba5",
+    "archiveSha256": "f034491ff104468e09bc7b72a7fe3be7cf6f2672b9bc4985c965fdd4c97f3a6b",
+    "localPath": "qlie-deps/oxideav-h265",
+    "included": false
+  },
+  {
+    "repo": "https://github.com/OxideAV/oxideav-av1",
+    "commit": "b3c95abe071037bb8ecf06dfc6ec17f1424a380d",
+    "archiveSha256": "7fdd89757fe4a1da044b4ebefd7c2776f95ea824f5fadb00a7177bf3b8a43bc6",
+    "localPath": "qlie-deps/oxideav-av1",
+    "included": false
+  },
+  {
+    "repo": "https://github.com/ruffle-rs/h263-rs",
+    "commit": "b3f905511acc7b80861dac45fdc5ca913b6029e5",
+    "archiveSha256": "ad6ef55b8c955fa0e134c9d039deb1c65d07c01f7dab2b61970da01a782b1275",
+    "localPath": "qlie-deps/h263-rs/h263",
+    "included": false
+  }
+]
