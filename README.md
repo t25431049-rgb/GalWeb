@@ -74,7 +74,7 @@ node galweb.mjs build demo/kag Kag.html
 | 妹调 FD（sistersexfd） | NScripter | 原始标题；22 条首轮路径与 88 组接续重放到回标题位置 | 附加内容及部分画面未验证 |
 | HENPRI | Artemis / PFS | 原始新游戏，简体中文文字版；跨剧本及关闭重开读档 | 仅基础可读包；无原版界面、音频及演出 |
 | LAMUNATION! -international- | KiriKiri Z / KAG | 原始新游戏；四语言菜单、首章续读及关闭重开读档 | 仅文字，路线选择及完整演出未接入 |
-| 魔導巧殻 | AGE / OpenMaidEngine | 原始标题、剧情、部署、技能、教学战胜利、战后剧情及关闭重开读档 | 已核对 4.43B；Windows .NET 10 本机桥接浏览器，非纯 Web，经营与完整战役未验证 |
+| 魔導巧殻 | AGE / OpenMaidEngine | 原始标题、剧情、部署、技能、教学战胜利、战后剧情及关闭重开读档（本机 .NET 桥接）；另有纯浏览器 WebAssembly 实验，真实原标题与鼠标菜单推进已验证，执行 133,865 步、零未知操作码 | 已核对 4.43B；前述战斗及存读仅由原生桥接验证；Wasm 实验仅原标题与一次菜单输入，未验证正文、战斗或真实游戏存档，静音，未纳入公开桌面包 |
 | BALDR SKY Dive 1+2 | NeXAS | 非 Steam 版原始标题进入正文，169 条文字路线，浏览器推进及关页重开读档；Steam 版辅助入口及存读档 | 非 Steam 版采用 OpenNeXAS，停在系统菜单；Steam 版尚需手动选择条件和战斗结果，未验证原版战斗或结局 |
 | Parfait Remake | NeXAS | 辅助标题、两选、存读档及转换图终点 | 仅文字；非原版结局 |
 | BALDR SKY DiveX | NeXAS | 原始标题进入小说篇，OpenNeXAS 脚本机输出 10 章、6,186 条文字并回标题；浏览器推进及关页重开读档 | 仅小说篇文字入口，未在浏览器走完全部章节；其他标题选项、战斗及影音未验证 |
