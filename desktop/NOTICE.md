@@ -1,5 +1,7 @@
 # GalWeb Desktop Alpha
 
+0.3.2 Preview 基于 GalWeb v0.3.1-preview。2026-12-31 修改桌面交互、构建、版本、目录校验组织及文档。新增 directory.mjs、runner.mjs、room.html、room.js、runner-test.mjs 和 RUNNERS.md。上述代码和文档由 GalWeb 贡献者提供，采用 GPL-3.0-only。核心文件和第三方依赖不变。
+
 0.3.1 Preview 以 v0.3.0-rc1 源码包为基础。修改桌面界面、版本信息、构建脚本、错误分类及说明。新增 diagnosis.mjs 和 diagnosis-test.mjs，由 GalWeb 贡献者编写并沿用 GPL-3.0-only。core 文件和第三方依赖不变。
 
 Copyright (C) 2026 GalWeb contributors
