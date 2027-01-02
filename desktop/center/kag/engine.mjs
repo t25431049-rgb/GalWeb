@@ -38,7 +38,7 @@ export function prepare(input,dir){
  return Object.freeze({key,layout:project.layout,count:project.source.size,start:()=>serve(files)})
 }
 async function serve(files){
- const port=47564
+ const port=47664
  const token='/'+randomBytes(20).toString('hex')+'/'
  let host
  const server=createServer((req,res)=>{

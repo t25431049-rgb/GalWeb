@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+[GalDeck](https://github.com/t25431049-rgb/GalDeck) 是独立的浏览器扩展。GalWeb 桌面版可以单独使用。
+
 **将 Galgame 的引擎运行能力带给浏览器。**
 
 GalWeb 的目标是构建一个跨引擎、跨平台的 Galgame 兼容层，重点支持用户自己合法拥有的 Steam 游戏库：让用户将自己合法拥有且受支持的游戏交给 GalWeb，由适配器读取剧本与资源、执行剧情、处理交互和存档，并在浏览器中运行。浏览器只提供 WebAssembly、WebGPU 等通用计算和渲染能力，并不会原生理解 Galgame 的引擎、脚本或封包；**为浏览器提供这些游戏特定的运行能力，正是 GalWeb 的核心价值。**
@@ -15,17 +17,21 @@ GalWeb 不只是游戏引擎识别器，也不仅是静态文本转换工具。�
 
 ## Windows 图形版下载
 
-**[GalWeb Desktop 0.3.4 Preview（Windows x64，约 36.6 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.4-preview/GalWeb-Desktop-0.3.4-preview-win-x64.zip)** · [发布说明、对应源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.4-preview) · [桌面版文档和构建](desktop/README.md) · [浏览器运行中心](desktop/center/README.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.3 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.3-preview) · [旧版 0.3.2 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview)
+**[GalWeb Desktop 0.3.5 Preview（Windows x64，约 35.6 MB）](https://github.com/t25431049-rgb/GalWeb/releases/download/v0.3.5-preview/GalWeb-Desktop-0.3.5-preview-win-x64.zip)** · [发布说明、对应源码包与 SHA-256](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.5-preview) · [桌面版文档和构建](desktop/README.zh-CN.md) · [浏览器运行中心](desktop/center/README.zh-CN.md) · [GW1 运行器接口](desktop/RUNNERS.md) · [旧版 0.3.4 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.4-preview) · [旧版 0.3.3 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.3-preview) · [旧版 0.3.2 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.2-preview) · [旧版 0.3.1 Preview](https://github.com/t25431049-rgb/GalWeb/releases/tag/v0.3.1-preview)
+
+**0.3.5 新增**　四个引擎可分别选择组件目录。AGE 和 Ren’Py 可以打开同一份短英文故事 JSON，如 [Northern gate](desktop/age-build/story.json)。Ren’Py 使用原生画面和独立存档槽。保存后等到 Synced 再关闭。新端口不会迁移旧存档。
+
+独立测试已从 Windows 程序入口启动，并在 Chrome 中验证 AGE 与 Ren’Py 分别选择分支、保存和重启恢复。KAG3 与 ONS 本轮验证到运行页响应。系统选文件窗口可以打开，但测试桌面的自动化权限阻止了选文件全程验证。商业作品、移动端和其他电脑兼容性均不据此推断。开发库 35 组中有 17 组原始入口、5 组辅助入口、13 组待解决，含未公开实验。
 
 解压完整 ZIP，双击 `GalWeb.exe`。需要 Windows 10/11 x64、.NET Framework 4.8 和现代浏览器，随包提供固定 Node.js 24.24.0。无需浏览器扩展、全局 Node 或管理员权限。程序未签名。首次使用可直接打开主窗口的两份原创示例，无需额外下载引擎。
 
 - **Steam 本机库（0.3.4 新增）**：选择 Steam 客户端目录，粘贴官方游戏商店链接或输入 App ID，定位所选已安装游戏及构建号，再通过主窗口检查和转换受支持的项目。只读本机安装记录，可选的文件大小对照不是完整性、正版授权或签名验证。不会登录 Steam、启动游戏、修改安装或自动下载内容。Steam 导入不是所有游戏都可以转换的保证。
 - **独立进度**：从 Steam 入口导入后，基于 App ID、构建号和转换内容摘要隔离进度；检查、导出、启动本机服务时复核所选安装信息。请手动导出并保管 JSON。不同构建、内容或项目的保存不保证互通，不读取原版或 Steam 云存档。运行中心各引擎的浏览器存档规则独立；移动安装目录或复制便携包并不会自动备份浏览器配置中的存档或释放其缓存。
 - **内置可用**：受限明文 Ren’Py/KAG、标准未保护单索引纯脚本 XP3 转换、独立 HTML、本机运行和可信 GW1 配对。
-- **统一运行中心**：按照固定版本和内容清单接入用户自备 Ren’Py Web 8.5.3、ONScripterYuri 0.7.7beta、Kirikiroid2 Web + KAG3 for Z。外部引擎不随包提供，须依法自行取得并通过校验；仅接受文档所列输入子集。运行中心的标准纯脚本 XP3 支持有限续索引和共享段，未知语法、保护标志和校验失败依旧拒绝。
+- **统一运行中心**：按照固定版本和内容清单接入用户自备 Ren’Py Web 8.5.3、ONScripterYuri 0.7.7beta、Kirikiroid2 Web + KAG3 for Z 和 OpenMaidEngine 的受限 AGE 适配器。外部引擎不随包提供，须依法自行取得并通过校验；仅接受文档所列输入子集。运行中心的标准纯脚本 XP3 支持有限续索引和共享段，未知语法、保护标志和校验失败依旧拒绝。
 - **其他入口**：授权明文交接、两份原创 RPG Maker MV/MZ 有限事件示例；Unity 仅作已有 Web 导出静态诊断，不运行原 Unity 游戏。不是完整 RPG Maker 或 Unity 引擎。
 
-验证范围：同一 Windows x64 机器、桌面 Chrome 和原创示例。独立从干净解压的 Windows 桌面界面验证了模拟 Steam 记录、合法商店 URL/App ID、生成原创项目网页、真实浏览器分支与关闭重开手动进度恢复，以及不同 App ID、构建号、内容的进度拒绝；保留旧版功能与明确适配范围。未验证其他机器、默认系统浏览器实际弹窗、SmartScreen、真实文件链接的全部负例、移动平台或完整商业游戏。详细见 [桌面版说明](desktop/README.md)；发布 ZIP 为对应源码及 Windows 二进制便携包，不等同 GitHub 自动生成的仓库源码归档。外部组件须按各自许可取得。
+此前验证范围：同一 Windows x64 机器、桌面 Chrome 和原创示例。独立从干净解压的 Windows 桌面界面验证了模拟 Steam 记录、合法商店 URL/App ID、生成原创项目网页、真实浏览器分支与关闭重开手动进度恢复，以及不同 App ID、构建号、内容的进度拒绝；保留旧版功能与明确适配范围。未验证其他机器、默认系统浏览器实际弹窗、SmartScreen、真实文件链接的全部负例、移动平台或完整商业游戏。详细见 [桌面版说明](desktop/README.md)；发布 ZIP 为对应源码及 Windows 二进制便携包，不等同 GitHub 自动生成的仓库源码归档。外部组件须按各自许可取得。
 
 ## 引擎模块开发预览（15.65，仅源码）
 

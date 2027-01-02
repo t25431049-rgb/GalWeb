@@ -39,8 +39,12 @@ foreach($r in (Get-Content -LiteralPath (Join-Path $src 'center-pinned.txt'))){
     New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force|Out-Null
     Copy-Item -LiteralPath $item -Destination $target
 }
-foreach($name in @('Center.cs','center-pinned.txt','adapters.mjs','diagnosis.mjs','diagnosis-test.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','directory.mjs','runner.mjs','room.html','room.js','runner-test.mjs','RUNNERS.md','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
+foreach($name in @('Center.cs','center-pinned.txt','adapters.mjs','diagnosis.mjs','diagnosis-test.mjs','xp3.mjs','fixture.mjs','xp3-test.mjs','worker.mjs','directory.mjs','runner.mjs','room.html','room.js','runner-test.mjs','RUNNERS.md','GalWeb.cs','GalWeb.manifest','build.ps1','core-pinned.txt','README.md','README.zh-CN.md','LICENSE','NOTICE.md','THIRD_PARTY_NOTICES.md','desktop-test.mjs','.gitattributes','.gitignore')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
+}
+New-Item -ItemType Directory -Path (Join-Path $bin 'age-build') | Out-Null
+foreach($name in @('AgeKit.csproj','build.ps1','LICENSE','locked.json','main.mjs','pins.json','Program.cs','README.md','README.zh-CN.md','story.json')){
+    Copy-Item -LiteralPath (Join-Path $src ('age-build/'+$name)) -Destination (Join-Path $bin 'age-build')
 }
 foreach($name in @('Steam.cs','steam.mjs','depot.mjs','steam-test.mjs')){
     Copy-Item -LiteralPath (Join-Path $src $name) -Destination $bin
@@ -88,7 +92,7 @@ try{
     if($LASTEXITCODE -ne 0){throw 'Runner tests failed'}
     Push-Location (Join-Path $bin 'center')
     try {
-        foreach($t in @('test.mjs','arc/test-delta.mjs','unity/test-unity.mjs','test-linked.mjs')){
+        foreach($t in @('test.mjs','arc/test-delta.mjs','unity/test-unity.mjs','test-linked.mjs','web/test-native.mjs')){
             & $node --no-addons $t
             if($LASTEXITCODE -ne 0){throw "Engine center test failed: $t"}
         }
@@ -106,7 +110,7 @@ $files=Get-ChildItem -LiteralPath $bin -Force -Recurse -File|Sort-Object FullNam
 $lines=foreach($file in $files){(Get-FileHash -LiteralPath $file.FullName).Hash+'  '+$file.FullName.Substring($bin.Length+1).Replace('\','/')}
 [IO.File]::WriteAllLines((Join-Path $bin 'SHA256SUMS.txt'),[string[]]$lines,[Text.Encoding]::ASCII)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip=Join-Path $dist 'GalWeb-Desktop-0.3.4-preview-win-x64.zip'
+$zip=Join-Path $dist 'GalWeb-Desktop-0.3.5-preview-win-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($bin,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 Write-Output $zip
 Write-Output (Get-FileHash -LiteralPath $zip).Hash

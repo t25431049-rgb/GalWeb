@@ -18,9 +18,11 @@
     "label": "Ren’Py",
     "level": "runtime",
     "version": "8.5.3 SDK + Web",
-    "info": "官方 Web 引擎执行受限明文项目转换出的控制流，由 GalWeb 显示文本与选项。不运行用户的 Python、插件或二进制剧本。",
-    "save": "独立进度与配对接口，不导入原机档",
+    "info": "原生模式用官方 Ren’Py Web 绘制画面、执行分支并保存。选择与 AGE 共用的 galweb.age/1 短英文故事 JSON。明文项目沿用受限控制流模式。两种模式均不运行外部 Python。",
+    "save": "原生模式用 Save 01 保存，等到 Synced 再关闭。Load 01 只恢复同项目、同版本、同浏览器的档。明文模式使用独立进度。",
     "actions": {
+      "native": "选择故事 JSON",
+      "demoNative": "原生试用 · 夜港",
       "project": "选择明文项目",
       "demo": "试用测风站"
     }
@@ -35,6 +37,17 @@
     "actions": {
       "project": "选择 ONS 项目",
       "demo": "试用夜航信号"
+    }
+  },
+  {
+    "key": "age",
+    "label": "AGE / OpenMaid",
+    "level": "runtime",
+    "version": "SYS4443 · .NET WebAssembly",
+    "info": "用 OpenMaidEngine 的浏览器虚拟机运行自编的 galweb.age/1 明文故事。支持文字、分支和保存进度。请先选择包含 age-wasm 的组件父目录，再打开运行页选择 JSON。商用游戏安装、原版存档和 AGES 7 不在此入口的支持范围。",
+    "save": "浏览器本地 SAVE.DAT，按项目内容和组件版本隔离。停服前请先保存。",
+    "actions": {
+      "player": "启动 AGE 故事播放器"
     }
   },
   {

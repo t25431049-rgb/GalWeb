@@ -1,0 +1,27 @@
+{
+  "format": "galweb.age/1",
+  "title": "Northern gate",
+  "nodes": [
+    {
+      "text": "The gate swings open.",
+      "choices": [
+        [
+          "Walk to the windmill",
+          1
+        ],
+        [
+          "Look down",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "The sky is clear.",
+      "choices": []
+    },
+    {
+      "text": "Light dances on the river.",
+      "choices": []
+    }
+  ]
+}

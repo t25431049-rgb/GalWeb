@@ -35,7 +35,9 @@ export async function rpg(input){
  return renderLab(input)
 }
 let active=null
-async function execute({key,op,kit,kiri,selected}){
+async function execute({key,op,kit,kiri,selected,ageKit,onsKit}){
+ if(key==='age'&&ageKit)kit=ageKit
+ if(key==='ons'&&onsKit)kit=onsKit
  const builtin=op.startsWith('demo')
  const sample={demo:'kag',demoXP:'xp3',demoQ:'qlie',demoA:'ages',demoP:'pack',demoI:'ici'}
  const session=()=>mkdtempSync(join(tmpdir(),'GalWebHub-'))
@@ -44,12 +46,22 @@ async function execute({key,op,kit,kiri,selected}){
  function ready(summary,evidence={}){
  return {summary,level:active?'ready':'diagnostic',originalVerified:false,example:builtin,evidence,url:active?.url||null}
  }
+ if(key==='age'&&op==='player'){
+ const {serveAge}=await import('./age/host.mjs')
+ active=await serveAge(kit)
+ return ready('AGE 组件已核验。请打开运行页，在浏览器内选择自己的明文 JSON。',{runtime:'OpenMaidEngine',version:active.version,vm:'SYS4443',wasm:true,commercialProject:false})
+ }
  if(key==='ren'||key==='ons'){
  const dir=join(kit,key==='ren'?'renpy-8.5.3-sdk':'onsyuri_web')
  ensure(existsSync(dir),key==='ren'?'未找到 Ren’Py SDK。选择同时包含 renpy-8.5.3-sdk 和 web 的组件父目录。':'未找到 ONS 组件。选择包含 onsyuri_web 和指定字体的父目录。')
  const pick=key==='ons'?onsyuri:renpy
  const opts={projectDir:builtin?undefined:selected,onsDir:join(kit,'onsyuri_web'),font:join(kit,'LiberationMono-Regular.ttf'),sdkDir:join(kit,'renpy-8.5.3-sdk'),webDir:join(kit,'web')}
  attributes(key==='ons'?[opts.onsDir,opts.font]:[opts.sdkDir,opts.webDir])
+ if(key==='ren'&&(op==='native'||op==='demoNative')){
+  const {nativePlayer}=await import('./web/native.mjs')
+  active=await nativePlayer(opts,builtin?join(process.cwd(),'age','harbor.json'):selected)
+  return ready('Ren’Py 8.5.3 · 原生画面与存档 · '+active.count+' 幕 · '+active.id.slice(0,12),{runtime:'renpy-web',project:active.id,save:'IDBFS',verifiedFiles:true})
+ }
  const engine=pick({...opts,start:false})
  const stamp=engine.p?.hash||engine.stamp
  ensure(stamp,'项目身份未确认')

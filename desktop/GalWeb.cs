@@ -13,11 +13,11 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("GalWeb")]
 [assembly: AssemblyProduct("GalWeb Desktop Preview")]
-[assembly: AssemblyVersion("0.3.4.0")]
+[assembly: AssemblyVersion("0.3.5.0")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 GalWeb contributors")]
 
 sealed partial class GalWeb : Form {
-    const string Home="GalWeb   /   Desktop 0.3.4 Preview";
+    const string Home="GalWeb   /   0.3.5 Preview";
     readonly string app=AppDomain.CurrentDomain.BaseDirectory;
     static Color C(string hex){return ColorTranslator.FromHtml("#"+hex);}
     static readonly Color Ink=C("192B3E"),Muted=C("53647A"),Teal=C("006956"),Paper=C("EFF4F6"),Light=C("E3F4EF"),Blue=C("DEE9F0");

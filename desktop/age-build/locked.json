@@ -1,0 +1,2311 @@
+{
+  "upstream": "2a4beb8fcab6d0c879a76ba82b5b619f21cfb6e0",
+  "files": [
+    {
+      "name": "dotnet-sdk-10.0.405-win-x64.zip",
+      "sha512": "0f6f74b00a3a610520f722ae54ef00fdd5039df797eae23f42ed705a0d7d156759ca4aedbf888f5039d60d75e9a547e330e03e3f73a567a06c519fb09237c282"
+    },
+    {
+      "name": "microsoft.net.sdk.webassembly.pack.10.0.16.nupkg",
+      "sha512": "e239034c070dbb52d2d4aa93e8d70656d76aaca3642a89e19400775ed6e0a1823edbb2513acc2fbf2fb1f2164afdd90c30a82ccea05d4e16ac360c47a1ae42c4"
+    },
+    {
+      "name": "microsoft.netcore.app.runtime.mono.browser-wasm.10.0.16.nupkg",
+      "sha512": "b451734a9b3f6eb389ce85518ae142988e0773c74cd9a9342c59fb5704a51702a3dcc61d5e97bf816af15a0de5f069e435d8da4a7496ad35be7b3f345feb1245"
+    }
+  ],
+  "src": [
+    {
+      "path": "LICENSE",
+      "size": 1056,
+      "sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Audio/IAudioDevice.cs",
+      "size": 6404,
+      "sha": "2002810ca0ab50ff963357200f85f7fe5af27a9e",
+      "sha256": "0498b8afad039d025add2b396f2718225ff37bdf0a72e28fa18fbf7ccf39f9cd"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Audio/IAudioStreamDevice.cs",
+      "size": 2242,
+      "sha": "378b71979bac53c2533e5ab12c9d569aed07e542",
+      "sha256": "4f02bd081fc6d2c75211cf61ebf644ef7be9827772aad885e8e9a06f1a6cdf46"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Audio/SilentAudioDevice.cs",
+      "size": 1162,
+      "sha": "6bc89ebb4487395077847744cd4c38c7541cebd9",
+      "sha256": "eb869cfaf626a2f1d50718a95ec28a53bb269ebc0ace4fddce2672397db82ed8"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Graphics/FrameDescription.cs",
+      "size": 11307,
+      "sha": "f1d631186741ad1b19234c58624909d55e6837bf",
+      "sha256": "9724d6cdcc2da99035223ea91289ad2b27f72c50f88dd3bde84e6dfa56a3ec90"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Graphics/FrameImageSource.cs",
+      "size": 1507,
+      "sha": "205bb83cfd695dd26c783ca2503d5eaa053614f1",
+      "sha256": "cd7059d93665ea97c06dfd78546436907411bb87d06e80fc3b71837abc8d8cdd"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Graphics/FramePolygon.cs",
+      "size": 4750,
+      "sha": "a567b81d4d74a7102551d6d3a56eb78510ecace1",
+      "sha256": "9913c8257a458cda243398299d184d1774082c69f2b2871ad764d07f20048295"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/IMovieDecoder.cs",
+      "size": 1758,
+      "sha": "9882a87942a02078c7d6d50172fefc93b4c9de5b",
+      "sha256": "2a2796c38228d515669ef019b58c0e0e38cc58b3d913586f2d81932c100ca335"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Model/Affine2D.cs",
+      "size": 2114,
+      "sha": "6b72b6385227f74c80ee9c4a48c7d58192103beb",
+      "sha256": "e77027c77f73ac33ca718e90f5e1584066de60f322cb335ab54e873e448baddd"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Model/BlendKind.cs",
+      "size": 782,
+      "sha": "e855e76c2e17bf1651a93e876223c24a3e294f3c",
+      "sha256": "0aa9549f6e8a91d4bc2e965ffd6bedc22cb510ad42606e0e3fa94459897a6d6d"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Model/PixelArrayPool.cs",
+      "size": 6307,
+      "sha": "7cd6be5643ecfb14b8182377f149e1555fd7469e",
+      "sha256": "c10f6a7592f0972dd168a419a3c461bd635ac572bedcb9f8047ce014c46cb1d2"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Model/RgbaImage.cs",
+      "size": 171,
+      "sha": "ceddea43ac8653ec02d8df28427359a9c20caf5d",
+      "sha256": "5836953f48a9ef3dc97371dd867b1284ae0c206dca83ac6d44b668b93475ee5d"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Text/FontFamilySource.cs",
+      "size": 1256,
+      "sha": "aeebe81607c247500549f295dcc4d99ec0ba118e",
+      "sha256": "23049f007d7ca6a8c47a30280da715a46b457cb3da50efe6a7330d08c66b7a9a"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Text/GlyphCode.cs",
+      "size": 970,
+      "sha": "a8f8b5eaf131bfef584d5546ed5f2fa937169bb7",
+      "sha256": "c216c967e4f78c51ead566ee74cf28c1c8a9f89fc3cba47ab0f75b5e00144e42"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Text/GlyphMaskContracts.cs",
+      "size": 9643,
+      "sha": "bf686273209a6013e7b7b9e75f39f6cca38a86c5",
+      "sha256": "8bc184e7dcadb692d1bd8e3032e69a877c4dfcec7b1c51ca428e3e4385568cfa"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Time/IPaceClock.cs",
+      "size": 705,
+      "sha": "6e5e298db185fb39816bd27ccfafaf59eb1c48ca",
+      "sha256": "e496a734735f15ec5d8fc499d41034527f81263c552faab81938ceb2b325d591"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Window/ICursorDevice.cs",
+      "size": 1176,
+      "sha": "36d323f9d7a14ecaefa3b89c51525ba116687f70",
+      "sha256": "22a5add4dcbb8c3f40e14a07dc6d39e91d215ddea6c7fa5969c7e6dc252e8c10"
+    },
+    {
+      "path": "engine/Ome.Engine.Devices/Window/IWindowDevice.cs",
+      "size": 1303,
+      "sha": "6cdb0c1d8823b780cb86bb12153d5e0f21586110",
+      "sha256": "03981447b523e4bd4ecb533e2b2244ab8269e5578db77de6d29772b12fe662f1"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/AdvTextLayoutBootstrap.cs",
+      "size": 7288,
+      "sha": "cfa14c7063ce0512a0555da858fef99a69fdbf26",
+      "sha256": "2638873cc503fdebcd76f9ac674777a01bc58a60cdf8c9c6b590a6d232607ae5"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/EngineBuilds.cs",
+      "size": 59485,
+      "sha": "3ab037d19d46425266b43a121afcf2999cf600ee",
+      "sha256": "3d223fe18522247e925b933271e4d9ddd052712165edc1f7884b8ea1b73af87c"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/ExecFrame.cs",
+      "size": 2859,
+      "sha": "2142b4fba8b773f26f33865dd70a94d68af4b03f",
+      "sha256": "7a3be8425d3293b75f97c8bc3f11ffb69360b0d36aa78b7d1e25e658b6c5b266"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/Frame.cs",
+      "size": 5524,
+      "sha": "a1402182bcddbe5e3665ce3fcef3f2b1231e67a0",
+      "sha256": "e6f871e3595e2d605226abb2ba599cf92e8f2643b463cdab572a3babb40ed592"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/GameSession.cs",
+      "size": 15208,
+      "sha": "dc82bd0f7cc30d6c4bda04285b92759162f69312",
+      "sha256": "a5b0e82431c4770655f0e27c994d21bfb5186c5a4045247bc28a511e35ccc77e"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/HostedSceneEntry.cs",
+      "size": 1150,
+      "sha": "2cc24d56628e1dd1fcc5deb3d30b51910bca9f2e",
+      "sha256": "1c3137472cc68a1eb28d4e3e2a7e62d51060965cbbfc4a9a291216a9a71ee8fc"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/HotspotRegistry.cs",
+      "size": 8975,
+      "sha": "a00b55008146181792ab01922d407c9b9976ecc8",
+      "sha256": "26a49e4e54da053a6cfcec098522d8b045cfe14b9d929dfbc949d2bff81edf17"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/InputBindingBootstrap.cs",
+      "size": 1562,
+      "sha": "091cb5d470009a93d26f5a3bd79db7023d24646e",
+      "sha256": "52e0ca533568245c746fcd389f546ab23a2fd91460ffbd4b07a5484c693a426b"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/ModCallWaits.cs",
+      "size": 10025,
+      "sha": "e4a848c584eaaa2e34b3abe5f875223307c53b81",
+      "sha256": "bf20a8bc7cb20bbc56bbcb983f36e7c49789317f0656d7ea8f5e2b67807bd58a"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/NativeSort.cs",
+      "size": 5799,
+      "sha": "b5756484d71140f55c007cc72767ca8b0a1ce8da",
+      "sha256": "dc33e43adfcf20117777a32e63ec5159eff708032c680ea252a9e44f0ed96aab"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/StepResult.cs",
+      "size": 2590,
+      "sha": "fa9d8ee2bfa746ba020e85d5b02e1f9337c0f38d",
+      "sha256": "c3e9c810fa74f5ce2dca0c4432fbcaf335af399bf2dd2cdcdebb10c745b38bb9"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.AdvServices.cs",
+      "size": 5466,
+      "sha": "5abdeabc0bddf44cf945498117b9abd44ef8d15b",
+      "sha256": "2e9016eed06f318ace38025b22600292ec80eb997259ba35b6fd27f54dd9a3d4"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.AdvText.cs",
+      "size": 39233,
+      "sha": "1935e51d017b55a651525d2e58ecd72fe9f77e1e",
+      "sha256": "b6642aa1cd7928b5073868eb8e58344c9837353e14e1420d3e679f4b560a526a"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Agerc.cs",
+      "size": 6111,
+      "sha": "5fe5ef834f270a6110b9978b5918ee48132bb257",
+      "sha256": "9e62136ad0d5476892072a4bb69543f4f81b21d34428640a8ce1b1de85a6600e"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Animation.cs",
+      "size": 5373,
+      "sha": "e75d920edf45c141cc8595d4908a6273e54f1528",
+      "sha256": "b97b11a8d70f521078117b4e3bc42be4b1c442615921b16c5af8960a8a9d1171"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Audio.cs",
+      "size": 20586,
+      "sha": "24e0ab02c72c64ba0e9a0cd2da06c46b9ec586fd",
+      "sha256": "14be69731409739cc780f61e80b9f939ba830953e6ba3db7395ec9b922676a31"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.BankSaves.cs",
+      "size": 2748,
+      "sha": "292b498103ed04aabd5822a9d2b0f746c65a7b84",
+      "sha256": "922c2bef4168585d41ed7946a7574085cb83b800be1f25fc5a36c264b88d0af6"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.ControlFlow.cs",
+      "size": 13795,
+      "sha": "c470968be8683967c1f2504cd0c7a5fdde125b7c",
+      "sha256": "2ae8865f3536a446210793a391802a0897a17b55e8382d203ac004b572d34de0"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Diagnostics.cs",
+      "size": 1106,
+      "sha": "86808f3a46d4b7dbcfc5c280817f7963a70530a2",
+      "sha256": "20414e085754195e4dc9436b88e31581b95506a983b7d6bf8c38c9ad20ae54a1"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Direct2D.cs",
+      "size": 14956,
+      "sha": "3df0c167d2fd4cb4557649359ebde3f0150846e2",
+      "sha256": "37fc7b46ba5b427bfce46b4d950f4f46bee8409d9082288477e4dff34ff69505"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.FrameLocations.cs",
+      "size": 2217,
+      "sha": "12ab1f276a5cd8be78300072b9909eac0df13a2d",
+      "sha256": "a6d54c841a9a39b2f6fb5da14039a441bc1fb1c201c73166d41a3c0fffcb5d2c"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Handlers.cs",
+      "size": 52666,
+      "sha": "178866eac8c3ed217513875ca2d764b7442a6887",
+      "sha256": "0bb0eca658bfc603af58e4d874558a599af3c900288ec5e8c52dab6278ec7f29"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Indices.cs",
+      "size": 8765,
+      "sha": "f8c94b34c19cbfc5d65cc27d8d5de7549396c1eb",
+      "sha256": "c4493788b9504d67978ec099aeccc46df83dfca993e27b6456cbbed5b61af217"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Input.cs",
+      "size": 25202,
+      "sha": "a29d1122ece131c40024654870782fbcd3f6bde7",
+      "sha256": "3b8fcc82252b2e6cf00a980010f0c64f732d7f6ec762df791e64f32afbaf78f7"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.InputLatch.cs",
+      "size": 7784,
+      "sha": "9a91950a694902f663a29f00445dc719edb2f878",
+      "sha256": "70acaae23646efdb4670f28ff340ef73e429e569b6dd99eee0705dc506de393c"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Live2D.cs",
+      "size": 14183,
+      "sha": "801f7f246240f2cf29cdee51666d3178518c6cbe",
+      "sha256": "a73f56a0dde9c29626d562c7345bf45439f2b2fdc806042920b07b18abe228f9"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.MemoryCollections.cs",
+      "size": 19845,
+      "sha": "4173bbc9ab1f88fec5f2393721344c8e5b1cd499",
+      "sha256": "4b48bb1fa0ff66756c1873237b090eefe0db257703657fdf291d543498c62214"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.MenuServices.cs",
+      "size": 10008,
+      "sha": "c56e93916d2a909ee5c4b79e7814a824fd0d79e3",
+      "sha256": "71cd074518883f3d2d4bc73ab533ab353f4b2ca0f611c5d0094e624fd73d69a3"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Models.cs",
+      "size": 3382,
+      "sha": "829d11cf39209143c31bcdb6a5927de48bc060d7",
+      "sha256": "05f8496d355f50f0f4297e51f46d5aa8914d10911c5194ad67f30cf415e6af47"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Movie.cs",
+      "size": 7181,
+      "sha": "960e6aa44b76b6fa9d72b853e3473c4ecf3af96b",
+      "sha256": "81196d604edb33ac29cbfbec81e89e606b43d95c39fff001ab31cec4b741e28b"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.OpcodeFlow.cs",
+      "size": 4015,
+      "sha": "8f29503e4741bbb72a9054a7b15a18f54b3aa541",
+      "sha256": "8fe89c594dfd4989f7e53e7b83f87f543121b17daff1bbe6acb5d01f5ea32b5e"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Persistence.cs",
+      "size": 9905,
+      "sha": "e888fafb691869dbfd67003ac003bd8577b4ac58",
+      "sha256": "bb4a31e2b8030f91fee4e4c2d3a3ac47da13d8a1f305c3b66eff7cc73028586d"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.PictureSurfaces.cs",
+      "size": 13560,
+      "sha": "73320345565e512592e44f6df06b7020f526792d",
+      "sha256": "e34be0fd4a7229e0e6234f5ec9e9974e0a70abf54d0e54e0074be8ab10e30332"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Polygons.cs",
+      "size": 4126,
+      "sha": "e1a7060375db209744d720f0645291b9e901a561",
+      "sha256": "5dcb29c5a7cfe1dd0ecdb71813b9634eaa253338b53a71945fa99dbbf751a108"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Presentation.cs",
+      "size": 20428,
+      "sha": "fa17ca743d86a29a8a497beb3c434f6246653971",
+      "sha256": "da3808089706d95f190182cca504c142f1aad07961ca8cfb95134f95bcd9c4b0"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Regions.cs",
+      "size": 7383,
+      "sha": "02dffb8e5aa7e0bdc9c1f1021c652d659ffecff0",
+      "sha256": "e43c9828f8d26369d023bbcd797cd9ea4433a7bc40fdb4bd808e46eee01ec0f0"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.RetainedObjects.cs",
+      "size": 11466,
+      "sha": "6604cb6c25ac3f03c4cfa7d9885a167631adb1ce",
+      "sha256": "50ed302182c9e30a0801a6bdc9d139c614e6e51836a6fff894301e0a70b798d4"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.RuntimeSettings.cs",
+      "size": 3621,
+      "sha": "214f19140ce793df382feca4446245c0eb250781",
+      "sha256": "77b8311af626edea328f2e16a6f5e177bd30c6796434ba3421d9781d0b4045c4"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Scene3D.cs",
+      "size": 9895,
+      "sha": "8ea8053f6a2752beb4b5136981882c1455a761c4",
+      "sha256": "4c5d76ed3f1c2aedea55204092cbf8eb0360a5034ae1458a71bd890ae73c1dbc"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.ScreenMode.cs",
+      "size": 2324,
+      "sha": "815a2453c28f32d27ed212e8484e37f3a1a1e124",
+      "sha256": "bf2038d57847e318d3377ca5203bcd2b06703165a7eb1108b0011bf82fcccf33"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.ScriptLifecycle.cs",
+      "size": 11450,
+      "sha": "aa4f56d992e4832ce6e141d26f10dd85298786fb",
+      "sha256": "9d0d205224febe73307de2f510383efa244f8a90bd6fd877257c16190dc70b2f"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Scripting.cs",
+      "size": 9025,
+      "sha": "975eeb618f192499d2935b703c1fdf864282c48a",
+      "sha256": "395c471c23108dc43caed17f20883eede0fa3fa351e5cbe4a4d78996f7a1f23f"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.SkipClickCancel.cs",
+      "size": 4604,
+      "sha": "32f739083abe9c59623d1d555cfb3662e2f319cb",
+      "sha256": "4bdf31190d9b9cc27aa760e440eea8c957fcaefdb74da0c9768a5cdb4633b794"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.SoundModes.cs",
+      "size": 3370,
+      "sha": "83984f4a5d8f537fa654e7fcdc1a0c0851029cef",
+      "sha256": "4c6c5401a95e4bb794283d0de4bb599d7f37fb1111fbc095fc56ca76072bc43c"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Surface.cs",
+      "size": 15728,
+      "sha": "1a95095478e06fbfec895efec7e1b1667f6e3b2a",
+      "sha256": "80143f9b76024f1c6dc51ef267c136fef543faf57cd04ae3c69ba74c88599112"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.SurfaceText.cs",
+      "size": 14247,
+      "sha": "188c82aa088dd016cdb7f41ff42da0c8851ea530",
+      "sha256": "fce7380939104956864625da4ca80baeaff2153cf5255616f6eedd4159dfcfa9"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.TextHistory.cs",
+      "size": 7879,
+      "sha": "d4b2ddb7a38ce54b8f83133b1b8ee2a876076766",
+      "sha256": "bc91ce2c3854072f337cdb609d2d5657c71be363c0c6d453cc7b7a5aee3678d0"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.TextStores.cs",
+      "size": 4238,
+      "sha": "cf54f8a8de1781a9eeec9e3af6632eb5a2da50b1",
+      "sha256": "d0696ce45feaed2f598700de188f4400d515f716c0935a1ca86952a5cfb205ee"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.TextView.cs",
+      "size": 6711,
+      "sha": "c87c2365beec17faa98ebcc1b8868c8874c4fa22",
+      "sha256": "8cbaf286807fdb6b58eebfd1ebf82938c4eed278cb4c0b8aa630cad3adf4581e"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Timing.cs",
+      "size": 20670,
+      "sha": "5b460c0c186098ad0efb089336a059c45b22ff30",
+      "sha256": "032e52efbfc1e08fffb30cada32e2c4a0da96cb2c1812b05f8c4fe2a238340ba"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.Values.cs",
+      "size": 16997,
+      "sha": "c76d291940b448acb2e06a8b6de6fb8c6544c38e",
+      "sha256": "0298e28b70713e25201eb3f1eb9446ede8fba958cadb78a33e7c5756cae239f2"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VirtualMachine.cs",
+      "size": 109333,
+      "sha": "c30f83b8dc1a222a9c60400330b736c0ef54b6da",
+      "sha256": "cf57b84ca2421aa4d8b834f23f64136fb48adaf4f694f22763cf06df4745272e"
+    },
+    {
+      "path": "engine/Ome.Engine.Vm/VmOptions.cs",
+      "size": 7172,
+      "sha": "f4acd23ffca65ae9fb1498c19d39e6e99f807d66",
+      "sha256": "5fe32af910bb8a56173c94398cbc7b77fa2f3ff4ffbcf89dad02780f2fc8d900"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/CompositeTraceSink.cs",
+      "size": 687,
+      "sha": "43b8adc2539b259ed12ae47d91baaa7e8ad88ebe",
+      "sha256": "8720af6d4b376497c27915438704a1173b592426b9e6318e629561b22b59f02b"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/DebugSceneCatalog.cs",
+      "size": 5916,
+      "sha": "df2bc791843635048ecfdbef745b8961470928c6",
+      "sha256": "5fed8661fa41f6d229079903e2cd893991beced667e22fcbbc93e87fd9fd87fb"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/DiagnosticJson.cs",
+      "size": 3747,
+      "sha": "f263e741543df4826576100c7a21894b2987235a",
+      "sha256": "2d1a780f9621e499de0d82b0b4d3d7c92609b1680427f3c4866935a6ccd65ad6"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/GfxDecisionLog.cs",
+      "size": 2739,
+      "sha": "478d7fd75a6272e528c7212976291f965b01cc0e",
+      "sha256": "7f45334bac1e87b6e69a7e3adb2c2c28b05748cb3406261f8bc2c346d9ebbd6a"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/HistogramTraceSink.cs",
+      "size": 3387,
+      "sha": "56ed18c54a0b04c6a20cf7f05d204022a9f87d42",
+      "sha256": "ca549a5484d280a2983e779def8308a4cd1b290e08ee824ddf05dd87efc64482"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/ITraceSink.cs",
+      "size": 646,
+      "sha": "f27a3a64d30a5880c2fe44887664a42ae9445b45",
+      "sha256": "206c281c45fa4007850a3eaf320a04b23bf574ff1ebd425a73891bae9b698931"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/JsonOffsetTraceSink.cs",
+      "size": 1455,
+      "sha": "6bb5460680f08f208bffdb39f3222fa1c6d5e6c3",
+      "sha256": "280ac6c1d33ec53da6ac23b2efe67fd9fa44864a5d71f09c700450d482f44ce4"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/NullTraceSink.cs",
+      "size": 404,
+      "sha": "1d6be46a8888a67dbbf32311601033013c872f63",
+      "sha256": "3772c209615345896711111e8c35b1949df0cdd1fc0153f9a2c0f24610f2dc24"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/PageLocatorState.cs",
+      "size": 15230,
+      "sha": "e5e64f230d4d13b743dc3badf08b9c427ac79e00",
+      "sha256": "62027918c123c9bb617d78ec23f4fb281cee8299db959aa9a5add5a89ed6b87e"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/PerformanceFrameLog.cs",
+      "size": 23256,
+      "sha": "b12b509d38a41c3c1cded152b504b73b7f573954",
+      "sha256": "db9681582ee6e3bf92ca5912bfc339e68ab3a2d2f16cbf00c774b6035423f7aa"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/TextTraceSink.cs",
+      "size": 2804,
+      "sha": "4335b6497c1fab86d43e51ecc37e8d04d68321b9",
+      "sha256": "e1002d12851079ef981d0e0b4a6d7f821ccda234bff13f87b8207c9d7de46db3"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/TimelineLog.cs",
+      "size": 2766,
+      "sha": "3dcd157d05cdcd1b918947d5835edc9b6aeca476",
+      "sha256": "7183a544acf1f85529acd6918b80a091dd041c19a46f1d2b9a2a2f68ed31926d"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/TraceEvent.cs",
+      "size": 2710,
+      "sha": "ad5029dbb5789ac15b0f944fbf01204db80cb9c5",
+      "sha256": "0a8f79786bb129fe015eb3aaf7722e5864c1193e889c25a302fbefa9ae730e97"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/TraceSinkBase.cs",
+      "size": 1329,
+      "sha": "ddfef7bb6a4defdfd9f59d564efc23fcd3be5d76",
+      "sha256": "dfbdec84035463a7064caf6e8f725584d9e1ca787cbbbcab9308b7d1ab4960e7"
+    },
+    {
+      "path": "engine/Ome.Engine/Diagnostics/UnsupportedOpcodeDiagnostic.cs",
+      "size": 2124,
+      "sha": "28a5dd3fd415991145bfda0d05be1893531a49b4",
+      "sha256": "78688278a033ae7ebc467245a686c00729c2a3d8739416a9f4087efb52470cf5"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/AdvAutoAdvanceTimer.cs",
+      "size": 2745,
+      "sha": "e52bdc417607b982298bc165a777e6cae38849fd",
+      "sha256": "69db9fb788e3ce21fb3d8993dee00692390724e547d0ab2b159d55e2a2fea149"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/BlurRangeSources.cs",
+      "size": 1326,
+      "sha": "dc530b4e0f0d2ac7490fca00ddf83dbc25ec080e",
+      "sha256": "cb251c58eaeb1a28618f732c72a8eb3238f06fe3a6dd53fe042c62af3e739eba"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/CrtRandom.cs",
+      "size": 1329,
+      "sha": "56ac7805f974e118a2eee7f219f3cb7f4b3d08fd",
+      "sha256": "76ebe514374fa2fe3368004ba7941087bd12b2330232a9d897f27a14c234b1f3"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/FrameClock.cs",
+      "size": 5791,
+      "sha": "0ab2999e9c33f5992f2d05eafedc6a5c094a3dcd",
+      "sha256": "04d5e9d36f986da9dc5fbb38f29cc9dd29016153441c8251af9f296adc891017"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/HeadlessWaits.cs",
+      "size": 923,
+      "sha": "df64f0dabe14bf620eb915e76e29b2cdbbf9dc7c",
+      "sha256": "9468cd62c50750c2b676a7765d28eda0e36d8a39f2bae19bff72077d48d3817b"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/IScriptProvider.cs",
+      "size": 2349,
+      "sha": "26c61edcc885ea6fd0a6fcd99caed40b6805bf81",
+      "sha256": "403ad8aa858aa79630189a3347032b0fbc4c2db18cba8c2e91315cba7076a654"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/LoadCollection.cs",
+      "size": 5974,
+      "sha": "c02367fb7fbe08f65fff3f3df2da2a9d2a12aed1",
+      "sha256": "76940c128b01e6172f437ea397e853ad33352c9adba1080c076aabe27d1eddf9"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/PeriodTimer.cs",
+      "size": 1900,
+      "sha": "85159097e13112e664eec84234eeea2a68e45481",
+      "sha256": "eb7e4ab8b31836c0f4be35f0610e69b8c0741f6b2726af95937871e011530986"
+    },
+    {
+      "path": "engine/Ome.Engine/Hosting/ReferenceRenderer.cs",
+      "size": 15677,
+      "sha": "c461f794b7362b75ae7e854887143972400c0da2",
+      "sha256": "c6b98f0ffeb16cb3457683f8e76ad85b32887cfb637148147fb3d42ae58540b2"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/LanguageTag.cs",
+      "size": 2331,
+      "sha": "9edf78b4050783218a8011c281f6e532cf762fe7",
+      "sha256": "e84c68a11e8902621c73491888b77f30cca4056a2a54c962528adcec839c5708"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/MessageSegmenter.cs",
+      "size": 7664,
+      "sha": "aea885f3984aa1e6d68f416cbd1d2d6f62a4f3b0",
+      "sha256": "9b219fb6c9ec2b43b9a0d0f8c8035beceb3df6d8ab09e1f5282de06fcb8cfd3f"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/PresentedLineBreaks.cs",
+      "size": 3987,
+      "sha": "e4204aaff9c0b7ed46953ea911d496f74b73889f",
+      "sha256": "4b8d84123f19581ffee8b217f8d90c689844edca1ffdb62eb44867cb5a751651"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/PseudoLanguageFilter.cs",
+      "size": 763,
+      "sha": "59910e81a78d0e48fbc5ed22188aa15a74ff73a5",
+      "sha256": "25cdefd8d7ce5220b74eb4c2f10de53bcc8adb519655ed3635ebb6e7c6948bd9"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextCatalog.cs",
+      "size": 9672,
+      "sha": "5eb5a6ae889d8a0b67e2690907826fedcab2a7ff",
+      "sha256": "bae83c7ba0168319c764f106d4812ca7504f1723565c896ef6749be916e0d523"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextEntry.cs",
+      "size": 5904,
+      "sha": "961410f47a1769b3eda7485fae470a1e2cfd8a29",
+      "sha256": "f55fad0d4cc9f5bae39adfa2c77f6c031379e81e297be0550b18453cf56a906d"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextHistorySplit.cs",
+      "size": 2754,
+      "sha": "15968ce54bce0a8eb890dbd265d605a003c01a56",
+      "sha256": "dc078cdce5239a1b8f432ff6c7bb8b2381ce316b6f0749f65ac9fa6090fb5fd4"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextMeasurement.cs",
+      "size": 1292,
+      "sha": "b5b8f01f054675ce06a3333ad119386b8c16d974",
+      "sha256": "5d2e14de1b95a11ef68ba98aafc66b92fb45ab5fd3e3974d72a6e02688ad48be"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextMissLog.cs",
+      "size": 6498,
+      "sha": "498b9555d55de7b8c16004b07c7a12a8893a1cca",
+      "sha256": "d7bd9b2ffd28d61c64815d4f4b4b444004071bcd7cc3f54d9c7615cd214195b9"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextPatternMatcher.cs",
+      "size": 7207,
+      "sha": "e74b0c5af61ed2fe6860040c8214a9327d9647f0",
+      "sha256": "d6d431663df4c74a11082d0f1a13e1f522564004e5b7b3ac9fbe6d9c5597aa9b"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextPatternOverlap.cs",
+      "size": 5394,
+      "sha": "e297e728b63935fa647d43b55e8d6c467bdd51c4",
+      "sha256": "7a2495d669bcd91add6d36acc7618e0c202f1213fd5b54c92ad9d1e5ef127eef"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextPresenter.cs",
+      "size": 20453,
+      "sha": "5412205fdc4c10781d04c00313d1c5f07fe0aa88",
+      "sha256": "700552c9ffda8aa9d16194917503abc1b7d7e5e9340135ef72e95dbfe0675c39"
+    },
+    {
+      "path": "engine/Ome.Engine/Localization/TextTemplate.cs",
+      "size": 7373,
+      "sha": "8b93e1b4f2cc4e84d5b8bb076777c61d04c82c63",
+      "sha256": "f4bfb866a836e6d1af5c2cde39aba56a8d794511d0ae359ef4351b95bf01ac8b"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocModel.cs",
+      "size": 6421,
+      "sha": "41dc9850dd2a978f258af7ac7aeafd5f2e0a48eb",
+      "sha256": "d7d6f61a53a06554a23bb866679e804ae22b44ddb6ec2e36a19f5bc1f29347ff"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocMotionQueue.cs",
+      "size": 8247,
+      "sha": "a26a57eb8bf9e6bdb37bd94e8300e15827aaeefd",
+      "sha256": "5ff33c3d61e62fd084351f65685bedb90cdcbf1959e7e31534dabd97821e2a54"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocParameters.cs",
+      "size": 2649,
+      "sha": "5ea7452f0e5e721c91d83ce8be4fce5301aec38b",
+      "sha256": "dbe7a21efcc585bed8bbe49af5ac631dcc615e007339076472efcbaf2fccce10"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocPose.Deformers.cs",
+      "size": 17747,
+      "sha": "4b879e29edd3fc2f94e3399bc33d8fb2bf876e17",
+      "sha256": "5097c5f65d08c34e1a6eb41c617f06de7a4d58f17fb8b19fd17c5c210cec89da"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocPose.Pivots.cs",
+      "size": 10500,
+      "sha": "0382b5df53aaafeb5d0c603ce0ba06e71127e1ab",
+      "sha256": "11aa1a2c76ebd425d3865802fa8473137541d42bf6977011ea2c0cc62eb17677"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocPose.cs",
+      "size": 10002,
+      "sha": "adef2cfc2fa64b13924f33a67b053658371a3cda",
+      "sha256": "ad42c850ee9da16dcc5216caad9eeb4fe1794ef7b14e2a61ca3f8d2df0900e8c"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MocReader.cs",
+      "size": 21772,
+      "sha": "16935144148a8ca98ec0308b913e854ea2f9521a",
+      "sha256": "e10677b3da8cbfdb4595e3358626e8c0703cdc6096befa6a7b965ff3e7620cba"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc/MtnMotion.cs",
+      "size": 8321,
+      "sha": "dfc6e6a56d2d0b7a1e8295ed62507e2534415602",
+      "sha256": "e01431b5c2e53174d7beca631e17a37a70af1f5d1b4713a3eb32a881b8e12043"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Moc3Model.cs",
+      "size": 8863,
+      "sha": "fae59b2fe59f39736c1775610f9b62a2dcbc4e20",
+      "sha256": "8344f28ccda72cea3f8d85c45e23478fb978823acc831d0102d4a231fbed3426"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Moc3Pose.cs",
+      "size": 39691,
+      "sha": "26ec7f0147399c5572eb509ba7c2fa181bc7c870",
+      "sha256": "176e6cff33736830e45c1edec60a7d5928db2536e29c2a44d405633ba76c9f96"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Moc3Projection.cs",
+      "size": 4666,
+      "sha": "b3ba4c9da351ab620a04d55e480aca882636443f",
+      "sha256": "5699296cc4a56848f9112245c46009d81f63789aa4d1f805a6bf3043e5360c98"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Moc3Reader.cs",
+      "size": 19691,
+      "sha": "2d492921a782f5890eea89462ead6913c1195e01",
+      "sha256": "76385c5bbe359d66db563b2b70325677475b437016fa28b4d83e1a0348a4b5cf"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Motion3.cs",
+      "size": 10542,
+      "sha": "f6e60b1add8b79a00ac6d1f6ea64144c1f567f25",
+      "sha256": "ce76bff6ee822ccffea4252004541b3436fb790b421bdfef497e6f036e00100b"
+    },
+    {
+      "path": "engine/Ome.Engine/Moc3/Motion3Queue.cs",
+      "size": 9952,
+      "sha": "d44df663f6ff229b26c05abe1d08bd2415fd3e04",
+      "sha256": "0f13fd93f305b7f44d3a75ffbb4d154c406ef0fffc030145d7d9fb09ddffe5f2"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/DataSize.cs",
+      "size": 1610,
+      "sha": "02a5485f8407792866af99a1299a56d3665286d1",
+      "sha256": "11010ef1622828240a2629b783c25d2b25bfae6c3fe7f33469bd5d2251797378"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/DataValue.cs",
+      "size": 7056,
+      "sha": "2a1a5316f3c0553833359a83b991cca7ea566b5a",
+      "sha256": "f1281007bd1816c98265c9472aa021d40e2af85e49c40d3755ca084bacc560f7"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/EngineModding.cs",
+      "size": 2423,
+      "sha": "371a6babe6517d12d6c99904ebed31b9d8b5d98c",
+      "sha256": "75cfa5914c308730a8ea970352cdaee4b6ae10351111ee706f3d004b7295964b"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/GameEvents.cs",
+      "size": 15145,
+      "sha": "4a411ecf81998069b79defd73adf4c3f2d8f55d8",
+      "sha256": "549a64a7e86191fad0fd2bde59ad12b366d860709525f35f557ddd671945a41c"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/GameLayout.cs",
+      "size": 12396,
+      "sha": "17f02e77980522b2897f657c761ecaec637bb517",
+      "sha256": "bbc341580d6086dac5ad8206863de3aa39fd9deb386a6f86e374cdf6130fa8c8"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/HookContext.cs",
+      "size": 15159,
+      "sha": "db5a33c43f0ff86ec9cc200756721d7791898fb7",
+      "sha256": "c0504644e0187b333b25546c04f2f001ae8b7af82c86ffb68f6c5262db6c7d34"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/HookPlan.cs",
+      "size": 14716,
+      "sha": "a12c26eeabd1d73c56e1adc5caa1343af9a74f68",
+      "sha256": "d7947e418a58916022b32a95a9b7084c8175ddcdbaeb47f70a6e0fcfb22d0192"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/ModContribution.cs",
+      "size": 1414,
+      "sha": "ab57612d1c7966bd799e2f33f08c78ac5099f34b",
+      "sha256": "412d6f27791e99d1000947ac811a420fc602e12a8a2577de505c575b8cb7d955"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/ModRuntime.cs",
+      "size": 13325,
+      "sha": "333d772f7865e1b3b2f1d4d3720f7272fd0bcf54",
+      "sha256": "2c602525f496ff488fa5734131f4724f2de1864cfd6a8da96e4a0d45e0b6f5d6"
+    },
+    {
+      "path": "engine/Ome.Engine/Modding/ScriptAccess.cs",
+      "size": 18828,
+      "sha": "e1ee0391d75d83d0c2b50579b52344aa1a563c77",
+      "sha256": "c9061358fba56b888e3287ab1fd47ffe8b7e5fcc19e75992015710e3850785e0"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AdvPresentationContracts.cs",
+      "size": 2149,
+      "sha": "4eb191d9f48e3b1c3db1dc68810c126cacf7f89d",
+      "sha256": "b58bb76e234e1296521beeddc3866da510d36e535300d11381baad62b3ad5257"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AdvRetainedTextContract.cs",
+      "size": 11163,
+      "sha": "db0f5d79684354174bdc92e7cd4eec3a266fc2ad",
+      "sha256": "810e49c6bb474d3c51bbe660e364b5dbb8d4db62e7738c40d067813189a951ef"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AdvTextHistory.cs",
+      "size": 63218,
+      "sha": "c8f8cfe07baf20d144b3fe7c39ee6f2200f065b8",
+      "sha256": "54cca85f1e851b58133ea2ca5ec4d57af2930464793c20ceeab5ed64d4eef4d1"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AffineDecomposition.cs",
+      "size": 3553,
+      "sha": "aea0e92d4911704f56ca58e9f1dccee0f4bf1484",
+      "sha256": "f6958e2c46d39a5b35bcea45a2799f193f6f0efd2f21bf26d7334a8af4595fe4"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AgeBoxText.cs",
+      "size": 16412,
+      "sha": "aa909e7ead583c0ff2f6ee1eb47dc4173ae577cc",
+      "sha256": "d2aabd33ba420e06e8237a11d1800d55fcdd4d185aa7cfee8a1763b01738c386"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AudioMixerSettings.cs",
+      "size": 3798,
+      "sha": "e1bcfafe70c575b5513315a830a248715fe5b69a",
+      "sha256": "7db32b558ab20cef88167f9ec66b52a17a144e7cd09dde69132726c1df4339eb"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/AudioVolumeLimits.cs",
+      "size": 1700,
+      "sha": "2826fa5ac53d132128ed43f8e13be467e8dead33",
+      "sha256": "e233f25b5218610c56b3e53925f4de73632e5b7d06747b7f67b12bc9e70e3188"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/BlendMath.cs",
+      "size": 2289,
+      "sha": "0e2368e1842fc6a784c68ff22af4663292c859e0",
+      "sha256": "041967eff91dea18920061914da371dd025a97ce2814c9609444e313b275b4f3"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/ByteBudgetCache.cs",
+      "size": 5954,
+      "sha": "5839276a4827d1053af01d1d689f00855c19df14",
+      "sha256": "be16c95b010e71f3282205ba29b67c10f3ee9a0a13cc6da22f6f879f3259c0c8"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/DiagnosticContracts.cs",
+      "size": 1159,
+      "sha": "0545c8a0a07dbc48a25d32f43a8bea94e5dd714a",
+      "sha256": "e3312a391f0545f37a30986da13af1afebd88b1705a7b8642487dc896dace96b"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GdiRegion.cs",
+      "size": 13717,
+      "sha": "ba3ad934d438721b11601b9291fc59d8174faf4c",
+      "sha256": "46d85fcc24e7b4eb0b48cc46f4a58d4754bb6bab8027daaebd4a045a8672737d"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxRules.cs",
+      "size": 7839,
+      "sha": "b972c751c7804d96c9def123e38d8027be1cc285",
+      "sha256": "7655752fd52f05e189e8e4743878b6ebc110023bb05a11eef9b1de097baed6aa"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Animation.cs",
+      "size": 31116,
+      "sha": "de7444a9e479fdb880616e75f5594381ae478605",
+      "sha256": "3e5794a32f06ef9d0748aaf4e2b32391f82c81a32c0d6626063492a826af2086"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Contracts.cs",
+      "size": 15580,
+      "sha": "033f095887715158a623ce6f02d636207f89ff80",
+      "sha256": "5f8a208d9d82f80be971055d34985d533825087eed4f60a9eac7a1bdfa46a5d0"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Direct2D.cs",
+      "size": 27380,
+      "sha": "2ecddd58add1c3b5558f5a4a18ee6dca9255a6b7",
+      "sha256": "20d30cfa48242e49d7c235f0bafdef0104c655ca110f989b79302a29cbb3aded"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Live2D.cs",
+      "size": 25965,
+      "sha": "3bfd4fb507bb7865d129b430ff995f6f88d2db56",
+      "sha256": "4773ca068581d0f294192b06c29e9142a69c5d84778f8ae0fe5c84c6c82c38f0"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Live2DCubism3.cs",
+      "size": 24831,
+      "sha": "bd9cf6d02cb4ff3997ececb98949ed1d3fb38f1c",
+      "sha256": "8a3dc594ff0dae2d0aae94f25cd66a39cbf5ea969ff2d5c9ca41049f53e19668"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Models.cs",
+      "size": 21751,
+      "sha": "5f9d775d2eb5360c0d3b992989514a519488d929",
+      "sha256": "1ddb92a3d71220668c3e79ac237e9e33976c0244a26f6b201e5e4c02e293d312"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Polygons.cs",
+      "size": 21215,
+      "sha": "d931bfabd7002734d9820b973409f7e76d96f6eb",
+      "sha256": "08c5f763a7ed790399ecaff0417ba1f7ee0e5080cad7781f0def122fe891263f"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Presentation.cs",
+      "size": 51285,
+      "sha": "293be87a2806faa5ddf0a8da98e0f025ea51478f",
+      "sha256": "f1f4d0815ac70db5c9c94c140044f19a8073d3a70f52e3b5dcdb9b3a84443598"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.RetainedObjects.cs",
+      "size": 29464,
+      "sha": "1c15592bfe1f7c14c8f28c33a7846e7120249d4a",
+      "sha256": "53b85a9027a1a31c57716fa41b7e81b3ddd263e8e89f79ba47758a4f02c00ddb"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.Surfaces.cs",
+      "size": 12234,
+      "sha": "66b932ef20486cb618fde5337a3517f9951f183d",
+      "sha256": "e9f0fb844509ae8483687d514c15dd702051988410985edf47bc9fc7eab44d51"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/GfxState.cs",
+      "size": 12294,
+      "sha": "2ad7b48be57c85bb44da85ad390240d99531ff26",
+      "sha256": "c71361c93e196e714f7d5db731f59081627e181f2932fc6f43d6d83b02b6e5f4"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/InputBindings.cs",
+      "size": 25109,
+      "sha": "8d85a0e6dd539dcbbdd86221508d2959271fdcc3",
+      "sha256": "3a3427b5a1154e8f01f8098eeffc114f328f718732cf1df2af22c4b29ee5ebae"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/InputContracts.cs",
+      "size": 1438,
+      "sha": "1703938617b303c2b690d0e10f8a73435fc6c150",
+      "sha256": "8d0a5d45bb4834e2b111203ce7a8a3f0febc54535f5ad205ffb78f735a50dbbf"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/InputRules.cs",
+      "size": 5462,
+      "sha": "7a994a3843329e6fd56813669f1bee669f253034",
+      "sha256": "c16a2600b43e63d59128d863600cc04c8da0980e564cdda582acc6b11c9bf80e"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/Instruction.cs",
+      "size": 104,
+      "sha": "820d682d21554aab1490b58574169c7e458a09d9",
+      "sha256": "3f0474ffbdb7ff3138d9e73083cd2804dfedec86ffa42b313df696e3d460bffe"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/InstructionIndex.cs",
+      "size": 2783,
+      "sha": "d3b7b88eb422dab0fdf39c8487b17d63ca8bcc2e",
+      "sha256": "2092cac057596abf68c7c701bbb4a18333d5219f827b317f82514012280b5d0d"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacyPatternReveal.cs",
+      "size": 3882,
+      "sha": "28780adac6c5030067c9869c0d485ef48adcabcb",
+      "sha256": "f780e0344a9eb3072d65b42b41ab3202247fc59a1db2e3c9d831b33340c6fcc7"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacyScreenTransitionComposite.cs",
+      "size": 5913,
+      "sha": "48b3c0bb0a079f07194f4ca56143423ef50e3178",
+      "sha256": "fa8843eba6d744492f56a1d38467b2c6cc16c430c673e972704d18e35f7277df"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacyScreenTransitionTiming.cs",
+      "size": 4918,
+      "sha": "d640a2bb405e02c4b69f338ebeeac1ad6c73c0d1",
+      "sha256": "cc7cc029a8a93786b9debffc33148ada36047771019041cbcff4cb8ff824b19b"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacySlideReveal.cs",
+      "size": 7862,
+      "sha": "9280363e906082e93af80e63bac2f62ae6909bd1",
+      "sha256": "1384dc06f1c005b92ee65a8cd12600997504d645b351df6986b4d4ef0b1ceade"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacySurfaceShake.cs",
+      "size": 1958,
+      "sha": "426b841ae03ebb7a70f7f38c46d2cb337411b150",
+      "sha256": "5f7ae19d4b741bdfa1e0259ca7af3012ce88dc9d2fb3e04285d6465bb7769865"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/LegacyTileReveal.cs",
+      "size": 10621,
+      "sha": "8686fa2b3f5793f605aa33165305ef24607dff7f",
+      "sha256": "daf886bc755511bfd5c06c8b801a194b913e3613c557ffd6d3234468dd98d5f9"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/MeshRasterizer.cs",
+      "size": 17145,
+      "sha": "3c3eee15c15ffcd685420059d93d71e1afaf5518",
+      "sha256": "982a508e96469d4105436980acd7087f1ae16b863dd37b7374d6afc5f5710ae3"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/MovieFlagBits.cs",
+      "size": 1616,
+      "sha": "4ef63e051f4b8c0d878c814acf6cd7ea0e61a554",
+      "sha256": "01b91563f50207b9f15e5e5376059b8d8291e1363ff25d3b07808d9e249314d4"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/MovieMaskTransitionRequest.cs",
+      "size": 471,
+      "sha": "bb53d28b110eb2d7583c1a3a7fab88105bab6bc0",
+      "sha256": "1fde048da94731294e0cfcc685209b427621d45da0f3c3fb280b06a4054a089c"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/MovieSoundRoute.cs",
+      "size": 1321,
+      "sha": "3614b1ddc3bfbf25cf5544730a9dfb5add93f665",
+      "sha256": "ee23405869aac56bb75bbb459d9ad35cbf85f331584f57e64af15d54e4759411"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/NativeAudioVolume.cs",
+      "size": 2752,
+      "sha": "d8f250d7e3767767b3af13c6bc6fb54b4eb94f06",
+      "sha256": "a72fbd9ded3825b5325914019c1301a4815c40b1f832f98c9e81e48a71d17ddf"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/OpcodeTable.cs",
+      "size": 7217,
+      "sha": "87723e1650b253e521c2023422df3cedd932f398",
+      "sha256": "96a0b83715e6a3df3a806341e318ffd2e4de2fb2788a165b9523fa06b643920f"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/Operand.cs",
+      "size": 89,
+      "sha": "4ea4aa1c451ffd783ab09df07657838996b538d8",
+      "sha256": "8158b94cd521d59a40dfa781f0df7de84477f489e7ebcf9a5f0c506493eb8f9f"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/OperandList.cs",
+      "size": 1280,
+      "sha": "b742e2b7006228784d0ef170f5044efc5312e41f",
+      "sha256": "6c2e676b4e0e3e5e0c8792effb08130c7d262e95558617f86a0f2e4dfd0a0681"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/PatternedRangeWipe.cs",
+      "size": 5903,
+      "sha": "5623ee30a615ceed37f9641242e6208e6148d901",
+      "sha256": "e8c0d25c96b022c4ce66cb626b8e12041a8ee4a7347127d62da3a2e8bb02a58b"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/PictureSurfaceRules.cs",
+      "size": 3277,
+      "sha": "4d2d9120fa678eda2240e0f18e39f9a8b2862fd6",
+      "sha256": "466ac8f2ed0a45a0bafb0c8ae114300d008976156f3ec23723e62bff25bb053c"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/Script.cs",
+      "size": 1750,
+      "sha": "07aee800d24813291f17cd25a1486694a3122ee5",
+      "sha256": "294d23855a3c42d791f43790ac48296a4707e4495d5c79168400b3191d371086"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/ScriptHeader.cs",
+      "size": 170,
+      "sha": "81cd259687d2eea4d2d22b674bec0282de78077f",
+      "sha256": "77751626cc37c4c5836027a560cfbd553a0be25549a90fd56b8c74a8ad0c3713"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/SinglePrecision.cs",
+      "size": 3045,
+      "sha": "d8cb5b0ffb253704991208721e1b77203d23db23",
+      "sha256": "97db6f1922d0cff308290d6b8aa0e44a7598f837cf9a9ec69afa677934b427f8"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/SoftwareAffineRasterizer.Polygons.cs",
+      "size": 11247,
+      "sha": "6b3335ee2e1fca83513d30e6f92eb8b058159469",
+      "sha256": "ccdcc4f4ae2630ff62fe8889064e505ead7a226256b74b1da20379c4b0b0d8b7"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/SoftwareAffineRasterizer.cs",
+      "size": 18784,
+      "sha": "264340103d8a0bf527f641c6bc453c894d6efb8a",
+      "sha256": "4b69211a819e901979db14b5574f3e8f2a551474d10a820297fd72a7a3ad42c8"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/SurfaceContracts.cs",
+      "size": 4049,
+      "sha": "83ca72cd833c1c9a39f4fbc11e4d0a2975b15676",
+      "sha256": "13e7adf207d027e050787fa4f2af9f4a566d6adedb51e3dbb22b13db728c74d9"
+    },
+    {
+      "path": "engine/Ome.Engine/Model/Transform2DMath.cs",
+      "size": 4558,
+      "sha": "638ac5a2ed8ebb61bfe35d0dfb583054919976cc",
+      "sha256": "03809466adf9a203bd8e338b4f006314a116423c70626bbd8364a2da95a7641c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/AgercMap.cs",
+      "size": 52453,
+      "sha": "2d16c5f76bcc7fbadbcbc951916ea9de9fec387a",
+      "sha256": "4142c073dfd4881d13fd70993e80d8949cebcffec56b7a7552515a16204af574"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.Bgm.cs",
+      "size": 26963,
+      "sha": "593aaf6f9234a59481dfa6da1f1a71c2ec2096fb",
+      "sha256": "4831c9dc800444d7c6b0099d153b600a2f84dbe762dc9aaa1598e4d5a432b4d3"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.Channels.cs",
+      "size": 8717,
+      "sha": "5e3c60aea0ce10dd296a1e246ce1db5a42499833",
+      "sha256": "521607570b1e1fee2f27fb829b09acce8168e01d1293d13182eb14481fdd5425"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.Effects.cs",
+      "size": 6069,
+      "sha": "84c55a58aaecd65779cd55433b84e68e464910e1",
+      "sha256": "ad596afb026ebf20e6ccb8bc422795833f97dcac7b5673d59f0da755635e9e8b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.Mixer.cs",
+      "size": 10284,
+      "sha": "ca0e40ecde6187e34d342f85166f4c02f4063174",
+      "sha256": "ab336c40330fb3ff7d31cf395f497607abb5ca04d07dc9dd12c524aa77e60ddb"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.SoundEffects.cs",
+      "size": 6501,
+      "sha": "410d588542f8e2fbfe4348a7600d49e3e730271f",
+      "sha256": "ab55d8e7f561d84189ac32664bd3212a61347e227b356b7ee92d5b630013214f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.SoundLists.cs",
+      "size": 2814,
+      "sha": "b590fb1e294712696bd2c38335e64e1797224b89",
+      "sha256": "c9c9f6673cf95f0fd80d38cf1ea6f67eec8cf1cf89768ce9e065466830fd1e35"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.Voice.cs",
+      "size": 19328,
+      "sha": "817965b6dde1cdcd1e1191b032f890de85975be6",
+      "sha256": "b8c20d0378d2558fa2cc2714267d1178421be23204630520c301cfc2ebbb08a8"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Audio.cs",
+      "size": 15558,
+      "sha": "876472d5f96e5a23cd75ab1a6c975b42a5e48749",
+      "sha256": "b5e843dc8f0a98b8accac886564f7f522b1a9d9760e099c64b5c7b01af961f3a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/AudioRules.cs",
+      "size": 6810,
+      "sha": "d9034551616702539baff45096e888493d48b052",
+      "sha256": "2bd64343019ce5de8a2debfeabc44572760a68d764af53e34b7298e79d04b526"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/AutoRules.cs",
+      "size": 4392,
+      "sha": "59ebe7ef58f150cd230218076092ee02ba129c19",
+      "sha256": "97ee67de53b983171a3ae7d7ef6f5cf16f92c3c860003a13f91ba7e5fb41fbe8"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/CellJournal.cs",
+      "size": 5508,
+      "sha": "420c2f212554e71f14908002fe6642d439ece6cb",
+      "sha256": "55336073e9ba659bff22469afe3a20cadb29b734521ba6c2ad362143f0aee6f5"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/DiscMusic.cs",
+      "size": 6033,
+      "sha": "d5572b78b20b5c6492f9c9896f7dab5ecdee3a03",
+      "sha256": "f7bb99182815d8255f2b25deb5c0b525ae210dbd343a5e660b41f62565605a2c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/EngineTick.cs",
+      "size": 4350,
+      "sha": "2c6ac61916ceb39c6ad05f5659865710f66479ee",
+      "sha256": "ee32072ca5176a534f58572862ada034971a195123d991a97da62ff98a73e9b7"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Direct2D.cs",
+      "size": 28597,
+      "sha": "1b432e78f63bed9f2bfc37838cb1fc657bd47443",
+      "sha256": "b55e93808bf286fb2b44a13af156934dce89a4940433bbe9afaef57ab564e851"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.EngineSurfaces.cs",
+      "size": 8138,
+      "sha": "380381edec68d76eb4edb84a7093d08b60b74d3f",
+      "sha256": "26c87bea981a4aaf345e8c13997f6cda788404ea5534c555403c9441b872b291"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Frame.cs",
+      "size": 49431,
+      "sha": "b4925a93167736f5c05c85aebcc8ac95ac76e1f2",
+      "sha256": "ae3774b8eff9a027ebfee63d9b4e85b3a42df29138eefc8bd0ade06b910e608c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Live2D.cs",
+      "size": 8554,
+      "sha": "89d445bedcb13054a82aa2af1ac802235d33d909",
+      "sha256": "8424606d166a158110704e33e899f3afa6f46ec54ed604dfaa84ca421132e9d1"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.MeshModels.cs",
+      "size": 8854,
+      "sha": "7a0347e508147452afd9c0656fa811e47b1e1a03",
+      "sha256": "d85ac91c21da4dcd912882e5cc1f171159b042b63cd60288a836a697bda9ec86"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.PictureBlends.cs",
+      "size": 21695,
+      "sha": "c14f368661d9ead446915c7315c34cc3717dd396",
+      "sha256": "2ed422a426243171a17c7270075a5ccbb4a34b61899c4030be64e24f717f0eb9"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.PictureSurfaces.cs",
+      "size": 27683,
+      "sha": "c96e481149a9eb90bf80d57d8b1c0cc97a644801",
+      "sha256": "f82e37a872e9e16c0d9be18c1bb1ce2b92c526afce1492cfc57286a72c800d9a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.PictureTransitions.cs",
+      "size": 18873,
+      "sha": "829b286221c7b1308a3937ae74cf5eb6d5abf604",
+      "sha256": "4a23360eb6bd6d79a2f36797d9316c9c1862d0f247ac06621eed151fe02faae1"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Pictures.cs",
+      "size": 5965,
+      "sha": "07828c8e0d956ba8a57fd2d57003e93302460888",
+      "sha256": "5f66e55f2631d40ea98ffba381efa5d3cc17be7213201b6cdc9cefe97d52975d"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Saves.cs",
+      "size": 4323,
+      "sha": "4adb40d199c19ed60c672815b944f9f586d6776d",
+      "sha256": "10482ff618a695742f6208f82e661566bb28e22bbcc9d4f5362b4faeb9fa364e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Scene3D.cs",
+      "size": 23857,
+      "sha": "bdf4e7e5b4eae75df8d53d8e8719932ca74859a2",
+      "sha256": "3b685c724f672f54dce8d8bb2a5b63f07666715c5a2d9ec0d82c20f0a0e52c3a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Scene3DLowering.cs",
+      "size": 23418,
+      "sha": "bced49bfd32ca848e1b2d7481decdde61d04a36d",
+      "sha256": "979697fbd845e6aa4125a7f406140e37baa5ee8c4502d8a857f1321e79618c22"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Scene3DModelLowering.cs",
+      "size": 10807,
+      "sha": "b269387d614f0f293e3b53599bf6f20abb33dd09",
+      "sha256": "c0c1f673557fdb69b084c3ce2f4a4349a5751d744638f40adf74fd52600e3320"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Surfaces.cs",
+      "size": 55486,
+      "sha": "98c8b1dd0bcb3a5d0e91cd570a427009394dcb10",
+      "sha256": "9c09f3498e9febff41fb9d93c92b75251d9c8558938103748c57752a741a8c69"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.Transitions.cs",
+      "size": 32686,
+      "sha": "613e8a84e147207419b047ddbee73d60483832c9",
+      "sha256": "82542c90ab9670b5a786bb50d0c7ec0a9b4ce77e01eba1f616bf39d3f205795a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Graphics.cs",
+      "size": 10337,
+      "sha": "c4aaa5714427ba90a5a77831cc2ed5b4c75eccfb",
+      "sha256": "d22d67693811154ee1cdc6b6a0cf14172a1872cf87d445205f964be5537458d6"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IAudioAssets.cs",
+      "size": 5817,
+      "sha": "e543aa61bd217ab6bedc22cf218c1581dfb4479b",
+      "sha256": "83de8b45d721e466f33b8ccca84e120edead0809b6426488a9d5ecada3bd536e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IFastForwardListener.cs",
+      "size": 1740,
+      "sha": "eb1c48e1cc7f18e1e303978c4fffcb5234cac7b0",
+      "sha256": "3b416ac1a5418a42ab74cd81ee1f3097e05554b584608db63cbd7ccec7e5063f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IInputAndWaits.cs",
+      "size": 11772,
+      "sha": "732e05c5c94b986076f1fa3d44861a7ff30ae491",
+      "sha256": "9ac3ee2820f19b101a7a9331972e8e359f56cedfe357e4a597530e03d24285da"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IInterpreterInput.cs",
+      "size": 5528,
+      "sha": "b82a2dd99a42893bdb13ade21ce6e98e7415bbeb",
+      "sha256": "b947755070935c1191eee5c32c128b56ef1ca574f9250f6b4ad46655ffc3a997"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IMovieAssets.cs",
+      "size": 1441,
+      "sha": "b071d76ee69670084cedde37e31cafec2424ef66",
+      "sha256": "9000226514fd1df42c88bffe6864158d499ecb66ac74a31f2528c867592bbaf4"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ITextListener.cs",
+      "size": 3731,
+      "sha": "d24a1712a9ebfbf2108a28781daa0e8ca13833da",
+      "sha256": "9d76024aaa26c9ea4b6b0900236e1714c8e86041a21296da70dd5606a33e1873"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Blocking.cs",
+      "size": 5982,
+      "sha": "317957b7755c90071affe996abddaab75fd3fae3",
+      "sha256": "c2767e4e1a1228bbae1a4dac53c37b98ab67adc97fda52b7600588dfbfca2e4b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Events.cs",
+      "size": 24027,
+      "sha": "417ea6c572bedc9a38b6dbfe78230caee44ba16c",
+      "sha256": "bfe0fca7564a56270745e918efdbca90dacb9219214928aa1275447f9b7f24c3"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Interpreter.cs",
+      "size": 5846,
+      "sha": "1d07d80a2a021050222beeeda797e792ff33f488",
+      "sha256": "675d0d5e9444c391f431c276a0e229437754a6807ef9a3e9a3b5f7ed61a8e87b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Modal.cs",
+      "size": 7142,
+      "sha": "d598efa990389e407a4f10c0667238118c9078f3",
+      "sha256": "fa56083e08b9725fc1511b208a488851d53e6e7f487c3e3be1fb84abf9cc5fed"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Presentation.cs",
+      "size": 7768,
+      "sha": "97819c4a534f5ffc9834ef233806a6013cf1e693",
+      "sha256": "dd38e80a68ea371743508ae45e9e644fb9b4588951bcefc308e8f33aaa469531"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Sleep.cs",
+      "size": 6400,
+      "sha": "270565b48b7c7502c01522f4222a57b76de19d22",
+      "sha256": "e36150cdb8b58d009707236a4befde79c43dd44968d40c1d72794186ac72d5fe"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.SurfaceText.cs",
+      "size": 3402,
+      "sha": "90ed36d0bd995e02822ca8613e43a0132576c6c5",
+      "sha256": "e91d788211027be715dee25b189e9cd73e13f224db1b92718ea36a6c2a69e451"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.TextWait.cs",
+      "size": 9108,
+      "sha": "a56ce88d5abddd9e78f87fac3f5d5f0e76428247",
+      "sha256": "889e88bd6813f2f1675022865794732ec6bce456015664238d5eaa2b034a4d9f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Transitions.cs",
+      "size": 13805,
+      "sha": "5ceada566d8b7a2830ae6dc93a30b3ead7c9d0fb",
+      "sha256": "5d58d503b0e42f9ccabc5619a0a9409201ba8154b1c09656381cc18d388da888"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.Turns.cs",
+      "size": 16179,
+      "sha": "62971e69a1cdaa036962f8daebdd95bada76225a",
+      "sha256": "d53224e66e99facc77f41fef4610d9f79a0f75e45a696afe746004e1380e3720"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/InputAndWaits.cs",
+      "size": 15084,
+      "sha": "e77a97ac0d16d32b1c21c7e8868d18b38d1f0ffa",
+      "sha256": "396615287e4160bf70854d494fa514b62b03679dc8d854757020e64217254b20"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IntQueue.cs",
+      "size": 1393,
+      "sha": "37176d88bb1e46139a6d1a24677b863c4192c143",
+      "sha256": "38d17b8fd22caa21e739288c6d1718600e4dac95d2272264e9de1d7c10511521"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/IntegerBank.cs",
+      "size": 5470,
+      "sha": "654300d5ddcd597fe20cd4444729f7025b736de6",
+      "sha256": "d435481e1bc4ffb26a544e2ed5fdd40d8175803647d54b44d1d9d3cfe0726cb2"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/MovieAudioFeed.cs",
+      "size": 6467,
+      "sha": "bba0ea717f110ba1c8ba5772de7211fe12303db3",
+      "sha256": "0f071a7c023c61cdd14aaa7d47d3c4031c10929fbc08cd67d21816ce3e91b9e4"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/MovieAudioTimeline.cs",
+      "size": 1950,
+      "sha": "accb78a04f167a3fe84c04b6a22db35dcafe5f78",
+      "sha256": "c6712fc3186e3470e34498befc76f5900f120671f7f6976a3398342ad410007e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/MovieRuntime.cs",
+      "size": 3589,
+      "sha": "d02b846c51edde9ddeec16a2f9f16e66e14410be",
+      "sha256": "4c4f9eb058267f0df51619eff3906db0b24ed2c5c8c27385880581b91c2ab5ed"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/MovieSurfaceRegistry.cs",
+      "size": 11281,
+      "sha": "568636682035342687fe8e398f915a16f11b84b5",
+      "sha256": "88a1d28a0d39f4f2a7ffb67ae27930c86209f41be01db2d7768bf1c49307bdea"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Movies.Playback.cs",
+      "size": 14109,
+      "sha": "81e4261ece7f2e17b08a3f11ca35f171db67f4c3",
+      "sha256": "dfcfc785da4f29d5835c0e03aa95f3d2f5bff3704c240b4c05cfa533240930b8"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Movies.cs",
+      "size": 28985,
+      "sha": "6bdf382fda72b73dce16a85604ef566f257012a4",
+      "sha256": "c8423a42ae80b71629a09cb55ab68cfbb2e5a65df9efc6d7076cf1862b4c13fa"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/OwnedPixels.cs",
+      "size": 6341,
+      "sha": "e0f5e970d7ca4cc4600126a6388dadc1fb088c8c",
+      "sha256": "97e4750007f3c99992c2563738bfaa4e0cc80c082affe03fa38f6dafefdbbc9f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/PresentationReason.cs",
+      "size": 356,
+      "sha": "32016c5a8ed8d96f0acaeb626bdb9b7b8d9bbca8",
+      "sha256": "902f1989df494e30a1bfbaece7603a3d50671f341b2ee802399c2e56e6c8cf0f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SavesAndSettings.Banks.cs",
+      "size": 3520,
+      "sha": "540184c4581479aebe8ce74ede2aa5ebede57d9f",
+      "sha256": "0badfbf3260612c888173f79476ce68771aea504e1a767ef8d1de1c0f657a1d6"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SavesAndSettings.Numbered.cs",
+      "size": 13024,
+      "sha": "a728c0d54d55345710b95dc590e63716a8812077",
+      "sha256": "6a35590503c82d6988bf93b859d0be3507d78c2e5d5deb56272ad4455454f9b6"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SavesAndSettings.cs",
+      "size": 9442,
+      "sha": "2e08863da2bc246ef99f685f6cda6c6f7c1e76d5",
+      "sha256": "b693b5d0f3beb3888cc8712bcd385f9c690ab2ec84898ced9e24bf232a5a4283"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scene3DLeaves.cs",
+      "size": 6938,
+      "sha": "191a390971dedc58085b8d76cfc7de343f5bc237",
+      "sha256": "643f25be56e13ae7d2075a9f5f89a821b8543b26c153850d03c3d782ac2be68b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scene3DRain.cs",
+      "size": 7828,
+      "sha": "9e8e55b5534fb1645c9dd6f9bf97cfed816216f0",
+      "sha256": "e65d13e4c96ec13a649dc6aad09202b06ec29bf631c94ce5fa106bf7f40df9b3"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scene3DRandom.cs",
+      "size": 4175,
+      "sha": "e8b41851f7871013ffde5eba13be5a37dba2c01e",
+      "sha256": "8ffcb968fc3047f825c057bfaf4034181c9d2aab2754b6b40da16a78b61f9751"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scene3DSnow.cs",
+      "size": 6268,
+      "sha": "eb786e9ba881cffca84ba78dda0da6965760a4f9",
+      "sha256": "541694e0efc7340e45e1fc1311a6f4e43bbf0545a408a1056aa383da0f4e706c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ScriptMemory.Random.cs",
+      "size": 7194,
+      "sha": "edec1a1f38f9195eff98ba5a2b1967c3739f5ca1",
+      "sha256": "6548ff78b0d45d7480b7bd4ddd7e03394b20d77d32dc3541e6d1a26fa44daf81"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ScriptMemory.Writers.cs",
+      "size": 2142,
+      "sha": "597bf1a6541c86aa4f7ee31be502ee3898fefff5",
+      "sha256": "c6e30466c201439aa76e6d0134863f4ce5422f6585f2e149df823b5e3aee5192"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ScriptMemory.cs",
+      "size": 27314,
+      "sha": "9d8bf19a3a6e5f12641221a1ed7c6f60569cc898",
+      "sha256": "6b47ca5e66ffa9783216dbddec68a2aa9e10aec31928eb1d5aa381a8656165c9"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Access.cs",
+      "size": 16757,
+      "sha": "45ee10c22ac130856b3759a84e9c92b00f1d32b1",
+      "sha256": "405563025b3ae02652f6d3c2ffaed9609362abbb48b977e9093def3b08d1f725"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Console.cs",
+      "size": 5243,
+      "sha": "46fb2a430d1fd018345515f733ca3ab7462821ef",
+      "sha256": "dcadc0d204fb6215eae862d9a7f2d2bac512ca57f45ec8f54bfb15545b07fa5b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Events.cs",
+      "size": 9889,
+      "sha": "d47bf1824e9ad6d702a850a95a7ab05625e71e66",
+      "sha256": "906d6e0393e57171156a9240bc2967d558f17200124296b96ed5f7b5712ade2c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Journal.cs",
+      "size": 4886,
+      "sha": "4309ec498b51df0ade8166c69740c0d224c61a97",
+      "sha256": "0f477211e7205195075439b92efe259eab2be3f33a44b59cdd1d054126ef7e0c"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Reload.cs",
+      "size": 7282,
+      "sha": "260092d7db486a34c31b06fcdd005a06b480ae1c",
+      "sha256": "32416a093bbe18d9f49f4587074481e2c7a56bad99838a11d81894a7d59577ae"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.State.cs",
+      "size": 18270,
+      "sha": "05ea520ed4513ddd084ca19832714f3a5e06e08b",
+      "sha256": "38a299d65f992fbd8c6be3c7bb20b365254dbd0086098fba231a9e96c9b5954a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Trace.cs",
+      "size": 15704,
+      "sha": "2dbca19ac799a83ad452743769dbe5baac934f2b",
+      "sha256": "33e01ab276fed9280750de735163b2e4cd7223fbe3e8ef84bedf1677cfbc611f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.Watches.cs",
+      "size": 9723,
+      "sha": "782d9aaccf20e536b1ca40d300d45251aa69dfe8",
+      "sha256": "7a1eb40f3e6a41dcb5a4cc9cc949f58bc66c8fad65cee85c9a2311fe57650bc2"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/Scripting.cs",
+      "size": 31038,
+      "sha": "5a163d6651897474fbe9a8463f879eb85ea6bbe9",
+      "sha256": "67f7664c93a79c055d7710cba120f06a0085867a4a598a9bb954733fdeecf02e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ShellServices.Agerc.cs",
+      "size": 3749,
+      "sha": "6a3d1fb5fb6b0d2bee29534e76725a318ad4208b",
+      "sha256": "c63b3ec15fa58023549866d93650dafd7039c2ee4952d648a48c4ff57ead4940"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ShellServices.Dialogs.cs",
+      "size": 7959,
+      "sha": "55c0043b5643ddf8d8da8bd858bdd4470f2fbd9e",
+      "sha256": "84458092194823d8bac88adb93c9ace5e9d5fb7d2200d8ecc67c5d15c21a1ff8"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ShellServices.ScreenMode.cs",
+      "size": 7810,
+      "sha": "405e0bbdb56b5f6ac57e0ddc351a358fa4c4644a",
+      "sha256": "138ec570f066217e35e7791b2c7ad7c7d29414739e31e2be1bc19187152c33c3"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/ShellServices.cs",
+      "size": 25040,
+      "sha": "f4159923e3f6ddc7e7b8c0bf752e92f6da2616a7",
+      "sha256": "7b9e43d8240045b744cc32e48ffd686bd9417c456585b69db904c920f147d73b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SkipAndAuto.ClickCancel.cs",
+      "size": 4253,
+      "sha": "f8dbd317d33c0e1c32eb0c341434e5e6ddb75787",
+      "sha256": "98d20607770e3830b79225471bbf3c76fd698ec6e0eb9ce711a8f5ea6562f290"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SkipAndAuto.Pace.cs",
+      "size": 3635,
+      "sha": "465ee132bc767a2dfac17bca0dec6016bb7cf81e",
+      "sha256": "c2e5b110e70f9020c1d5ad643d5762ef83de578b96bc559118c5c0b61bc3a465"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SkipAndAuto.PhysicalInput.cs",
+      "size": 5048,
+      "sha": "feeea271e78079e6edae66b3d54bd70b435043b7",
+      "sha256": "8dab1e239780d5baab78e9ea6d0b9bbca299cdfebc369823599dcc30fb2b478e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SkipAndAuto.cs",
+      "size": 23010,
+      "sha": "c84888dc8a8062c16ab66e64b7f8895e8c7cf950",
+      "sha256": "d6a4a268d2f41d265df06f8741338e923080ae8edf1ba7208c22b307f43a02d3"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SkipAndAutoSettings.cs",
+      "size": 2124,
+      "sha": "2f939a489b5c9d256a616558cfd3398e3f0dca62",
+      "sha256": "afe6b5333596d0f9382fed57801d11a7bc1cba5ca190a4ca71d6531fc2266672"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/StopAndReload.cs",
+      "size": 1769,
+      "sha": "4588311404d6c166198862cf5a4dbea9143f36e2",
+      "sha256": "66a9869aa2faf7329d1ddacb55c91c8afe786d1fd2373f842153dc3633080a0d"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/SurfaceText.cs",
+      "size": 18702,
+      "sha": "cbdf668c5e6d43571bae9f8b7530f7cfae8d2b9a",
+      "sha256": "0360f5d3251ee074853144d532c4d55392865be0cec1ad574bb8add56f3a032e"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.Cells.cs",
+      "size": 13250,
+      "sha": "e5521452357f84326d80fab296aefdc85d9602f0",
+      "sha256": "ae53d8785570e6118ae1a4e520fcd8c9f7c361e26928d20e43d0a43558f4a0c8"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.Layout.cs",
+      "size": 68083,
+      "sha": "473d3433d19b139f506d44fed74ec13c17a0f710",
+      "sha256": "6ef467581482a5d14f9db16e3b40631ea790dc1474efe57cd20378c54d9a195f"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.LineImages.cs",
+      "size": 3117,
+      "sha": "ab59d253a23da0bbf13ef5acbcedbcb30efbeb12",
+      "sha256": "79e91558c85fec1cdbc04bc307beb36840945237dc3d77d984ef4ba998aa08d2"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.Presentation.cs",
+      "size": 14146,
+      "sha": "76dce92ffff3010c2152bc628e302e5b1ba1e5dd",
+      "sha256": "529c53882834af4b74b35b86e41432721b45039a754515f94f1adaf29c03e168"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.Reveal.cs",
+      "size": 21319,
+      "sha": "07dcb59ab7b9f24a49cd53f0b328c1a003032eb1",
+      "sha256": "3e554a4d8003afd1572681224fa966cdc38992031b368683912dd4eb4101de3b"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.Surface.cs",
+      "size": 2609,
+      "sha": "cbf73118ccba5c6d3827ac31c527595770e2e72a",
+      "sha256": "4ce4fb784cbe023ab6448034a69608b21acbc8405b443ad871afb0e3492645e9"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.WaitIndicator.cs",
+      "size": 14908,
+      "sha": "fe1413e22aed6fa77e33d9c521a0703d8dde705c",
+      "sha256": "828583132dabaa4bab6fa70cf299c19f90c585cfbea66ebf44921c643cc47c54"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/TextManager.cs",
+      "size": 39503,
+      "sha": "80670ba150819bd774066891211ec6114677c926",
+      "sha256": "d7ee6c1809996b11fb4c2ea83bc3c441b44097033f290bec0f27dfe761d3b59a"
+    },
+    {
+      "path": "engine/Ome.Engine/Natives/WatchedCells.cs",
+      "size": 2596,
+      "sha": "71ee7a6c3b15aa3d81f0d13981444b9b56afddf1",
+      "sha256": "fb6bff4868a34d06f33ce413781e6b13eb097d9d7a65f19c43990eb3e61a5542"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeBanksSaveCodec.cs",
+      "size": 6149,
+      "sha": "f335ddbc9b63d16767957c0f77d81a29caeb4a4d",
+      "sha256": "fec0764468aa7160d64215e2af1a367d9831d912c9ce442c5bb63bc686d6a479"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeDatStore.cs",
+      "size": 19922,
+      "sha": "ca73e6098448919700f310f3506d51b9eae15efc",
+      "sha256": "9e85b7c53220e9da6c4f66dc9bdc6fa4a892cf671bec2b1e174c08fef2dc5f9b"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeGfxPersistenceCodec.cs",
+      "size": 20819,
+      "sha": "36d6dc211a837ababc7209c1cbadcfa95862dcf6",
+      "sha256": "99ec5726a1df38bb359fd9e67e56b14df4c789eb0dd46c4347bef893ec718097"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeGfxSaveLayout.cs",
+      "size": 4329,
+      "sha": "513a6ece529c9d0593358bf594a066a6f491253d",
+      "sha256": "0ff80282dd80eb3123505f52540ca397d3486f23c77c285e3aaeb209277a28b3"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeNumberedSaveCodec.cs",
+      "size": 22098,
+      "sha": "0126e5219ff1c8026bbb47cb24568251e50abb45",
+      "sha256": "96a5510a792f04ad63e6f7f0a9244d56dfe009db68f6c08e27acf84b7cae9529"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeSaveBankDimensions.cs",
+      "size": 1453,
+      "sha": "a644c3a3a81134ccf1e4d1fcb6c8c29c96a4d15d",
+      "sha256": "dad06708114d64f2568f0bf38aaced4b650f9a6d4792f7a88de17b67731c5950"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeSaveContainerCodec.cs",
+      "size": 19575,
+      "sha": "e4abc0d4a60f5b0c7f39f1bab709aacdb6225844",
+      "sha256": "eb9c05e1d0db73a352bdce35d3bda6314bdc50c25819d53ee229e0b037b5f084"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeSaveDiff.cs",
+      "size": 17556,
+      "sha": "9fdee4624996d9ec93b3c2f9dd3e3b5fcea2cb54",
+      "sha256": "4b01734340a488d36630c97380ce098aa1c63e7465f4c0f7912f904fa9935224"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeSaveInfo.cs",
+      "size": 7298,
+      "sha": "1b19ea404c799a0ade0b3bfaf2fec4cc5be998ac",
+      "sha256": "13c48da4faa241a777b92ee59d6ffb2eaaf24cb328289fb6bf570d53eeca32d2"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NativeTextHistoryCodec.cs",
+      "size": 10815,
+      "sha": "ee8cd36826b3e6bd1ab5e7cb59bc949b00a83eed",
+      "sha256": "bdf41e112e921bbddb3338e4fe4f93d99ba0ac6a443b231e2771e2e7ee546ff7"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NumberedSaveThumbnails.cs",
+      "size": 2862,
+      "sha": "b7bbfb156a4631564fe096da505a50a93b43d103",
+      "sha256": "9ea5b6521c6b825e61c63bfee4d57d58665cf37169373a9354a73444df3b94ef"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/NumberedThumbnailCodec.cs",
+      "size": 6957,
+      "sha": "2fb7169a028464efaa12015c9d4a7401cd614b04",
+      "sha256": "8264a1c4f0b3b04ff4f864b369de6307b732765696788acd3038ffe95dac2fa2"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/ReadTextDatabase.cs",
+      "size": 11083,
+      "sha": "25f1546e06b1bfbeb7e9cc515a202ba6e6bacd4f",
+      "sha256": "90647f42d6c66b4b6c2f35c1e54aeba3d1f6db0614ef08db453fb738fce6bfe9"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/SaveRules.cs",
+      "size": 6736,
+      "sha": "9fc7d4024a937337fef03f348f1826ee610c9ff8",
+      "sha256": "ba6bc6417f128f7670a2e04a2161af245d32241900a9277bc1097ee401e49603"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/ScreenshotBmpStore.cs",
+      "size": 4584,
+      "sha": "a1f78e5a96b4c8bbebc8deff32a9feb880522d3b",
+      "sha256": "4b822193a9b61173cce297206d7602be974d86f0f9a36e7c96bd5e2d07fd87d0"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/SettingsRules.cs",
+      "size": 6366,
+      "sha": "6f7bd2c0179f0c75465555b7f6f4e334386c75db",
+      "sha256": "b1721eb12395d2c732beaba9c67b1f0aff3d95a0b81aceafbb0eafe75de20a12"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/SharedProfile.cs",
+      "size": 31964,
+      "sha": "4ed36fd717d0bc1064f31c85e7d6e166685452f4",
+      "sha256": "f544a1baad2d807c55823305819c901289383db3a4fa214ea60fe7e3d6b19726"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/SidecarNativeDatStore.cs",
+      "size": 7975,
+      "sha": "d7522e46d157eb7b083f92be61f04e613ba4c0df",
+      "sha256": "f98126961fd417a72ec13cc20e4f653a9d2af550966ad766d55dfd1a61297b49"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/Sys4PersistencePaths.cs",
+      "size": 5168,
+      "sha": "c20efbee86be6813d7faab20c1eaa662a0b7fb5b",
+      "sha256": "5f609d5f26a53a969a5e84eefe6a185f2e83e58cf0b68a984fb3a314a7c5d1e1"
+    },
+    {
+      "path": "engine/Ome.Engine/Persistence/Sys4RegIniStore.cs",
+      "size": 25602,
+      "sha": "169b19b5f12b1d1d3173d3618a0c746dda0f3692",
+      "sha256": "8f1fd1f85058dade067c1852dc9a1d69031c12759f654eb2cbacfc434ca7206a"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameLauncherArt.cs",
+      "size": 2056,
+      "sha": "d802456113d9bea23f0289ef69836c6f1b7d72bd",
+      "sha256": "363c45b4fe1c431b07605999bf3d843a845780ac9967bcfeba4d1e579a78b1ba"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GamePersistencePolicy.cs",
+      "size": 8884,
+      "sha": "7c8723ed9e213136213722da8cd858f91fdf6a02",
+      "sha256": "7d4e20b0f0284cd0aacef0f507dbcf5786fbc6a5cced88244153d6f0d8716e57"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameProfileManifest.cs",
+      "size": 9483,
+      "sha": "4d0f1a8b9860ee3bc293ef35f583aa3e83b816e1",
+      "sha256": "5b701b66e8d9b8f600ca03117156031df08b21ec19946c0ec2af10dc71aadd93"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameProfilePolicies.cs",
+      "size": 3231,
+      "sha": "c8f42f30405bab403ae58d9bf3d70f594b204ba5",
+      "sha256": "30a1e8c94473503328cbfd947a814e80be3d9db80de813ebce48b994e5f2d03d"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameProfileRegistry.cs",
+      "size": 13092,
+      "sha": "8bf01037ae64ee27efedff8dd5f0d03aa33075c2",
+      "sha256": "e3ec0435099bf673d500f165dd9a8b99b2909c0983025f5bb2d55639be25356c"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameProfileSelection.cs",
+      "size": 5376,
+      "sha": "5b043ed508ddc1de57259cc8c8322180df95afcb",
+      "sha256": "23ab50efedf5d3a9cd5034f0e0ce1233eaa022e2aa2c17e76e93f1c2c9e96a72"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameSupport.cs",
+      "size": 4944,
+      "sha": "ada8e366cd984154be081a843b4921eaad01faf5",
+      "sha256": "c4dcfca96cb7b66ee454e367e35288e96bd16c5421e0c73582440b047aae72b0"
+    },
+    {
+      "path": "engine/Ome.Engine/Profiles/GameTextEntry.cs",
+      "size": 7345,
+      "sha": "91f21b457d5162d7f5df53f92f801e0208ca3289",
+      "sha256": "6df327e36577a9f923ee471a2d29ff0c983803d9c0a7a106aa03261ac0e85d61"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/AgfDecoder.cs",
+      "size": 8667,
+      "sha": "7ecdc6e0097132c35f37c5c229bf221b132a3a62",
+      "sha256": "cbc2bef6eda7463d8c74c89d7d78cd9703b3ec22669fa18a1f32eef55a3d8255"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/AgfEncoder.cs",
+      "size": 7265,
+      "sha": "f38dd2cc5f23615ffcb21a3506f78f0ca65721fe",
+      "sha256": "5cd1b91e5db9035e0ccb90c4f7c17c8d3759863818129928439edc771015ebb6"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/AssetLaunchOptions.cs",
+      "size": 3103,
+      "sha": "980ceb7f322e361364e336d9888bfe97668a7f89",
+      "sha256": "0e5d6c1b9139f1ef9e85a69bae6a6187f86df2404fa687ee800b7cf434f32bf8"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/BmpDecoder.cs",
+      "size": 6188,
+      "sha": "cb70d4c708201cbe8ab60fdb961113b188ba2527",
+      "sha256": "8bf5ba29ec13ccfc7969af5bb50e909ecb846a851f80c9f1385e25a246070bfc"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/CatalogHeaderLayout.cs",
+      "size": 2360,
+      "sha": "033c1e559dbce281ebfda9c985fd06b24b3c73fc",
+      "sha256": "089ac709614a33e138f96076b398961dc7d8a857eda44be805be8a51bcda4c62"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/CmoModelDecoder.cs",
+      "size": 16459,
+      "sha": "02b1dfe063dbf0988cb9e9261931fc495d54eec8",
+      "sha256": "98056dab61b7fb58d5bf4e2f98ae431edeb35c2553913072ab5fb9d6e1344f56"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Cp932Text.cs",
+      "size": 9073,
+      "sha": "a1e7185d8ebad975b54c7b40fccb37800813e380",
+      "sha256": "2a6992f9a997915403cca40fd604ba109a7c1853709683869fe20617f27e42eb"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/CurDecoder.cs",
+      "size": 7508,
+      "sha": "a700d8ff4e5d6b1b8dfb3cec572138e69467cf99",
+      "sha256": "dd779db2ba2a20f36f88727edb4789ae8a01fb7e9e6f2850e8a49ebe3534b900"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/D3DXMath.cs",
+      "size": 4142,
+      "sha": "f00295ba661eb8233a59044fc1c95a6b6883d8eb",
+      "sha256": "59570c52e17cf67e39d10d7a336c1dbf32e790e4fdaacab2065a5f6a3beaf046"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/DdsDecoder.cs",
+      "size": 4521,
+      "sha": "ec0a0a3ba767c945af171cce278c545e884115a0",
+      "sha256": "efff1d18720fd328364baf26a4f24c818c6760cd0d17e24b4d453797ac70d3fd"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/DiscImage.cs",
+      "size": 13253,
+      "sha": "5d24d9f0c77cac70337c33d8888534ffdc975747",
+      "sha256": "96b4ccbb9740c28dd49d2061a6845c2e2b112177ccd3ffc705217d85cf3aeb78"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/FileText.cs",
+      "size": 7779,
+      "sha": "8d854d4e1a26be40c7378dd51e3ad18de458fa57",
+      "sha256": "a04c8393e17e4ca75acdfcff843a9cfb11c0f038d422fb291d499510a5da8d50"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/GameRootSelection.cs",
+      "size": 3942,
+      "sha": "687eefcfba56a4042846be7b5abd2a8261897bb4",
+      "sha256": "1a6827657dddced961fbee2bcffb2062672df69d3bd1a119c333cb937557798d"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/InstallFileNames.cs",
+      "size": 4150,
+      "sha": "92f88b6246c7f9b2695fc360e8a22610028e5ab0",
+      "sha256": "e4bb62e0c0eeeb28e2cde1a373113aa263bed2c4abb0f85404aa813f5aa71571"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/InstallIntake.cs",
+      "size": 24202,
+      "sha": "fb9850ad68ec55f5897d9fd839476ee4b742abbe",
+      "sha256": "03f3e30b045248a337aee402b1ac7722a2038a9c3d19d54b9db24d67a47550ed"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/LanguageAssetStore.cs",
+      "size": 5528,
+      "sha": "97528a1f4ef9ae2c0bb6681bad8fa885cf6da10b",
+      "sha256": "a1f63372217bb95d0b27b214600bf91d0b0805ed4aa007a950a00ead826eced8"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/LzssDecoder.cs",
+      "size": 2331,
+      "sha": "89c0e53b0c434c31d763ce2c1958ba7eff1625c4",
+      "sha256": "f57eb306eb0cecbae8dfca96ad97f3e3801e45c3dbe60f2a05e2977a858f2eea"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/LzssEncoder.cs",
+      "size": 4409,
+      "sha": "00fc3a12d4de0700e83b080fc038886256cd3bf3",
+      "sha256": "4f0f0021284f7f981cf6a9ef62b7abfb05c936e7a34dc2a1753c6c739883db10"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/MovieContainers.cs",
+      "size": 1648,
+      "sha": "e9245c60a74f61add2b536f76ed41ef65a6f01c4",
+      "sha256": "b611d9cc09ee0541a846d3c57b0c6ff12ae431616bfd11db83803019a7578aef"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/MovieMaskSurface.cs",
+      "size": 3497,
+      "sha": "d39bcdfec2eca468fa14a23486b2ad34f6e3285d",
+      "sha256": "dc17c6958fcc4594d8607290522876daea83489fe3c0f9b89fa668624ab72968"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/NewFiles.cs",
+      "size": 924,
+      "sha": "202629bbcc75efff5b6909edce43c47f62772c65",
+      "sha256": "39a5e35cf4ecb67538cc12c9023a9a2efce21b9ceae122f9aae4f48e555b5955"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/OpcodeTableJson.cs",
+      "size": 13543,
+      "sha": "4a2d9fc9e7fc5affbefd224ea4e273705983cbc4",
+      "sha256": "a0d3fa56099b8255677cd7c74926e1da8f239a302a450039b7d7e5317816e85a"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Paths.cs",
+      "size": 4528,
+      "sha": "7090d237c289b135cef4616cd1d8c934d68c075a",
+      "sha256": "c08c3c6c3d1cbba61225ea8ac4e1df04c1f272b1a04e7dc5f48187ffa8a4b966"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/PictureSurfaceOps.Mmx.cs",
+      "size": 13519,
+      "sha": "a451cf7175a1b17df5d4ad7ffa36b7ae48fe6d80",
+      "sha256": "32a2b0f4d947b5fa1054607c8a300a30e8cda28b265452a2920a3c35426b2a7e"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/PictureSurfaceOps.Rotate.cs",
+      "size": 3158,
+      "sha": "280fec4d37e67c5f011b2535e3741254e3d13d47",
+      "sha256": "8a5e42fd44037f042262603da93f00b38c838aa38220d7b6eff67961a9478605"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/PictureSurfaceOps.cs",
+      "size": 10850,
+      "sha": "1323953b3c85bcc260637873dd21256979cc866b",
+      "sha256": "1f8f20782b9bd31714a9a5a672d3ad01459683850c0a101e9fcd37a491129e63"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/PngDecoder.cs",
+      "size": 14745,
+      "sha": "3e4064bfbded969c58022e492dc6132b983fb772",
+      "sha256": "07e35d25c4b730a87d3420b8744b919748d4bd44b10e16c6ef5f147fae3b0547"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/ResourceMap.cs",
+      "size": 19699,
+      "sha": "9a17ca4d932666f7b3706777710abe462a4fd5b6",
+      "sha256": "cd4e4e5c9811b474fa337d2eef021a7322bbfbc389f19cdbaf0ee9c250f6ad51"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/RgbaSurfaceOps.cs",
+      "size": 14480,
+      "sha": "431994c4fcbd7e85958180744a956c6caf1b7143",
+      "sha256": "2d44ef14b8d34dc5f32bb6c1884806189427597eff4c911e7675da682c74d2de"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/ScriptAssembler.cs",
+      "size": 4367,
+      "sha": "a1b4f8e5325cbea84658f7a6c24fad9f4d4ea428",
+      "sha256": "cc927227960c776f865f64296d460e910b1cb9d129ff8c3e1f46f1235ff3a646"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/ScriptHeaderLayout.cs",
+      "size": 2942,
+      "sha": "83fe8e050d2f8ebcea08c658294dd9493a765bf3",
+      "sha256": "5c18acd3bb801d969064079d8bd11d89290ceb0b7ff1cfe66513bc8c875de02a"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4AppendCatalogWriter.cs",
+      "size": 3876,
+      "sha": "051cba20cf2b360a800aaa5fe1782303d731ae1c",
+      "sha256": "2fbb926e4e74871e9fa8756a8552082d086dd819b1d14ad7092fbd364049fc6d"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4AssetCatalog.cs",
+      "size": 22535,
+      "sha": "81e123014d17127810a1426a3ca847fc31f68703",
+      "sha256": "5294c6c7daa6a364118341dbdc9347296e73787d0866e3ed435ed24cf8f8d5fb"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4AssetStore.cs",
+      "size": 12156,
+      "sha": "40369fdbac35b246ea8c398b8aa73e0192fd265f",
+      "sha256": "f1aaf1f15c63928b66924a6b5e97902b05a706ba54065170d90e08d23aaeb1ea"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4CatalogFields.cs",
+      "size": 2510,
+      "sha": "fc0fd488e471def5f026abd27360b27651125e99",
+      "sha256": "9ffe626e7025fa6d862dcb82151417d32b0cf2a8230fb251a66ac28dff0020dc"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4CorpusScanner.cs",
+      "size": 3568,
+      "sha": "0d478a478d062ac377f0cc0e5e0d0e5b9067d8fa",
+      "sha256": "3b3da7ebda019453c9eecb57755b214afe304dfc9b842492728bc0f806620fa9"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4Loader.cs",
+      "size": 5601,
+      "sha": "e60544f06d7e64f6fb7cd33ff1421488a3a99efa",
+      "sha256": "f3658e8329fe3ac2a2f0d05334e9f48e3ea5f3c690cf6559537bfdccaf000866"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4LongerListWriter.cs",
+      "size": 5378,
+      "sha": "7414b8deb84dc70066e707ea5724304705fe1da2",
+      "sha256": "5dc11ee9abd1ff3367967af3b383f7db7b276a2bce02667f5a1280691d7741ee"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4OpcodeDecodeException.cs",
+      "size": 2074,
+      "sha": "6d95a06eba80de42e77f58fcc6eb390c5988c862",
+      "sha256": "2e82cf4375fdc55cd350f8738d9bdce30d65e5fda0bb264f887c1ccde0b172fa"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4ScriptProvider.cs",
+      "size": 4155,
+      "sha": "395fc6272a08083ff4a0ee2d90e07223c5301ab6",
+      "sha256": "7126138d2c76e275bd85f437661b66cf237ee3b53f449dad3909b43df5a3a259"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4StartupSettings.cs",
+      "size": 26366,
+      "sha": "9b0f88b3b7a189effea3457835067e15b6bad1c7",
+      "sha256": "695980d39d585d007865df54f878e6eb6b3621c6ee05f15a8af210e74617370b"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/Sys4TextEncoding.cs",
+      "size": 8172,
+      "sha": "80386f00975ea4a9d940fbaa77a280e9944a2705",
+      "sha256": "381c62f5e5ec1c73cebdc3019cef0439378f78d2616ef763d99f88e115e7420c"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/SysGeneration.cs",
+      "size": 3833,
+      "sha": "1247cd500b502c20508a4075302a6fb99829d8ed",
+      "sha256": "4257edf0bf7cf1b369b241028635dff8cf265991732ae6f210f3a2a0f7c99b68"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/XMeshDecoder.cs",
+      "size": 39472,
+      "sha": "aed8900358f920d2c2e3879905e282191508f5b0",
+      "sha256": "4a0053f083b90500251201f813deecb602fb8bef83fc2d814a576b88302d834a"
+    },
+    {
+      "path": "engine/Ome.Engine/Sys4/XModel.cs",
+      "size": 14726,
+      "sha": "d91e01256f8be9e9f759434fe2e5f503fbb3ed97",
+      "sha256": "42b11a6803c2dbb2c84e86ed0cc2c12668c311d91c2b3a0d9f6e77881f9506eb"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/AgeGlyphMaskCompositor.cs",
+      "size": 14302,
+      "sha": "e73b784955ff802c1b2fd690d7a6de7f32c2bc1b",
+      "sha256": "ed489e6e04d0facd2cd42f945a5a4c672681fe33664670825d39606e967a30e1"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/AspectFontRealization.cs",
+      "size": 16035,
+      "sha": "c8203561c61f511ac309cda386a195142a68d54c",
+      "sha256": "54241dbcb2ea66d310b005cb5949cb85e389a4ab76ece8f6dca16bb5e92f495f"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/AspectGlyphPlacement.cs",
+      "size": 3902,
+      "sha": "5d98af69670813ec003d2c2659bb2a07b34fa7ee",
+      "sha256": "a65d9ba9d1e3c4d1d91e41c2c5826f2df038f5d315ba51e247fb883afa89b589"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/BoundedLruCache.cs",
+      "size": 4210,
+      "sha": "b388dc95c772bdffef89d40a298d9888d8642ba9",
+      "sha256": "0a144c69f12d90765334d13aa1fc31e454348a771b9ee0418aa094c04fe623dd"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/CharacterCells.cs",
+      "size": 6439,
+      "sha": "da246821770d8bf0cd16b1c92906795c6e9b6556",
+      "sha256": "0f1f80d0a8a28faed0bb543ed24e069fdbb34e6aa9aede3dd8f96e5e89c37b1a"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/DirectWriteLayout.cs",
+      "size": 6381,
+      "sha": "a382cc31cbb476ec97cab452bfb772a06d627609",
+      "sha256": "669137123ce4d63ea2df739bc917355a7d603cd015660606e60a29def8d4a432"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/ExtendedDashJoin.cs",
+      "size": 9545,
+      "sha": "7257cc22755ec30105396897fd73e5dcf24dcc0d",
+      "sha256": "2b515713ba32933c2c966c0600ec8931e1bf2ceb74f4f2e9428a83a0becdd48c"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/ExtendedFaceGlyphRasterizer.cs",
+      "size": 4684,
+      "sha": "f5fddb81e564f0d2e28ad9c71a062678ca4889c5",
+      "sha256": "a86c40f290953452535c9651b6938c8989329c2e25f962e9e90d036f391d69b2"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/FontFamilyCatalog.cs",
+      "size": 4278,
+      "sha": "9e9ce44d91beb37619afd584f302532be0a08859",
+      "sha256": "47904159a01af7296a69582a7957a74e2ef08804c4d2873265f5f78ef64e865d"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/FontSizeRule.cs",
+      "size": 2462,
+      "sha": "f69c227953fb33738625a0847d22f8d5b5769568",
+      "sha256": "5ff51f0bf5ac3ab1ae4bec1baf5a713b5ff9211cb231c3f4931067dfc70a162a"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/GameFont.cs",
+      "size": 2894,
+      "sha": "e81366b95b4d9c8633e4c3c51f6bcd1e47e4f2a3",
+      "sha256": "92ee95730c9eb60539d1d0adb11d299e5f6a0acaee6e64c91a4983536601cdd1"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/GdiFontRules.cs",
+      "size": 15176,
+      "sha": "08325bb3fe71801f626565e2ab895882a27807ff",
+      "sha256": "bfacc917ffc5e7ea685850a3f7ae54bea748486d7fd420d67907fb9a0919bee5"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/GdiGlyphRealization.cs",
+      "size": 5127,
+      "sha": "d372294e02f7767ea1bea849ce7bf48a8d5f226a",
+      "sha256": "4239aa96c0a32b0a40b08198800ef3f1d3491ed91ab74d31407d80467e2863b9"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/GlyphBackdrop.cs",
+      "size": 1604,
+      "sha": "8e735e043a5df08c570ffb918995b1881e959738",
+      "sha256": "670de172c2775f8464b856eb9e46cb19aa6c77e1554f1d4c336112f7046cf1a8"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/GlyphMaskNarrowing.cs",
+      "size": 3414,
+      "sha": "6d6d45bade778484ac9c2fb3df62023d6d1a4a0a",
+      "sha256": "7b9cde1b9481ed0afc3384bb5cba19f5965f9ae41f93f666796dde66e27a2a2f"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/ImmediateSurfaceTextRenderer.cs",
+      "size": 22223,
+      "sha": "117cb73c33040c87d867401ecfddf9f0b05fef3c",
+      "sha256": "2bf1fc30d2c820d5a6c5b73edcddf10b1be410422a5ecb77af0ea4687ebc542b"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/InstalledFontIndex.cs",
+      "size": 12551,
+      "sha": "6c1b58fe4af7fc154f9bd4936da59330b313e631",
+      "sha256": "870aa3338607d4604c759f5d105b25f45a49b6ca56fdad404504936d5aa51b7c"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/LineEndCharacters.cs",
+      "size": 5546,
+      "sha": "3e8aea2ac9279ea7dc7e9ad589c4d97b48cef9fc",
+      "sha256": "9efd823eba22d977c701f49cfea0aca1e3cf0769ad4a4a70d7a5731b5e0388ff"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/OpenTypeFace.cs",
+      "size": 42166,
+      "sha": "532f4a67add5fce058e8758919ed7f57b4eb767d",
+      "sha256": "0cc01d578383c4e3b25e717b25b9e8ca5a2b943b90dcecbc84fe7fc507d79315"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/PresentedTextLayout.cs",
+      "size": 4894,
+      "sha": "a86f4de15e611091577b9786736b205223cefd09",
+      "sha256": "ffafaf2dfd5efa9e88e040d7c3c36ea0fa8fb03a9953c6636cff636d9ac74762"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/PresentedTextPlacement.cs",
+      "size": 12180,
+      "sha": "5e706147bf59dd395659d438bdf2cdb3ad92f2ca",
+      "sha256": "387584f0572778d05445aaa8d7445f1d9831561ac781e7cd360171ab75dacebb"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/RetainedAdvTextLayoutPresentation.cs",
+      "size": 30204,
+      "sha": "918741f0380dfe3fb7d9926184ab45e5d6107866",
+      "sha256": "68b8e5467bf4bd10433e524f2d9afbc97a584d2c31520a3f47a890f036154eab"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/RetainedAdvWaitIndicatorPresentation.cs",
+      "size": 4592,
+      "sha": "a5d92291044811ae5eb29d68fab45e7cbed3c719",
+      "sha256": "fee901fd4cf5608c978bec825a4d04d2e8754033238aa4e26b7f81f347f98f35"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/RetainedGlyphLayoutEngine.cs",
+      "size": 26879,
+      "sha": "b58bb8a6924ac53a44047386c582576b522348f4",
+      "sha256": "fa44f54dc8bb7ccb771bab12aa2d61db64f327c2c79dfd19765726c5400dd936"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/RubyLayoutRules.cs",
+      "size": 7222,
+      "sha": "b10d9ca5f49efc35d9362c0e97d08e1ed3a726b3",
+      "sha256": "52e6d5b7955d997579967f30cdba74f13127d5f8e9410d75359dc7375c4486dd"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/RubyTextLayout.cs",
+      "size": 14409,
+      "sha": "7238e242491c65c68c7d35c377e897ca334dc375",
+      "sha256": "f3fb6d5d122672852aa8b3942ff91c5e962f393bf4b95bc7627bb5c6a97b7a01"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/SimulatedBold.cs",
+      "size": 1949,
+      "sha": "4865e8a6ca2974992d6768552d3989815afabad2",
+      "sha256": "e9221ca33db93364e9a0fde2ecc0e57d5107a181068b8bae8939b69ac11f43da"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/TextRules.cs",
+      "size": 13365,
+      "sha": "2dd2503fe590cb81d0059528b51a091a383f2777",
+      "sha256": "5d803b4bc7a3d9a8582184e0b6046ba11dbcbf0602bf62c844dbd69dd516d6a5"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/Utf16Text.cs",
+      "size": 4557,
+      "sha": "e623bcf5f7c2677de6298fbbb0fac76818e0c7d3",
+      "sha256": "4317ba07415861ae90e956c41d114ccecf96614073e25f02e340676b841818de"
+    },
+    {
+      "path": "engine/Ome.Engine/Text/VerticalGlyphs.cs",
+      "size": 5398,
+      "sha": "fe9b3821da2087e3d40e026b4cc0c9f5afc5685f",
+      "sha256": "a03a9d9805456d68d8c38ff8ee4df47ddb5f3e88121d0cadb602d851a6346033"
+    }
+  ]
+}

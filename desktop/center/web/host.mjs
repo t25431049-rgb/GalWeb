@@ -43,7 +43,7 @@ export async function serve(engine){
  })
  server.maxConnections=18
  server.setTimeout(9000,s=>s.destroy())
- try{await new Promise((ok,no)=>{server.once('error',no);server.listen(isRen?0:47561,'127.0.0.1',ok)})}
+ try{await new Promise((ok,no)=>{server.once('error',no);server.listen(isRen?0:47661,'127.0.0.1',ok)})}
  catch(e){link?.stop();throw e}
  origin='http://127.0.0.1:'+server.address().port
  return {url:origin+root,stop(){if(closed)return;closed=true;link?.stop();server.close();server.closeAllConnections()}}
@@ -62,7 +62,7 @@ if(import.meta.main){
    if(done){active?.stop();return}
    console.log(JSON.stringify({ok:true,stamp:engine.p?.hash||engine.stamp||null,summary:engine.title,url:active?.url||''}))
   }catch(e){
-   const message=e.code==='EADDRINUSE'?'本机 47561 端口占用。请关闭另一份 ONS 服务，避免切换存档来源。':e.code?'无法读取本地组件或启动服务。请核对访问权限。':String(e.message).slice(0,250)
+   const message=e.code==='EADDRINUSE'?'本机 47661 端口占用。请关闭另一份 ONS 服务，避免切换存档来源。':e.code?'无法读取本地组件或启动服务。请核对访问权限。':String(e.message).slice(0,250)
    console.log(JSON.stringify({ok:false,message}))
   }
   if(!active){input.close();process.stdin.pause()}

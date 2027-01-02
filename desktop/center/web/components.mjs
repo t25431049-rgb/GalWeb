@@ -77,16 +77,7 @@ export function onsyuri({onsDir,font,projectDir,start,stamp}){
 export function renpy({sdkDir,webDir,projectDir,stamp,start}){
  const {p,script,routes}=prepare(projectDir?local(projectDir,'项目目录'):null)
  if(start&&stamp!==p.hash)fail('项目内容变化，请重新检查后再启动。')
- const files=new Map(),sdk=local(sdkDir,'Ren’Py 8.5.3 SDK 根目录'),dir=local(webDir,'Ren’Py Web 8.5.3 的 web 目录')
- for(const [name,h] of Object.entries(web))files.set('vm/'+name,verified(join(dir,name),'Web 8.5.3 / '+name,h))
- const catalog=source('ren/sdk.json')
- if(hash(catalog)!=='400581025ad71fdd4bc4e1ec1fbfecb628b2dae3da598f1b0b7f9282bb579597')fail('SDK 清单异常，请重新解压工具。')
- const rows=JSON.parse(catalog).map(([key,size,digest])=>{
-  const output=(key==='renpy.py'?'main.py':key).replace('__pycache__/','').replace('.cpython-312.pyc','.pyc')
-  return [output,verified(join(sdk,key),'SDK 8.5.3 / '+key,digest,size)]
- })
- const runtime=zip(rows)
- if(hash(runtime)!==sdkHash)fail('SDK 整包核对失败，请检查 Node 版本。')
+ const {files,runtime}=verifiedKit({sdkDir,webDir})
  files.set('vm/game.zip',extend(runtime,[['game/script.rpy',script]]))
  const html=files.get('vm/index.html').toString().replace(/<link [^>]+>/g,'')
    .replace(/\/\/ Register the service worker\.[\s\S]*?<\/script>/,'</script>')
@@ -98,3 +89,17 @@ export function renpy({sdkDir,webDir,projectDir,stamp,start}){
  return {files,p,title:'Ren’Py 8.5.3 · 534 + 5 项已核对 · '+routes+' 条静态路线 · '+p.hash.slice(0,12),id:'ren'}
 }
 
+
+export function verifiedKit({sdkDir,webDir}){
+ const files=new Map(),sdk=local(sdkDir,'Ren’Py 8.5.3 SDK 根目录'),dir=local(webDir,'Ren’Py Web 8.5.3 的 web 目录')
+ for(const [name,h] of Object.entries(web))files.set('vm/'+name,verified(join(dir,name),'Web 8.5.3 / '+name,h))
+ const catalog=source('ren/sdk.json')
+ if(hash(catalog)!=='400581025ad71fdd4bc4e1ec1fbfecb628b2dae3da598f1b0b7f9282bb579597')fail('SDK 清单异常，请重新解压工具。')
+ const rows=JSON.parse(catalog).map(([key,size,digest])=>{
+  const output=(key==='renpy.py'?'main.py':key).replace('__pycache__/','').replace('.cpython-312.pyc','.pyc')
+  return [output,verified(join(sdk,key),'SDK 8.5.3 / '+key,digest,size)]
+ })
+ const runtime=zip(rows)
+ if(hash(runtime)!==sdkHash)fail('SDK 整包核对失败，请检查 Node 版本。')
+ return {files,runtime}
+}

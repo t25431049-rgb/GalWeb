@@ -12,9 +12,9 @@ const catalog=JSON.parse(fs.readFileSync('catalog.json'))
 const config={kit:resolve('components'),kiri:resolve('components/kag')}
 const page=fs.readFileSync('panel.html')
 const base='/'+randomBytes(20).toString('hex')+'/'
-const origin='http://127.0.0.1:47565'
+const origin='http://127.0.0.1:47665'
 let busy=false,active,job,current,closing=false
-const chooser={marker:'Archives|*.pack;*.rio.ici',manifest:'Manifest|*.json',event:'Event|*.json',xp3:'XP3|*.xp3'}
+const chooser={native:'Story|*.json',marker:'Archives|*.pack;*.rio.ici',manifest:'Manifest|*.json',event:'Event|*.json',xp3:'XP3|*.xp3'}
 async function choose(op){
  const filter=chooser[op]
  const init=filter?"$d=[Windows.Forms.OpenFileDialog]::new();$d.Filter='"+filter+"'":"$d=[Windows.Forms.FolderBrowserDialog]::new();$d.ShowNewFolderButton=$false"
@@ -54,14 +54,14 @@ const server=createServer(async(req,res)=>{
  if(closing||req.headers.host!==origin.slice(7)||!req.url.startsWith(base)||req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&req.headers.origin!==origin)return send(403,{})
  const r=req.url.slice(base.length)
  if(req.method==='GET'&&r==='panel'){res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'});res.end(page);return}
- if(req.method==='GET'&&r==='status')return send(200,{api:1,version:'0.3.4-preview',catalog,busy,active:!!active,current})
+ if(req.method==='GET'&&r==='status')return send(200,{api:1,version:'0.3.5-preview',catalog,busy,active:!!active,current})
  if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-galweb']!=='1'||req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)return send(403,{})
  if(busy)return send(409,{error:'正在检查，请等待当前操作完成。'})
  busy=true
  try{
  if(r==='stop'){await stop();return send(200,{summary:'服务已停止。已经打开的游戏页请手动关闭。'})}
  if(active)return send(409,{error:'请先保存进度，关闭游戏页并停止当前服务。'})
- if(r==='kit'||r==='kiri'){
+ if(['kit','kiri','ageKit','onsKit'].includes(r)){
  const dir=await choose('folder')
  if(!dir)return send(200,{summary:'已取消。'})
  attributes([dir]);ensure(fs.lstatSync(dir).isDirectory(),'请选择组件目录');config[r]=dir
@@ -70,8 +70,9 @@ const server=createServer(async(req,res)=>{
  const [key,op,...extra]=r.split('/')
  const item=catalog.find(v=>v.key===key)
  if(extra.length||!item||!Object.hasOwn(item.actions,op))return send(403,{})
- const selected=op.startsWith('demo')?'':await choose(op)
- if(!selected&&!op.startsWith('demo'))return send(200,{summary:'已取消。'})
+ const inBrowser=op.startsWith('demo')||(key==='age'&&op==='player')
+ const selected=inBrowser?'':await choose(op)
+ if(!selected&&!inBrowser)return send(200,{summary:'已取消。'})
  if(selected)attributes([selected])
  const result=await run({key,op,selected,...config})
  send(result.error?400:200,result)
@@ -87,13 +88,13 @@ function configure(chunk){
  if(!first.includes('\n'))return
  process.stdin.off('data',configure)
  const prefs=JSON.parse(first)
- for(const key of ['kiri','kit']){
+ for(const key of ['kiri','kit','ageKit','onsKit']){
   const value=prefs[key]
   if(typeof value!=='string'||value.length>620)process.exit(2)
   if(value){attributes([value]);ensure(fs.lstatSync(value).isDirectory(),'directory');config[key]=value}
  }
  first=''
- if(!closing)server.listen(47565,'127.0.0.1',()=>console.log(origin+base+'panel'))
+ if(!closing)server.listen(47665,'127.0.0.1',()=>console.log(origin+base+'panel'))
 }
 process.stdin.setEncoding('utf8')
 process.stdin.on('data',configure)

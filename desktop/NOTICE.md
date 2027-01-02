@@ -18,3 +18,5 @@ Copyright (C) 2026 GalWeb contributors
 新增 0.3.3 Preview 的浏览器运行中心及 Windows 组件设置界面。原创部分沿用 GPL-3.0-only。见 [模块声明](center/NOTICE.md) 和 [外部组件](center/web/THIRD_PARTY_NOTICES.md)。
 
 0.3.3 Preview 更新 Center.cs、GalWeb.cs 和 GalWeb.manifest，附带 center/ 对应源、center-pinned.txt 及更新的构建脚本和测试。仅从 core/README.md 移除早期开发记录并更新 core-pinned.txt，保留所有版权与许可文件。
+
+0.3.5 Preview adds separate session component roots, an optional OpenMaidEngine build recipe and native Ren’Py Web screen and save support for short English story data. See center/NOTICE.md and age-build/README.md. External engines remain user-supplied and are excluded from these archives.

@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GalWeb · AGE 文字剧场</title><link rel="stylesheet" href="screen.css">
+<main><header><strong>GalWeb</strong>　/　AGE 文字剧场 <span>SYS4443 · WebAssembly</span></header>
+<section id="picker"><h1>从本机打开故事</h1><p>选择自己编写的 galweb.age/1 明文 JSON。文件留在此浏览器，最多 64 KiB。</p>
+<label>选择项目<input type="file" id="file" accept=".json" disabled></label><button id="demo" disabled>试读原创《夜港》</button></section>
+<section id="game" hidden><small id="where"></small><h1 id="title"></h1><p id="text"></p><div id="choices"></div><footer><button id="save">保存到此浏览器</button><button id="load">读取进度</button><button id="restart">从头开始</button><button id="switch">换项目</button></footer></section>
+<p id="status" role="status">正在启动 OpenMaidEngine…</p><aside>引擎运行于浏览器。存档仅适用于同一项目和本组件版本。换项目前请保存。</aside></main><script type="module" src="reader.mjs"></script></html>

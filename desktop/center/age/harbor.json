@@ -1,0 +1,50 @@
+{
+  "format": "galweb.age/1",
+  "title": "Harbor  /  Night Watch",
+  "nodes": [
+    {
+      "text": "An unsigned note waits under the station clock.",
+      "choices": [
+        [
+          "New game",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "The fog has swallowed the pier. Where will you look?",
+      "choices": [
+        [
+          "Climb the lighthouse",
+          2
+        ],
+        [
+          "Follow the bell",
+          3
+        ]
+      ]
+    },
+    {
+      "text": "The glass has one clear patch. A fishing boat answers your light.",
+      "choices": [
+        [
+          "Return to the pier",
+          4
+        ]
+      ]
+    },
+    {
+      "text": "A bell rings below the wharf. A tiny ferry has made it home.",
+      "choices": [
+        [
+          "Return to the pier",
+          4
+        ]
+      ]
+    },
+    {
+      "text": "At dawn, a signed note waits under the clock.",
+      "choices": []
+    }
+  ]
+}
